@@ -21,7 +21,7 @@ FEATURES = [
 
 FACTS = [
     ("Название", "MyLineLife"),
-    ("Бот в Telegram", '<a href="https://t.me/mylinelife_bot">@mylinelife_bot</a>'),
+    ("Бот в Telegram", "@mylinelife_bot"),
     ("Сайт", '<a href="https://mylinelife.ru/">mylinelife.ru</a>'),
     ("Канал", '<a href="https://t.me/mylinelife_daily">@mylinelife_daily</a>'),
     ("Темы", "хиромантия, Таро, руны, нумерология, совместимость"),

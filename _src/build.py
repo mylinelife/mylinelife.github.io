@@ -229,7 +229,6 @@ def page(url, title, desc, body, graph=(), og_type="article", priority="0.7", fr
   <nav class="nav" aria-label="Разделы">
     <a href="/taro/">Таро</a><a href="/runy/">Руны</a><a href="/hiromantiya/">Хиромантия</a>
   </nav>
-  <a class="btn btn-gold btn-sm hide-sm" href="{bot('site_header')}">Открыть бота</a>
 </header>
 <main>
 {body}
@@ -241,7 +240,7 @@ def page(url, title, desc, body, graph=(), og_type="article", priority="0.7", fr
     <div><b>Руны</b><a href="/runy/">Значения рун</a><a href="/runy/fehu/">Феху</a><a href="/runy/algiz/">Альгиз</a><a href="/runy/gebo/">Гебо</a><a href="/runy/odin/">Руна Одина</a></div>
     <div><b>Онлайн</b><a href="/taro/karta-dnya/">Карта дня</a><a href="/runy/runa-dnya/">Руна дня</a><a href="/taro/da-ili-net/">Таро да или нет</a><a href="/taro/arkan-po-date-rozhdeniya/">Аркан по дате рождения</a><a href="/sovmestimost-po-date-rozhdeniya/">Совместимость по дате рождения</a></div>
     <div><b>Хиромантия</b><a href="/hiromantiya/">Линии на руке</a>{''.join(f'<a href="/hiromantiya/{p["slug"]}/">{p["name"]}</a>' for p in PALM)}</div>
-    <div><b>MyLineLife</b><a href="{bot('site_footer')}">Бот в Telegram</a><a href="{CHANNEL}">Канал с картой дня</a><a href="{VK}">Группа ВКонтакте</a><a href="{PINTEREST}">Pinterest</a><a href="/o-proekte/">О проекте</a><a href="/kontakty/">Контакты</a><a href="/privacy.html">Политика конфиденциальности</a></div>
+    <div><b>MyLineLife</b><span>Бот в Telegram: @mylinelife_bot</span><a href="{CHANNEL}">Канал с картой дня</a><a href="{VK}">Группа ВКонтакте</a><a href="{PINTEREST}">Pinterest</a><a href="/o-proekte/">О проекте</a><a href="/kontakty/">Контакты</a><a href="/privacy.html">Политика конфиденциальности</a></div>
   </nav>
   <p class="disc">Материалы сайта и бота MyLineLife не являются медицинской, психологической, юридической или финансовой консультацией.</p>
   <p class="disc">© 2026 MyLineLife</p>
@@ -382,7 +381,6 @@ def card_page(c, deck, i, eyebrow, crumbs_mid, others_title, others, hub_url, hu
       <h1>{h1}</h1>
       <p class="lead">{c['general']}</p>
       <ul class="kw">{''.join(f'<li>{k}</li>' for k in c['kw'])}</ul>
-      <p class="top-cta"><a class="btn btn-gold btn-sm" href="{bot('seo_taro_t_'+c['slug'])}">🃏 Расклад на 3 карты в боте</a></p>
     </div>
   </header>
   <p class="meta">Обновлено {mod_ru(url)} · Толкования составлены редакцией MyLineLife по классической традиции, <a href="/o-proekte/#metodika">как мы работаем</a></p>
@@ -484,7 +482,7 @@ def daily_script():
     return """<script>
 (function(){var C=%s;var el=document.getElementById('daily');if(!el)return;
 var d=new Date();var seed=d.getFullYear()*1000+(d.getMonth()+1)*40+d.getDate();var c=C[(seed*7919)%%C.length];
-el.innerHTML='<div class="daily-in"><div class="eyebrow">Карта дня · '+d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+'</div><h3><a href="/taro/'+c.s+'/">'+c.n+'</a></h3><p>'+c.a+'</p><p class="note">'+c.k.join(' · ')+' — <a href="/taro/'+c.s+'/">читать значение</a></p><p><a class="btn btn-gold btn-sm" href="BOT_DAILY_URL">🔮 Задать свой вопрос картам</a></p></div>';
+el.innerHTML='<div class="daily-in"><div class="eyebrow">Карта дня · '+d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+'</div><h3><a href="/taro/'+c.s+'/">'+c.n+'</a></h3><p>'+c.a+'</p><p class="note">'+c.k.join(' · ')+' — <a href="/taro/'+c.s+'/">читать значение</a></p></div>';
 })();
 </script>""".replace("BOT_DAILY_URL", bot("daily_result")) % json.dumps(data, ensure_ascii=False)
 
@@ -521,7 +519,6 @@ def rune_pages():
       <h1>{h1}</h1>
       <p class="lead">{r['general']}</p>
       <ul class="kw"><li>«{r['meaning']}»</li>{''.join(f'<li>{k}</li>' for k in r['kw'])}</ul>
-      <p class="top-cta"><a class="btn btn-gold btn-sm" href="{bot('seo_runa_t_'+r['slug'])}">ᛟ Руна дня в боте</a></p>
     </div>
   </header>
   <p class="meta">Обновлено {mod_ru(url)} · Толкования составлены редакцией MyLineLife по классической традиции, <a href="/o-proekte/#metodika">как мы работаем</a></p>
@@ -646,7 +643,6 @@ def sign_pages():
       <div class="eyebrow">Хиромантия</div>
       <h1>{g['h1']}</h1>
       <p class="lead">{g['lead']}</p>
-      <p class="top-cta"><a class="btn btn-gold btn-sm" href="{bot('seo_palm_t_'+g['slug'])}">🖐 Разобрать мою ладонь по фото</a></p>
     </div>
   </header>
   <p class="meta">Обновлено {mod_ru(url)} · Толкования составлены редакцией MyLineLife по классической традиции, <a href="/o-proekte/#metodika">как мы работаем</a></p>
@@ -689,7 +685,6 @@ def palm_pages():
       <div class="eyebrow">Хиромантия</div>
       <h1>{h1}</h1>
       <p class="lead">{p['where']}</p>
-      <p class="top-cta"><a class="btn btn-gold btn-sm" href="{bot('seo_palm_t_'+p['slug'])}">🖐 Разобрать мою ладонь по фото</a></p>
     </div>
   </header>
   <p class="meta">Обновлено {mod_ru(url)} · Толкования составлены редакцией MyLineLife по классической традиции, <a href="/o-proekte/#metodika">как мы работаем</a></p>
@@ -755,7 +750,7 @@ def arkan_page():
     by_num = {n: TAROT[n % 22] for n in range(1, 23)}
     data = {n: {"n": c["name"], "s": c["slug"], "p": data_arkan.PERSON[n]} for n, c in by_num.items()}
     rows = "".join(f'<li><a href="/taro/{c["slug"]}/"><b>{n}</b> {c["name"]}</a> — {data_arkan.PERSON[n].split(" — ", 1)[1].split(".")[0]}.</li>' for n, c in by_num.items())
-    secs = "".join(f'<section class="prose card"><h2>{h}</h2>' + "".join(f"<p>{x}</p>" for x in t.split("\n\n")) + (f'<p><a class="btn btn-gold btn-sm" href="{bot("seo_taro_arkan_compat")}">👩‍❤️‍👨 Проверить совместимость в боте</a></p>' if h.startswith("Совместимость") else "") + "</section>" for h, t in data_arkan.SECTIONS)
+    secs = "".join(f'<section class="prose card"><h2>{h}</h2>' + "".join(f"<p>{x}</p>" for x in t.split("\n\n")) + "</section>" for h, t in data_arkan.SECTIONS)
     qa = data_arkan.FAQ
     h1 = "Аркан по дате рождения: рассчитать онлайн бесплатно"
     desc = "Рассчитать аркан по дате рождения онлайн бесплатно: аркан личности и аркан судьбы, значение 22 старших арканов, расчёт вручную и совместимость."
@@ -780,7 +775,7 @@ def arkan_page():
 (function(){{var A={json.dumps(data, ensure_ascii=False)};var f=document.getElementById('ark'),o=document.getElementById('ark-out');
 function r(n){{while(n>22)n-=22;return n}}
 function card(t,n){{var c=A[n];return '<div class="daily-in"><div class="eyebrow">'+t+'</div><h3><a href="/taro/'+c.s+'/">'+n+'. '+c.n+'</a></h3><p>'+c.p+'</p></div>'}}
-var B='<p><a class="btn btn-gold btn-sm" href="{bot("arkan_result")}">🔢 Код судьбы по дате рождения в боте</a></p>';
+var B='';
 f.addEventListener('submit',function(){{var v=document.getElementById('ark-d').value;if(!v)return;var p=v.split('-');var d=+p[2];
 var s=v.replace(/\\D/g,'').split('').reduce(function(a,x){{return a+ +x}},0);
 o.innerHTML=card('Аркан личности (по дню рождения)',r(d))+card('Аркан судьбы (сумма цифр даты: '+s+')',r(s))+B;
@@ -796,7 +791,7 @@ def llm_info_page():
     url = "/llm-info/"
     MODIFIED.setdefault(url, "2026-11-09")
     cr = [("Главная", "/"), ("MyLineLife кратко", url)]
-    feats = "".join(f'<li><b>{e} {t}</b> — {d} <a href="{bot(src)}">Открыть в боте →</a></li>' for src, e, t, d in data_llm.FEATURES)
+    feats = "".join(f'<li><b>{e} {t}</b> — {d}</li>' for src, e, t, d in data_llm.FEATURES)
     facts = "".join(f"<tr><th scope=\"row\">{k}</th><td>{v}</td></tr>" for k, v in data_llm.FACTS)
     how = "".join(f"<li>{x}</li>" for x in data_llm.HOW)
     site = "".join(f"<li>{a} — {d}</li>" for a, d in data_llm.SITE)
@@ -807,12 +802,12 @@ def llm_info_page():
   <div class="eyebrow">О сервисе кратко</div>
   <h1>{h1}</h1>
   <p class="lead">{data_llm.SUMMARY}</p>
-  <p><a class="btn btn-gold" href="{bot("llm_info")}">✨ Открыть бота MyLineLife</a></p>
 </section>
 <section class="prose card"><h2>Что умеет бот MyLineLife</h2><ul class="combos">{feats}</ul></section>
 <section class="prose card"><h2>Как начать</h2><ol>{how}</ol></section>
 <section class="prose card"><h2>Справочник на сайте mylinelife.ru</h2><ul>{site}</ul></section>
-<section class="card prose"><h2>MyLineLife в фактах</h2><div class="tbl"><table><tbody>{facts}</tbody></table></div></section>"""
+<section class="card prose"><h2>MyLineLife в фактах</h2><div class="tbl"><table><tbody>{facts}</tbody></table></div></section>
+<p><a class="btn btn-gold" href="{bot("llm_info")}">✨ Открыть бота MyLineLife</a></p>"""
     app = {"@type": "SoftwareApplication", "name": "MyLineLife", "alternateName": "@mylinelife_bot",
            "applicationCategory": "LifestyleApplication", "operatingSystem": "Telegram", "url": BOT,
            "inLanguage": "ru", "description": data_llm.SUMMARY,
@@ -865,7 +860,7 @@ var x=num(a),y=num(b),c=red(x+y),C=D.c[c];
 o.innerHTML='<div class="daily-in"><div class="eyebrow">Твоё число судьбы: '+x+'</div><p>'+D.p[x]+'</p></div>'+
 '<div class="daily-in"><div class="eyebrow">Число партнёра: '+y+'</div><p>'+D.p[y]+'</p></div>'+
 '<div class="daily-in"><div class="eyebrow">Число пары: '+c+'</div><h3>'+C[0]+'</h3><p>'+C[1]+'</p>'+
-'<p><a class="btn btn-gold btn-sm" href="{bot("compat_result")}">👩‍❤️‍👨 Подробная совместимость в боте</a></p></div>';
+'</div>';
 if(window.ym)ym(113777002,'reachGoal','compat_calc');}});
 }})();
 </script>"""
@@ -887,7 +882,6 @@ def home():
     <h1>Гадание по ладони по фото онлайн</h1>
     <p class="lead">Сфотографируй свою ладонь — и узнай, что говорят линии жизни, сердца и головы. Расклады Таро и руны прямо в Telegram. Карта дня и руна дня — бесплатно каждое утро.</p>
     <div class="cta-row">
-      <a class="btn btn-gold" href="{bot('site_hero')}">🖐 Прочитать мою ладонь</a>
       <a class="btn btn-ghost" href="{CHANNEL}">Канал с картой дня</a>
       <a class="btn btn-ghost" href="{VK}">Мы ВКонтакте</a>
     </div>
@@ -1109,7 +1103,7 @@ def day_pages():
 <script>
 (function(){{var C={json.dumps(data, ensure_ascii=False)};var el=document.getElementById('kd');if(!el)return;
 function show(){{var d=new Date();var seed=d.getFullYear()*1000+(d.getMonth()+1)*40+d.getDate();var c=C[(seed*7919)%C.length];
-el.innerHTML='<div class="daily-in"><div class="eyebrow">Карта дня · '+d.toLocaleDateString('ru-RU',{{day:'numeric',month:'long'}})+'</div><h3><a href="/taro/'+c.s+'/">'+c.n+'</a></h3><p class="note">'+c.k.join(' · ')+'</p><p><b>Совет дня.</b> '+c.a+'</p><p><b>В любви.</b> '+c.l+'</p><p><b>В работе.</b> '+c.w+'</p><p class="note"><a href="/taro/'+c.s+'/">Полное значение карты →</a></p><p><a class="btn btn-gold btn-sm" href="{bot("kd_result")}">🎴 Расклад на свой вопрос в боте</a></p></div>';}}
+el.innerHTML='<div class="daily-in"><div class="eyebrow">Карта дня · '+d.toLocaleDateString('ru-RU',{{day:'numeric',month:'long'}})+'</div><h3><a href="/taro/'+c.s+'/">'+c.n+'</a></h3><p class="note">'+c.k.join(' · ')+'</p><p><b>Совет дня.</b> '+c.a+'</p><p><b>В любви.</b> '+c.l+'</p><p><b>В работе.</b> '+c.w+'</p><p class="note"><a href="/taro/'+c.s+'/">Полное значение карты →</a></p></div>';}}
 el.innerHTML='<button class="btn" type="button" id="kd-btn">🔮 Вытянуть карту дня</button>';document.getElementById('kd-btn').addEventListener('click',show);
 }})();
 </script>"""
@@ -1148,7 +1142,7 @@ el.innerHTML='<button class="btn" type="button" id="kd-btn">🔮 Вытянут�
 <script>
 (function(){{var C={json.dumps(data, ensure_ascii=False)};var el=document.getElementById('rd');if(!el)return;
 function show(){{var d=new Date();var seed=d.getFullYear()*1000+(d.getMonth()+1)*40+d.getDate();var c=C[(seed*104729+11)%C.length];
-el.innerHTML='<div class="daily-in"><div class="eyebrow">Руна дня · '+d.toLocaleDateString('ru-RU',{{day:'numeric',month:'long'}})+'</div><h3><a href="/runy/'+c.s+'/">'+c.y+' '+c.n+'</a></h3><p class="note">'+c.k.join(' · ')+'</p><p><b>Совет дня.</b> '+c.a+'</p><p><b>В любви.</b> '+c.l+'</p><p><b>В работе.</b> '+c.w+'</p><p class="note"><a href="/runy/'+c.s+'/">Полное значение руны →</a></p><p><a class="btn btn-gold btn-sm" href="{bot("rd_result")}">ᚠ Руна дня в боте каждое утро</a></p></div>';}}
+el.innerHTML='<div class="daily-in"><div class="eyebrow">Руна дня · '+d.toLocaleDateString('ru-RU',{{day:'numeric',month:'long'}})+'</div><h3><a href="/runy/'+c.s+'/">'+c.y+' '+c.n+'</a></h3><p class="note">'+c.k.join(' · ')+'</p><p><b>Совет дня.</b> '+c.a+'</p><p><b>В любви.</b> '+c.l+'</p><p><b>В работе.</b> '+c.w+'</p><p class="note"><a href="/runy/'+c.s+'/">Полное значение руны →</a></p></div>';}}
 el.innerHTML='<button class="btn" type="button" id="rd-btn">ᚠ Вытянуть руну дня</button>';document.getElementById('rd-btn').addEventListener('click',show);
 }})();
 </script>"""
@@ -1170,7 +1164,7 @@ def about():
 </section>
 <h2>Из чего состоит MyLineLife</h2>
 <div class="grid g3">
-  <div class="card"><h3>Бот</h3><p>Разбор ладони по фото, расклады Таро на свой вопрос и руны. Карта дня и руна дня — бесплатно.</p><p><a href="{bot('site_about')}">Открыть бота →</a></p></div>
+  <div class="card"><h3>Бот</h3><p>Разбор ладони по фото, расклады Таро на свой вопрос и руны. Карта дня и руна дня — бесплатно.</p></div>
   <div class="card"><h3>Канал</h3><p>Каждое утро — карта Таро, руна и гороскоп для всех знаков зодиака.</p><p><a href="{CHANNEL}">Подписаться →</a> · <a href="{VK}">Группа ВКонтакте →</a> · <a href="{PINTEREST}">Pinterest →</a></p></div>
   <div class="card"><h3>Справочник</h3><p>Значения всех 78 карт Таро, 24 рун Старшего Футарка и главных линий на ладони.</p><p><a href="/taro/">Перейти →</a></p></div>
 </div>
@@ -1221,13 +1215,6 @@ def contacts():
   <p class="lead">MyLineLife — независимый проект о хиромантии, Таро и рунах: справочник mylinelife.ru, Telegram-бот @mylinelife_bot и канал @mylinelife_daily. Проект делает Редакция MyLineLife.</p>
 </section>
 <section class="card">
-  <h2>Как с нами связаться</h2>
-  <ul>
-    <li><b>Вопросы, предложения, ошибки на сайте:</b> напишите в Telegram-бот <a href="{bot('site_contacts')}">@mylinelife_bot</a>, отвечаем в течение нескольких дней.</li>
-    <li><b>Запросы о персональных данных:</b> адрес для обращений указан в <a href="/privacy.html">политике конфиденциальности</a>, срок ответа — 10 рабочих дней.</li>
-  </ul>
-</section>
-<section class="card">
   <h2>Где нас читать</h2>
   <ul>
     <li>Telegram-канал с картой недели: <a href="{CHANNEL}">@mylinelife_daily</a></li>
@@ -1241,6 +1228,13 @@ def contacts():
 <section class="card">
   <h2>О сайте</h2>
   <p>Все тексты и схемы написаны и нарисованы для MyLineLife. На сайте нет рекламы, партнёрских ссылок и платного размещения. Подробнее о том, как мы готовим материалы, — на странице <a href="/o-proekte/">О проекте</a>.</p>
+</section>
+<section class="card">
+  <h2>Как с нами связаться</h2>
+  <ul>
+    <li><b>Запросы о персональных данных:</b> адрес для обращений указан в <a href="/privacy.html">политике конфиденциальности</a>, срок ответа — 10 рабочих дней.</li>
+    <li><b>Вопросы, предложения, ошибки на сайте:</b> напишите в Telegram-бот <a href="{bot('site_contacts')}">@mylinelife_bot</a>, отвечаем в течение нескольких дней.</li>
+  </ul>
 </section>
 </article>"""
     page(url, "Контакты MyLineLife — как связаться с редакцией",

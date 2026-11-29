@@ -108,6 +108,29 @@ def palm_lines_outside(h):
     return bad
 
 
+BOT_HREF = re.compile(r'href=\\?["\']https://t\.me/mylinelife_bot')
+MIN_WORDS_BEFORE_BOT = 100  # видимый текст основного блока до первой ссылки на бота
+
+
+def bot_links_problems(name, h):
+    """Требования Pinterest: страница не воронка в мессенджер. Одна ссылка на бота, перед ней содержательный текст,
+    никаких редиректов в HTML."""
+    errs = []
+    n = len(BOT_HREF.findall(h))
+    if n > 1:
+        errs.append(f"{name}: ссылок на бота {n}, допустима одна")
+    m = BOT_HREF.search(h)
+    if m:
+        main_start = h.find("<main")
+        before = h[main_start:m.start()] if 0 <= main_start < m.start() else ""
+        words = len(text_of(before).split())
+        if words < MIN_WORDS_BEFORE_BOT:
+            errs.append(f"{name}: перед кнопкой бота {words} слов текста (нужно от {MIN_WORDS_BEFORE_BOT})")
+    if re.search(r'http-equiv=["\']refresh|location\.(replace|assign)\(|location\.href\s*=|window\.location\s*=', h, re.I):
+        errs.append(f"{name}: в HTML есть редирект (meta refresh или JS)")
+    return errs
+
+
 def text_of(h):
     h = re.sub(r"<script.*?</script>|<style.*?</style>", " ", h, flags=re.S)
     return re.sub(r"<[^>]+>", " ", h)
@@ -172,6 +195,10 @@ def main():
             except ValueError as e:
                 errs.append(f"{name}: битый JSON-LD ({e})")
         nojs = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
+        for href in set(re.findall(r'href="(/[^"#?]*|https://mylinelife\.ru/[^"#?]*)', nojs)):
+            last = href.rstrip().rsplit("/", 1)[-1]
+            if last and "." not in last:  # GitHub Pages отдаст 301 на адрес со слэшем
+                errs.append(f"{name}: внутренняя ссылка без слэша на конце (будет редирект) {href}")
         for href in set(re.findall(r'href="([^"]+)"', nojs)):
             if (href.startswith("/") or href.startswith(SITE)) and not exists(href):
                 errs.append(f"{name}: битая ссылка {href}")
@@ -193,6 +220,7 @@ def main():
                 errs.append(f"{name}: автор в разметке не «Редакция MyLineLife» со ссылкой на /o-proekte/")
         if rel in PUBLISHED_AFTER_LAUNCH and f'"datePublished": "{PUBLISHED_AFTER_LAUNCH[rel]}"' not in h:
             errs.append(f"{name}: datePublished не {PUBLISHED_AFTER_LAUNCH[rel]}")
+        errs += bot_links_problems(name, h)
         need = MIN_WORDS.get(rel)
         if need:
             n = len(text_of(h).split())
