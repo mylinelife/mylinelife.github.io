@@ -27,6 +27,8 @@ MIN_WORDS = {
     **{f"taro/{s}-mechey": 750 for s in ("pazh", "koroleva", "korol", "devyatka", "semerka", "troyka", "chetverka")},
     # 23.11.2026: самые тонкие карты Кубков
     **{f"taro/{s}-kubkov": 750 for s in ("koroleva", "rycar", "devyatka", "pazh", "korol", "semerka", "desyatka")},
+    # 30.11.2026: самые тонкие карты Жезлов
+    **{f"taro/{s}-zhezlov": 750 for s in ("korol", "shesterka", "rycar", "vosmerka", "koroleva", "pazh", "chetverka")},
     # 24.11.2026: сезонная страница к Святкам и Новому году
     "gadaniya-na-svyatki": 1000,
     # 28.11.2026: страница бесплатного виджета «Карта дня»
