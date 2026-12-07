@@ -31,6 +31,8 @@ MIN_WORDS = {
     **{f"taro/{s}-zhezlov": 750 for s in ("korol", "shesterka", "rycar", "vosmerka", "koroleva", "pazh", "chetverka")},
     # 3.12.2026: оставшиеся карты Кубков
     **{f"taro/{s}-kubkov": 750 for s in ("tuz", "dvoyka", "troyka", "chetverka", "pyaterka", "shesterka", "vosmerka")},
+    # 7.12.2026: оставшиеся карты Мечей (кроме страниц, что сейчас в индексе Google)
+    **{f"taro/{s}-mechey": 750 for s in ("tuz", "dvoyka", "pyaterka", "shesterka", "vosmerka", "rycar")},
     # 24.11.2026: сезонная страница к Святкам и Новому году
     "gadaniya-na-svyatki": 1000,
     # 28.11.2026: страница бесплатного виджета «Карта дня»
@@ -49,12 +51,21 @@ PUBLISHED_AFTER_LAUNCH = {"gadaniya-na-svyatki": "2026-11-24"}
 
 # формулировки реальных запросов из Search Console, на которые страница должна отвечать прямо
 REQUIRED_PHRASES = {
-    "hiromantiya/razdvoennaya-liniya-serdca": ["на правой руке", "на левой руке"],
+    "hiromantiya/razdvoennaya-liniya-serdca": ["на правой руке", "на левой руке", "двойная линия сердца"],
     "taro/troyka-zhezlov": ["Тройка Посохов"],
     "runy/otala": ["Отила"],
+    # запросы GSC на 10–30 месте (7.12.2026)
+    "hiromantiya/liniya-braka": ["количество браков", "на какой руке"],
     # код вставки виджета: iframe с нашего сайта и видимая ссылка-подпись
     "vidzhet-karta-dnya": ["https://mylinelife.ru/widget/karta-dnya.html", "https://mylinelife.ru/taro/karta-dnya/"],
 }
+
+# description под реальный запрос из топ-10 GSC (7.12.2026): без шаблонного хвоста
+DESC_MUST = {
+    "runy/algiz": "защит", "runy/eyvaz": "Эйваз", "runy/mannaz": "Манназ",
+    "hiromantiya/liniya-braka": "на какой руке",
+}
+DESC_TEMPLATE_TAIL = "любовь, работа и совет руны"
 
 # страницы хиромантии, где у каждого варианта линии своя схема ладони
 VARIANT_SVG = {"hiromantiya/liniya-serdca": 6, "hiromantiya/liniya-zhizni": 6}
@@ -175,6 +186,8 @@ def main():
         if not d or not 70 <= len(d.group(1)) <= 160:
             errs.append(f"{name}: description {len(d.group(1)) if d else 0} симв. (нужно 70–160)")
         if d and ":" in d.group(1):
+            if rel in DESC_MUST and (DESC_MUST[rel].lower() not in d.group(1).lower() or DESC_TEMPLATE_TAIL in d.group(1)):
+                errs.append(f"{name}: description не переписан под запрос")
             desc_tails.setdefault(d.group(1).split(":", 1)[1].strip()[:60], []).append(name)
         indexable = "noindex" not in (re.search(r'<meta name="robots" content="([^"]*)"', h) or [0, ""])[1]
         if indexable and "max-image-preview:large" not in h:
