@@ -208,9 +208,15 @@ def main():
             errs.append(f"{name}: повтор H2 «{d}»")
         for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
             try:
-                json.loads(m)
+                ldj = json.loads(m)
             except ValueError as e:
                 errs.append(f"{name}: битый JSON-LD ({e})")
+                continue
+            # одна сущность бренда на весь сайт: Organization «MyLineLife» и WebSite с общим @id
+            for o in re.findall(r'\{"@type": "(?:Organization|WebSite)", (?:"@id": "[^"]*", )?"name": "MyLineLife"', m):
+                want = SITE + ("/#website" if "WebSite" in o else "/#organization")
+                if f'"@id": "{want}"' not in o:
+                    errs.append(f"{name}: у {o.split(chr(34))[3]} MyLineLife нет @id {want}")
         nojs = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
         for href in set(re.findall(r'href="(/[^"#?]*|https://mylinelife\.ru/[^"#?]*)', nojs)):
             last = href.rstrip().rsplit("/", 1)[-1]

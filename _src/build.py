@@ -154,7 +154,7 @@ def article_ld(title, desc, url):
             "datePublished": PUBLISHED.get(url, TODAY), "dateModified": mod_iso(url), "mainEntityOfPage": SITE + url,
             "image": SITE + "/assets/og.png",
             "author": {"@type": "Organization", "name": "Редакция MyLineLife", "url": SITE + "/o-proekte/"},
-            "publisher": {"@type": "Organization", "name": "MyLineLife",
+            "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "MyLineLife",
                           "logo": {"@type": "ImageObject", "url": SITE + "/assets/icon-512.png"}}}
 
 
@@ -823,7 +823,7 @@ def llm_info_page():
            "applicationCategory": "LifestyleApplication", "operatingSystem": "Telegram", "url": BOT,
            "inLanguage": "ru", "description": data_llm.SUMMARY,
            "featureList": [t for _, _, t, _ in data_llm.FEATURES],
-           "publisher": {"@type": "Organization", "name": "MyLineLife", "url": SITE + "/"}}
+           "publisher": {"@type": "Organization", "@id": SITE + "/#organization", "name": "MyLineLife", "url": SITE + "/"}}
     page(url, "MyLineLife: что умеет бот для гадания по ладони, Таро и рунам", desc, body,
          [crumbs_ld(cr), app], og_type="website", priority="0.6", freq="monthly")
 
@@ -946,8 +946,8 @@ def home():
 {faq_html(qa)}
 {cta("Что скажет твоя ладонь?", "Открой бота — первая карта дня уже ждёт тебя.", "site_footer_cta", "🖐 Открыть MyLineLife в Telegram")}
 {daily_script()}"""
-    graph = [{"@type": "WebSite", "name": "MyLineLife", "alternateName": ["LineLife", "mylinelife", "mylinelife.ru", "Лайнлайф"], "url": SITE + "/", "inLanguage": "ru"},
-             {"@type": "Organization", "name": "MyLineLife", "alternateName": ["LineLife", "mylinelife", "mylinelife.ru"], "url": SITE + "/", "logo": SITE + "/assets/icon-512.png",
+    graph = [{"@type": "WebSite", "@id": SITE + "/#website", "name": "MyLineLife", "alternateName": ["LineLife", "mylinelife", "mylinelife.ru", "Лайнлайф"], "url": SITE + "/", "inLanguage": "ru", "publisher": {"@id": SITE + "/#organization"}},
+             {"@type": "Organization", "@id": SITE + "/#organization", "name": "MyLineLife", "alternateName": ["LineLife", "mylinelife", "mylinelife.ru"], "url": SITE + "/", "logo": SITE + "/assets/icon-512.png",
               "sameAs": [BOT, CHANNEL, VK, PINTEREST, "https://dzen.ru/id/6ad4d6414cf8164d988038d2"]},
              faq_ld(qa)]
     page("/", "Гадание по ладони по фото онлайн, Таро и руны — MyLineLife",
