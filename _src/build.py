@@ -57,6 +57,9 @@ for _u in ("/hiromantiya/razdvoennaya-liniya-serdca/", "/taro/troyka-zhezlov/", 
 # 7.12.2026: description под запросы из топ-10 и раздел «Двойная линия сердца»
 for _u in ("/runy/algiz/", "/runy/eyvaz/", "/runy/mannaz/", "/hiromantiya/liniya-braka/", "/hiromantiya/razdvoennaya-liniya-serdca/"):
     MODIFIED[_u] = "2026-12-07"
+# 9.12.2026: блоки «Часто ищут» на хабах, Organization с профилями на «О проекте»
+for _u in ("/taro/", "/runy/", "/hiromantiya/", "/o-proekte/"):
+    MODIFIED[_u] = "2026-12-09"
 
 
 def mod_iso(url):
@@ -356,6 +359,12 @@ def more_html(c, mo):
             + (f'<section class="prose card"><h2>{c["name"]}: карьера и деньги подробнее</h2><p>{WORK[c["slug"]]}</p></section>' if c["slug"] in WORK else ''))
 
 
+def often_html(links):
+    """Блок «Часто ищут» на хабах: ссылки на страницы, которые ищут в поиске (9.12.2026)."""
+    chips = "".join(f'<a class="chip" href="{u}">{t}</a>' for t, u in links)
+    return f'<section class="card" data-often style="margin:18px 0"><h2 style="margin-top:0">Часто ищут</h2><div class="chips">{chips}</div></section>'
+
+
 def card_page(c, deck, i, eyebrow, crumbs_mid, others_title, others, hub_url, hub_label, sigil_top):
     n = len(deck)
     url = f"/taro/{c['slug']}/"
@@ -463,6 +472,7 @@ def tarot_pages():
   <div class="daily" id="daily"></div>
   <p class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро на сегодня →</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет →</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки и Новый год →</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения →</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения →</a></p>
 </section>
+{often_html([("Иерофант в отношениях", "/taro/ierofant/"), ("Умеренность в отношениях", "/taro/umerennost/"), ("Смерть — что чувствует мужчина", "/taro/smert/"), ("Шут в любви", "/taro/shut/"), ("Колесо Фортуны в отношениях", "/taro/koleso-fortuny/")])}
 <section><h2>Старшие арканы</h2><p class="muted">Большие жизненные темы и этапы</p><div class="grid tiles">{''.join(tile(c, c['num']) for c in TAROT)}</div></section>
 {summary_table('Таблица: значение 22 старших арканов', ['№', 'Карта', 'Ключевые слова', 'Да или нет'], [(c['num'], f'<a href="/taro/{c["slug"]}/">{c["name"]}</a>', ', '.join(c['kw'][:3]), c['yesno']) for c in TAROT])}
 {suits_html}
@@ -609,6 +619,7 @@ def rune_pages():
   <p class="lead">24 руны Старшего Футарка с толкованием: прямое и перевёрнутое положение, значение в любви и работе, совет руны. Руны разделены на три эттира по восемь знаков.</p>
 </section>
 <p class="chips"><a class="chip" href="/runy/runa-dnya/">ᚠ Руна дня на сегодня: гадание на рунах онлайн →</a></p>
+{often_html([("Альгиз — руна защиты", "/runy/algiz/"), ("Эйваз", "/runy/eyvaz/"), ("Манназ", "/runy/mannaz/"), ("Феху перевёрнутая", "/runy/fehu/"), ("Уруз", "/runy/uruz/"), ("Ансуз", "/runy/ansuz/")])}
 {groups}
 <section><a class="card tile" href="/runy/odin/"><span class="rs">◯</span><h3>Пустая руна (руна Одина)</h3><p>Современное дополнение к набору</p></a></section>
 {summary_table('Таблица: значение всех 24 рун', ['Руна', 'Значение', 'Ключевые слова', 'Перевёрнутая'], [(f'<a href="/runy/{r["slug"]}/">{r["sym"]} {r["name"]}</a>', r['meaning'], ', '.join(r['kw'][:3]), first_sentence(r['reversed']) if r['rev'] else 'нет, руна симметрична') for r in RUNES])}
@@ -729,6 +740,7 @@ def palm_pages():
   </div>
   <div class="hub-art">{palm_svg()}</div>
 </section>
+{often_html([("Раздвоенная линия сердца", "/hiromantiya/razdvoennaya-liniya-serdca/"), ("Линии головы и жизни начинаются вместе", "/hiromantiya/linii-golovy-i-zhizni-nachinayutsya-vmeste/"), ("Линия брака: на какой руке смотреть", "/hiromantiya/liniya-braka/")])}
 <section><h2>Главные линии на руке</h2><div class="grid tiles g2">{tiles}</div></section>
 <section><h2>Второстепенные линии</h2><div class="grid tiles g2">{minor_tiles}</div></section>
 {summary_table("Таблица: линии на руке и их значение", ["Линия", "Где находится", "Что показывает"], [(f'<a href="/hiromantiya/{p["slug"]}/">{p["name"]}</a>', first_sentence(p["where"]), PALM_SHOWS[p["slug"]]) for p in PALM])}
@@ -1211,7 +1223,9 @@ def about():
 </article>"""
     page(url, "О проекте MyLineLife: гадание по ладони, Таро и руны в Telegram",
          "MyLineLife — развлекательный проект о хиромантии, Таро и рунах: Telegram-бот, канал с картой дня и справочник значений. Контакты и принципы.",
-         body, [crumbs_ld(cr), {"@type": "AboutPage", "name": "О проекте MyLineLife", "url": SITE + url, "inLanguage": "ru"}],
+         body, [crumbs_ld(cr), {"@type": "AboutPage", "name": "О проекте MyLineLife", "url": SITE + url, "inLanguage": "ru"},
+          {"@type": "Organization", "@id": SITE + "/#organization", "name": "MyLineLife", "url": SITE + "/", "logo": SITE + "/assets/icon-512.png",
+           "sameAs": [BOT, CHANNEL, VK, PINTEREST, "https://dzen.ru/id/6ad4d6414cf8164d988038d2", "https://yandex.ru/profile/169402066273"]}],
          og_type="website", priority="0.5", freq="yearly")
 
 

@@ -33,6 +33,8 @@ MIN_WORDS = {
     **{f"taro/{s}-kubkov": 750 for s in ("tuz", "dvoyka", "troyka", "chetverka", "pyaterka", "shesterka", "vosmerka")},
     # 7.12.2026: оставшиеся карты Мечей (кроме страниц, что сейчас в индексе Google)
     **{f"taro/{s}-mechey": 750 for s in ("tuz", "dvoyka", "pyaterka", "shesterka", "vosmerka", "rycar")},
+    # 9.12.2026: последние тонкие карты Жезлов (кроме страниц, что сейчас в индексе Google)
+    **{f"taro/{s}-zhezlov": 750 for s in ("tuz", "pyaterka")},
     # 24.11.2026: сезонная страница к Святкам и Новому году
     "gadaniya-na-svyatki": 1000,
     # 28.11.2026: страница бесплатного виджета «Карта дня»
@@ -71,6 +73,13 @@ DESC_TEMPLATE_TAIL = "любовь, работа и совет руны"
 VARIANT_SVG = {"hiromantiya/liniya-serdca": 6, "hiromantiya/liniya-zhizni": 6}
 
 # инструменты, на которые должна вести каждая страница (подвал) и контент главной
+# 9.12.2026: перелинковка с хабов на страницы, которые ищут в Google и Яндексе
+OFTEN = {
+    "taro": ["/taro/ierofant/", "/taro/umerennost/", "/taro/smert/", "/taro/shut/", "/taro/koleso-fortuny/"],
+    "runy": ["/runy/algiz/", "/runy/eyvaz/", "/runy/mannaz/", "/runy/fehu/", "/runy/uruz/", "/runy/ansuz/"],
+    "hiromantiya": ["/hiromantiya/razdvoennaya-liniya-serdca/", "/hiromantiya/linii-golovy-i-zhizni-nachinayutsya-vmeste/", "/hiromantiya/liniya-braka/"],
+}
+YANDEX_BUSINESS = "https://yandex.ru/profile/169402066273"
 TOOLS = ["/taro/karta-dnya/", "/runy/runa-dnya/", "/taro/da-ili-net/", "/taro/arkan-po-date-rozhdeniya/", "/sovmestimost-po-date-rozhdeniya/"]
 
 
@@ -217,6 +226,12 @@ def main():
                 want = SITE + ("/#website" if "WebSite" in o else "/#organization")
                 if f'"@id": "{want}"' not in o:
                     errs.append(f"{name}: у {o.split(chr(34))[3]} MyLineLife нет @id {want}")
+        if rel in OFTEN:
+            blk = (re.search(r'<section[^>]*data-often[^>]*>(.*?)</section>', h, re.S) or [0, ""])[1]
+            if "Часто ищут" not in blk or any(f'href="{u}"' not in blk for u in OFTEN[rel]):
+                errs.append(f"{name}: нет блока «Часто ищут» со всеми ссылками")
+        if rel == "o-proekte" and not re.search(r'"@type": "Organization"[^<]*' + re.escape(YANDEX_BUSINESS), h):
+            errs.append(f"{name}: нет Organization с профилем Яндекс Бизнеса в sameAs")
         nojs = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
         for href in set(re.findall(r'href="(/[^"#?]*|https://mylinelife\.ru/[^"#?]*)', nojs)):
             last = href.rstrip().rsplit("/", 1)[-1]
