@@ -35,6 +35,8 @@ MIN_WORDS = {
     **{f"taro/{s}-mechey": 750 for s in ("tuz", "dvoyka", "pyaterka", "shesterka", "vosmerka", "rycar")},
     # 9.12.2026: последние тонкие карты Жезлов (кроме страниц, что сейчас в индексе Google)
     **{f"taro/{s}-zhezlov": 750 for s in ("tuz", "pyaterka")},
+    # 11.12.2026: калькулятор «Число судьбы» (новая страница, уникальный инструмент)
+    "chislo-sudby-po-date-rozhdeniya": 1200,
     # 24.11.2026: сезонная страница к Святкам и Новому году
     "gadaniya-na-svyatki": 1000,
     # 28.11.2026: страница бесплатного виджета «Карта дня»
@@ -79,6 +81,8 @@ OFTEN = {
     "runy": ["/runy/algiz/", "/runy/eyvaz/", "/runy/mannaz/", "/runy/fehu/", "/runy/uruz/", "/runy/ansuz/"],
     "hiromantiya": ["/hiromantiya/razdvoennaya-liniya-serdca/", "/hiromantiya/linii-golovy-i-zhizni-nachinayutsya-vmeste/", "/hiromantiya/liniya-braka/"],
 }
+# новая страница должна получать ссылки с близких по теме страниц (главную из индекса не трогаем)
+LINKED_FROM = {"/chislo-sudby-po-date-rozhdeniya/": ["sovmestimost-po-date-rozhdeniya", "taro/arkan-po-date-rozhdeniya", "taro", "llm-info"]}
 YANDEX_BUSINESS = "https://yandex.ru/profile/169402066273"
 TOOLS = ["/taro/karta-dnya/", "/runy/runa-dnya/", "/taro/da-ili-net/", "/taro/arkan-po-date-rozhdeniya/", "/sovmestimost-po-date-rozhdeniya/"]
 
@@ -230,6 +234,22 @@ def main():
             blk = (re.search(r'<section[^>]*data-often[^>]*>(.*?)</section>', h, re.S) or [0, ""])[1]
             if "Часто ищут" not in blk or any(f'href="{u}"' not in blk for u in OFTEN[rel]):
                 errs.append(f"{name}: нет блока «Часто ищут» со всеми ссылками")
+        for target, sources in LINKED_FROM.items():
+            if rel in sources and f'href="{target}"' not in h:
+                errs.append(f"{name}: нет ссылки на {target}")
+        if rel == "chislo-sudby-po-date-rozhdeniya":
+            js = (re.search(r"function sudba\(v\)\{.*?\}\}", h, re.S) or [""])[0]
+            if not js:
+                errs.append(f"{name}: нет функции расчёта sudba(v)")
+            else:
+                import subprocess
+                cases = {"1995-08-14": "1|37", "1990-11-29": "5|32", "1991-08-10": "11|29", "1985-12-31": "3|30", "1990-01-11": "22|22"}
+                prog = js + ";" + "".join(f'console.log(JSON.stringify(sudba("{d}")));' for d in cases)
+                out = subprocess.run(["node", "-e", prog], capture_output=True, text=True).stdout.split()
+                for (d, want), got in zip(cases.items(), out + [""] * len(cases)):
+                    g = json.loads(got) if got else {}
+                    if f'{g.get("n")}|{g.get("s")}' != want:
+                        errs.append(f"{name}: sudba({d}) = {got}, ждали {want}")
         if rel == "o-proekte" and not re.search(r'"@type": "Organization"[^<]*' + re.escape(YANDEX_BUSINESS), h):
             errs.append(f"{name}: нет Organization с профилем Яндекс Бизнеса в sameAs")
         nojs = re.sub(r"<script.*?</script>", " ", h, flags=re.S)

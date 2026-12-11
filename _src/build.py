@@ -26,6 +26,7 @@ from data_deepen import RUNE_DEEP, CARD_DEEP, DAY_DEEP, PALM_DEEP, SUIT_DEEP, MO
 import data_arkan
 import data_llm
 import data_compat
+import data_sudba
 from bot_links import bot_url
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -60,6 +61,9 @@ for _u in ("/runy/algiz/", "/runy/eyvaz/", "/runy/mannaz/", "/hiromantiya/liniya
 # 9.12.2026: блоки «Часто ищут» на хабах, Organization с профилями на «О проекте»
 for _u in ("/taro/", "/runy/", "/hiromantiya/", "/o-proekte/"):
     MODIFIED[_u] = "2026-12-09"
+# 11.12.2026: ссылки на новый калькулятор «Число судьбы»
+for _u in ("/taro/", "/sovmestimost-po-date-rozhdeniya/", "/taro/arkan-po-date-rozhdeniya/", "/llm-info/"):
+    MODIFIED[_u] = "2026-12-11"
 
 
 def mod_iso(url):
@@ -470,7 +474,7 @@ def tarot_pages():
   <h1>Значение карт Таро: все 78 карт</h1>
   <p class="lead">Толкования всех карт колоды Таро: 22 старших аркана и 56 младших в четырёх мастях. Для каждой карты — прямое и перевёрнутое положение, любовь, работа, совет и ответ «да или нет».</p>
   <div class="daily" id="daily"></div>
-  <p class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро на сегодня →</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет →</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки и Новый год →</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения →</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения →</a></p>
+  <p class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро на сегодня →</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет →</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки и Новый год →</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения →</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения →</a><a class="chip" href="/chislo-sudby-po-date-rozhdeniya/">✨ Число судьбы по дате рождения →</a></p>
 </section>
 {often_html([("Иерофант в отношениях", "/taro/ierofant/"), ("Умеренность в отношениях", "/taro/umerennost/"), ("Смерть — что чувствует мужчина", "/taro/smert/"), ("Шут в любви", "/taro/shut/"), ("Колесо Фортуны в отношениях", "/taro/koleso-fortuny/")])}
 <section><h2>Старшие арканы</h2><p class="muted">Большие жизненные темы и этапы</p><div class="grid tiles">{''.join(tile(c, c['num']) for c in TAROT)}</div></section>
@@ -791,7 +795,7 @@ def arkan_page():
   </form>
 </section>
 {secs}
-<section class="prose card"><h2>Значение 22 старших арканов по дате рождения</h2><ul class="combos">{rows}</ul><p>Подробное толкование каждой карты — в прямом и перевёрнутом положении, в любви и работе — в <a href="/taro/">справочнике значений карт Таро</a>.</p></section>
+<section class="prose card"><h2>Значение 22 старших арканов по дате рождения</h2><ul class="combos">{rows}</ul><p>Подробное толкование каждой карты — в прямом и перевёрнутом положении, в любви и работе — в <a href="/taro/">справочнике значений карт Таро</a>.</p><p>Нумерологическое число судьбы от 1 до 9 и мастер-числа считает отдельный калькулятор <a href="/chislo-sudby-po-date-rozhdeniya/">числа судьбы по дате рождения</a>.</p></section>
 {cta("Код судьбы по дате рождения", "В боте MyLineLife есть подробный разбор по дате рождения — «Код судьбы» — и проверка совместимости пары.", "seo_taro_arkan", "🔢 Узнать код судьбы")}
 {faq_html(qa)}
 <script>
@@ -806,6 +810,55 @@ if(window.ym)ym(113777002,'reachGoal','arkan_calc');}});
 }})();
 </script>"""
     page(url, "Аркан по дате рождения: рассчитать онлайн бесплатно — MyLineLife", desc, body,
+         [article_ld(h1, desc, url), crumbs_ld(cr), faq_ld(qa)], og_type="website", priority="0.9", freq="monthly")
+
+
+def sudba_page():
+    """Калькулятор числа судьбы по дате рождения (1–9 и мастер-числа 11, 22, 33), 11.12.2026."""
+    url = "/chislo-sudby-po-date-rozhdeniya/"
+    MODIFIED.setdefault(url, "2026-12-11")
+    cr = [("Главная", "/"), ("Число судьбы по дате рождения", url)]
+    N = data_sudba.NUMBERS
+    data = {n: {"t": v["title"], "c": v["char"], "a": TAROT[v["arc"]]["name"], "s": TAROT[v["arc"]]["slug"]} for n, v in N.items()}
+    blocks = "".join(
+        f'<section class="prose card" id="n{n}"><h2>Число судьбы {n} — {v["title"]}</h2>'
+        f'<p class="muted">{v["kw"]} · аркан Таро: <a href="/taro/{TAROT[v["arc"]]["slug"]}/">{TAROT[v["arc"]]["name"]}</a></p>'
+        f'<p>{v["char"]}</p><p><b>В любви.</b> {v["love"]}</p><p><b>В работе.</b> {v["work"]}</p><p><b>Совет.</b> {v["tip"]}</p></section>'
+        for n, v in N.items())
+    secs = "".join(f'<section class="prose card"><h2>{h}</h2>' + "".join(f"<p>{x}</p>" for x in t.split("\n\n")) + "</section>" for h, t in data_sudba.SECTIONS)
+    table = summary_table("Таблица: значение чисел судьбы", ["Число", "Тип", "Ключевые слова"],
+                          [(f'<a href="#n{n}">{n}</a>', v["title"], v["kw"]) for n, v in N.items()])
+    qa = data_sudba.FAQ
+    h1 = "Число судьбы по дате рождения: рассчитать онлайн и расшифровка"
+    desc = "Рассчитать число судьбы по дате рождения онлайн бесплатно: значение чисел от 1 до 9 и мастер-чисел 11, 22, 33 — характер, любовь, работа и совет."
+    body = f"""{breadcrumbs(cr)}
+<section class="hub-head">
+  <div class="eyebrow">Нумерология · калькулятор · бесплатно</div>
+  <h1>{h1}</h1>
+  <p class="lead">Введи дату рождения, и калькулятор посчитает число судьбы с полной цепочкой сложения. Ниже — подробная расшифровка каждого числа от 1 до 9 и мастер-чисел 11, 22 и 33: характер, отношения, работа и совет.</p>
+  <p class="meta">Обновлено {mod_ru(url)} · Редакция MyLineLife, <a href="/o-proekte/#metodika">как мы работаем</a></p>
+  <form class="daily arkan-form" id="sud" onsubmit="return false">
+    <label for="sud-d">Дата рождения</label>
+    <input type="date" id="sud-d" class="ym-disable-keys ym-hide-content" min="1900-01-01" max="2026-12-31" required>
+    <button class="btn btn-gold" type="submit">Рассчитать число судьбы</button>
+    <div id="sud-out" aria-live="polite"></div>
+  </form>
+</section>
+{secs.split('</section>', 1)[0]}</section>
+{table}
+{blocks}
+{''.join(x + '</section>' for x in secs.split('</section>')[1:] if x.strip())}
+{cta("Код судьбы в боте", "В боте MyLineLife — подробный разбор по дате рождения «Код судьбы», совместимость пары и расклады Таро.", "seo_sudba", "🔢 Узнать код судьбы")}
+{faq_html(qa)}
+<script>
+function sudba(v){{var d=v.replace(/\\D/g,'').split(''),n=d.reduce(function(a,x){{return a+ +x}},0),s=n,ch=[n];while(n>9&&n!==11&&n!==22&&n!==33){{n=String(n).split('').reduce(function(a,x){{return a+ +x}},0);ch.push(n)}}return {{n:n,s:s,ch:ch,d:d}}}}
+(function(){{var A={json.dumps(data, ensure_ascii=False)};var f=document.getElementById('sud'),o=document.getElementById('sud-out');
+f.addEventListener('submit',function(){{var v=document.getElementById('sud-d').value;if(!v)return;var p=v.split('-'),r=sudba(p[2]+p[1]+p[0]),c=A[r.n];
+o.innerHTML='<div class="daily-in"><div class="eyebrow">'+r.d.join('+')+' = '+r.ch.join(' → ')+'</div><h3><a href="#n'+r.n+'">Число судьбы '+r.n+' — '+c.t+'</a></h3><p>'+c.c+'</p><p class="muted">Аркан Таро: <a href="/taro/'+c.s+'/">'+c.a+'</a></p></div>';
+if(window.ym)ym(113777002,'reachGoal','sudba_calc');}});
+}})();
+</script>"""
+    page(url, "Число судьбы по дате рождения: рассчитать онлайн бесплатно — MyLineLife", desc, body,
          [article_ld(h1, desc, url), crumbs_ld(cr), faq_ld(qa)], og_type="website", priority="0.9", freq="monthly")
 
 
@@ -870,7 +923,7 @@ def compat_page():
 </section>
 {secs}
 {table}
-<section class="prose card"><h2>Число судьбы: характер партнёра</h2><ul class="combos">{persons}</ul></section>
+<section class="prose card"><h2>Число судьбы: характер партнёра</h2><ul class="combos">{persons}</ul><p>Подробная расшифровка каждого числа, включая мастер-числа 11, 22 и 33, — на странице <a href="/chislo-sudby-po-date-rozhdeniya/">число судьбы по дате рождения</a>.</p></section>
 {cta("Подробная совместимость пары", "В боте MyLineLife — развёрнутый разбор совместимости: сильные стороны союза, точки напряжения и что помогает быть вместе.", "seo_compat_page", "👩‍❤️‍👨 Проверить совместимость в боте")}
 {faq_html(qa)}
 <script>
@@ -1383,5 +1436,5 @@ def sitemap():
 
 
 if __name__ == "__main__":
-    home(); tarot_pages(); yesno_page(); arkan_page(); compat_page(); rune_pages(); day_pages(); palm_pages(); sign_pages(); notfound(); privacy(); about(); contacts(); svyatki_page(); widget_files(); widget_page(); llm_info_page(); sitemap()
+    home(); tarot_pages(); yesno_page(); arkan_page(); compat_page(); sudba_page(); rune_pages(); day_pages(); palm_pages(); sign_pages(); notfound(); privacy(); about(); contacts(); svyatki_page(); widget_files(); widget_page(); llm_info_page(); sitemap()
     print(len(pages), "pages")
