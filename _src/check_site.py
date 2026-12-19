@@ -37,6 +37,8 @@ MIN_WORDS = {
     **{f"taro/{s}-zhezlov": 750 for s in ("tuz", "pyaterka")},
     # 11.12.2026: калькулятор «Число судьбы» (новая страница, уникальный инструмент)
     "chislo-sudby-po-date-rozhdeniya": 1200,
+    # 24.12.2026: инструмент «Расклад Таро на 3 карты онлайн»
+    "taro/rasklad-na-3-karty": 1300,
     # 24.11.2026: сезонная страница к Святкам и Новому году
     "gadaniya-na-svyatki": 1000,
     # 28.11.2026: страница бесплатного виджета «Карта дня»
@@ -82,7 +84,8 @@ OFTEN = {
     "hiromantiya": ["/hiromantiya/razdvoennaya-liniya-serdca/", "/hiromantiya/linii-golovy-i-zhizni-nachinayutsya-vmeste/", "/hiromantiya/liniya-braka/"],
 }
 # новая страница должна получать ссылки с близких по теме страниц (главную из индекса не трогаем)
-LINKED_FROM = {"/chislo-sudby-po-date-rozhdeniya/": ["sovmestimost-po-date-rozhdeniya", "taro/arkan-po-date-rozhdeniya", "taro", "llm-info"]}
+LINKED_FROM = {"/chislo-sudby-po-date-rozhdeniya/": ["sovmestimost-po-date-rozhdeniya", "taro/arkan-po-date-rozhdeniya", "taro", "llm-info"],
+               "/taro/rasklad-na-3-karty/": ["taro", "taro/karta-dnya", "llm-info"]}
 YANDEX_BUSINESS = "https://yandex.ru/profile/169402066273"
 TOOLS = ["/taro/karta-dnya/", "/runy/runa-dnya/", "/taro/da-ili-net/", "/taro/arkan-po-date-rozhdeniya/", "/sovmestimost-po-date-rozhdeniya/"]
 
@@ -156,6 +159,36 @@ def bot_links_problems(name, h):
             errs.append(f"{name}: перед кнопкой бота {words} слов текста (нужно от {MIN_WORDS_BEFORE_BOT})")
     if re.search(r'http-equiv=["\']refresh|location\.(replace|assign)\(|location\.href\s*=|window\.location\s*=', h, re.I):
         errs.append(f"{name}: в HTML есть редирект (meta refresh или JS)")
+    return errs
+
+
+def spread_problems(name, h):
+    """Расклад на 3 карты: чистая функция spread(rnd) на данных TC (78 карт) даёт 3 разные карты с живыми slug."""
+    import subprocess
+    data = re.search(r"var TC=(\[.*?\]);", h, re.S)
+    fn = re.search(r"function spread\(rnd\)\{.*?\n\}", h, re.S)
+    if not data or not fn:
+        return [f"{name}: нет данных TC или функции spread(rnd)"]
+    errs = []
+    if "reachGoal','spread_calc'" not in h:
+        errs.append(f"{name}: нет цели Метрики spread_calc")
+    tc = json.loads(data.group(1))
+    if len(tc) != 78 or len({c[0] for c in tc}) != 78:
+        errs.append(f"{name}: в TC {len(tc)} карт, нужно 78 разных")
+    errs += [f"{name}: карта {c[0]} без страницы" for c in tc if not exists(f"/taro/{c[0]}/")]
+    rnds = ["function(){return 0}", "function(){return 0.9999}", "Math.random"] + ["Math.random"] * 200
+    prog = data.group(0) + fn.group(0) + "".join(f";console.log(JSON.stringify(spread({r})))" for r in rnds)
+    out = subprocess.run(["node", "-e", prog], capture_output=True, text=True).stdout.split()
+    if len(out) != len(rnds):
+        return errs + [f"{name}: spread(rnd) не отработал ({len(out)} из {len(rnds)})"]
+    slugs, revs = {c[0] for c in tc}, set()
+    for o in map(json.loads, out):
+        if len(o) != 3 or len({x["s"] for x in o}) != 3 or any(x["s"] not in slugs for x in o):
+            errs.append(f"{name}: spread дал не 3 разные карты: {o}")
+            break
+        revs |= {x["r"] for x in o}
+    if revs != {True, False}:
+        errs.append(f"{name}: нет и прямых, и перевёрнутых карт ({revs})")
     return errs
 
 
@@ -250,6 +283,8 @@ def main():
                     g = json.loads(got) if got else {}
                     if f'{g.get("n")}|{g.get("s")}' != want:
                         errs.append(f"{name}: sudba({d}) = {got}, ждали {want}")
+        if rel == "taro/rasklad-na-3-karty":
+            errs += spread_problems(name, h)
         if rel == "o-proekte" and not re.search(r'"@type": "Organization"[^<]*' + re.escape(YANDEX_BUSINESS), h):
             errs.append(f"{name}: нет Organization с профилем Яндекс Бизнеса в sameAs")
         nojs = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
