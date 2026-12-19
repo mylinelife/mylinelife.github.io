@@ -8,7 +8,7 @@ BOT_FEATURES = {"palm", "tarot", "card_day", "rune_day", "compat", "numerology"}
 # источник -> функция (первое совпадение по префиксу); не найдено — главное меню
 FEATURE_BY_SRC = [
     ("seo_taro_karta_dnya", "card_day"), ("seo_taro_arkan_compat", "compat"), ("seo_taro_arkan", "numerology"), ("arkan_result", "numerology"),
-    ("seo_taro_", "tarot"), ("kd_result", "tarot"), ("daily_result", "tarot"),
+    ("seo_taro_", "tarot"), ("seo_spread", "tarot"), ("kd_result", "tarot"), ("daily_result", "tarot"),
     ("seo_runa_", "rune_day"), ("seo_runy_", "rune_day"), ("rd_result", "rune_day"),
     ("seo_palm_", "palm"), ("site_hero", "palm"),
     ("llm_palm", "palm"), ("llm_tarot", "tarot"), ("llm_card", "card_day"), ("llm_rune", "rune_day"),
