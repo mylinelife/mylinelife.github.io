@@ -174,6 +174,16 @@ def img_for(url):
     return None
 
 
+def webp_for(jpg):
+    """WebP-копия иллюстрации рядом с JPG; пересоздаётся, только если JPG новее (идемпотентно)."""
+    src = os.path.join(ROOT, jpg.lstrip("/"))
+    dst = src[:-4] + ".webp"
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+        from PIL import Image
+        Image.open(src).save(dst, "WEBP", quality=80, method=6)
+    return jpg[:-4] + ".webp"
+
+
 def page(url, title, desc, body, graph=(), og_type="article", priority="0.7", freq="monthly", robots="index, follow, max-image-preview:large, max-snippet:-1", sitemap=True):
     for suf in (" — MyLineLife", " | MyLineLife"):
         if len(title) > 70 and title.endswith(suf):
@@ -182,7 +192,8 @@ def page(url, title, desc, body, graph=(), og_type="article", priority="0.7", fr
     pimg = img_for(url) if og_type == "article" else None
     if pimg:
         alt = title.split(" | ")[0].split(" — ")[0]
-        fig = f'<figure class="shot"><img src="{pimg}" width="1200" height="630" loading="lazy" alt="{E(alt)} — иллюстрация MyLineLife"></figure>'
+        fig = (f'<figure class="shot"><picture><source type="image/webp" srcset="{webp_for(pimg)}">'
+               f'<img src="{pimg}" width="1200" height="630" loading="lazy" alt="{E(alt)} — иллюстрация MyLineLife"></picture></figure>')
         body = body.replace("</article>", fig + "</article>", 1)
         graph = [dict(g, image=SITE + pimg) if g.get("@type") == "Article" else g for g in graph]
     gr = {"@context": "https://schema.org", "@graph": list(graph)} if graph else None
