@@ -60,6 +60,8 @@ REQUIRED_PHRASES = {
     "runy/otala": ["Отила"],
     # запросы GSC на 10–30 месте (7.12.2026)
     "hiromantiya/liniya-braka": ["количество браков", "на какой руке"],
+    # 20.12.2026 реворк рун: уникальные факты вместо шаблона
+    "runy/algiz": ["англосаксонской рунической поэме", "ᛦ"],
     # код вставки виджета: iframe с нашего сайта и видимая ссылка-подпись
     "vidzhet-karta-dnya": ["https://mylinelife.ru/widget/karta-dnya.html", "https://mylinelife.ru/taro/karta-dnya/"],
 }
