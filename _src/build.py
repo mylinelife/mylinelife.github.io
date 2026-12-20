@@ -67,7 +67,7 @@ for _u in ("/taro/", "/sovmestimost-po-date-rozhdeniya/", "/taro/arkan-po-date-r
     MODIFIED[_u] = "2026-12-11"
 # 21.12.2026: ссылки на калькулятор «Матрица судьбы»
 for _u in ("/taro/", "/taro/arkan-po-date-rozhdeniya/", "/chislo-sudby-po-date-rozhdeniya/", "/llm-info/"):
-    MODIFIED[_u] = "2026-12-21"
+    MODIFIED[_u] = "2026-12-20"
 
 
 def mod_iso(url):
@@ -869,7 +869,7 @@ if(window.ym)ym(113777002,'reachGoal','sudba_calc');}});
 def matrica_page():
     """Калькулятор «Матрица судьбы» по дате рождения: 9 точек, 3 предназначения, 22 энергии в плюсе и минусе."""
     url = "/matrica-sudby/"
-    MODIFIED.setdefault(url, "2026-12-21")
+    MODIFIED.setdefault(url, "2026-12-20")
     cr = [("Главная", "/"), ("Матрица судьбы", url)]
     M = data_matrica
     arc = {n: TAROT[n % 22] for n in range(1, 23)}
