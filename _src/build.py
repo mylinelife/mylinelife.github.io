@@ -153,7 +153,7 @@ def faq_ld(qa):
 
 
 # страницы, вышедшие позже запуска сайта (24.10.2026): реальная дата публикации
-PUBLISHED = {"/gadaniya-na-svyatki/": "2026-11-24"}
+PUBLISHED = {"/gadaniya-na-svyatki/": "2026-11-24", "/taro/rasklad-na-novyy-god/": "2026-12-20"}
 
 
 def article_ld(title, desc, url):
@@ -485,7 +485,7 @@ def tarot_pages():
   <h1>Значение карт Таро: все 78 карт</h1>
   <p class="lead">Толкования всех карт колоды Таро: 22 старших аркана и 56 младших в четырёх мастях. Для каждой карты — прямое и перевёрнутое положение, любовь, работа, совет и ответ «да или нет».</p>
   <div class="daily" id="daily"></div>
-  <p class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро на сегодня →</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет →</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки и Новый год →</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения →</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения →</a><a class="chip" href="/chislo-sudby-po-date-rozhdeniya/">✨ Число судьбы по дате рождения →</a></p>
+  <p class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро на сегодня →</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет →</a><a class="chip" href="/taro/rasklad-na-novyy-god/">🎄 Расклад Таро на Новый год 2027 →</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки и Новый год →</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения →</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения →</a><a class="chip" href="/chislo-sudby-po-date-rozhdeniya/">✨ Число судьбы по дате рождения →</a></p>
 </section>
 {often_html([("Иерофант в отношениях", "/taro/ierofant/"), ("Умеренность в отношениях", "/taro/umerennost/"), ("Смерть — что чувствует мужчина", "/taro/smert/"), ("Шут в любви", "/taro/shut/"), ("Колесо Фортуны в отношениях", "/taro/koleso-fortuny/")])}
 <section><h2>Старшие арканы</h2><p class="muted">Большие жизненные темы и этапы</p><div class="grid tiles">{''.join(tile(c, c['num']) for c in TAROT)}</div></section>
@@ -1014,7 +1014,7 @@ def home():
 <section>
   <div class="sec-head"><div class="eyebrow">Справочник</div><h2>Значения карт Таро и рун</h2>
   <p>Толкования всех 78 карт Таро и 24 рун Старшего Футарка: прямое и перевёрнутое положение, любовь, работа, совет.</p></div>
-  <div class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки</a><a class="chip" href="/runy/runa-dnya/">ᚠ Руна дня</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения</a></div>
+  <div class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет</a><a class="chip" href="/taro/rasklad-na-novyy-god/">🎄 Расклад на Новый год</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки</a><a class="chip" href="/runy/runa-dnya/">ᚠ Руна дня</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения</a></div>
   <h3 class="sub">Карты Таро</h3><div class="chips">{tarot_chips}<a class="chip" href="/taro/zhezly/">Масть Жезлов</a><a class="chip" href="/taro/kubki/">Масть Кубков</a><a class="chip" href="/taro/mechi/">Масть Мечей</a><a class="chip" href="/taro/pentakli/">Масть Пентаклей</a><a class="chip more" href="/taro/">Все 78 карт →</a></div>
   <h3 class="sub">Руны</h3><div class="chips">{rune_chips}<a class="chip more" href="/runy/">Все руны →</a></div>
 </section>
@@ -1332,6 +1332,46 @@ def contacts():
          og_type="website", priority="0.4", freq="yearly")
 
 
+def newyear_page():
+    """Расклад Таро на Новый год: 3 карты онлайн + схема на 12 месяцев (сезон: декабрь — 19 января)."""
+    import data_newyear as N
+    url = "/taro/rasklad-na-novyy-god/"
+    cards = TAROT + MINOR
+    js = json.dumps([{"s": c["slug"], "n": c["name"], "k": ", ".join(c["kw"][:3]), "a": first_sentence(c["advice"]), "r": first_sentence(c["reversed"])} for c in cards], ensure_ascii=False)
+    pos = json.dumps(N.POSITIONS, ensure_ascii=False)
+    cr = [("Главная", "/"), ("Значения карт Таро", "/taro/"), ("Расклад на Новый год", url)]
+    steps = "".join(f'<section class="card"><h3>{E(h)}</h3><p>{E(x)}</p></section>' for h, x in N.TWELVE_STEPS)
+    body = f"""{breadcrumbs(cr)}
+<article>
+<section class="hub-head">
+  <div class="eyebrow">Таро онлайн · 2027</div>
+  <h1>Расклад Таро на Новый год 2027</h1>
+  <p class="lead">{E(N.LEAD)}</p>
+  <div class="daily" id="ny"><button class="btn" id="ny-btn" type="button">🎄 Разложить 3 карты</button><div id="ny-out" aria-live="polite"></div></div>
+</section>
+<section class="prose card"><h2>Онлайн-расклад на 3 карты</h2><p>{E(N.THREE_HOWTO)}</p></section>
+<section class="prose card"><h2>Расклад на 12 месяцев: как разложить и читать</h2><p>Большой вариант удобнее делать живой колодой. Понадобится 13 карт и полчаса тишины.</p></section>
+<div class="entry-grid">{steps}</div>
+<section class="prose card"><h2>Аркан 2027 года — Справедливость</h2><p>{E(N.ARKAN)} <a href="/taro/spravedlivost/">Значение карты Справедливость</a> · <a href="/taro/arkan-po-date-rozhdeniya/">рассчитать личный аркан</a>.</p></section>
+<section class="prose card"><h2>Когда делать расклад</h2><p>{E(N.WHEN)} Народные гадания этих дней собраны на странице <a href="/gadaniya-na-svyatki/">гадания на Святки и Новый год</a>.</p></section>
+<section class="prose card"><h2>Если нужен ответ на конкретный вопрос</h2><p>Для вопроса «да или нет» подойдёт <a href="/taro/da-ili-net/">одна карта</a>, для настроя на день — <a href="/taro/karta-dnya/">карта дня</a>. Значения всех 78 карт — в <a href="/taro/">справочнике Таро</a>.</p></section>
+{cta("Развёрнутый расклад на 2027 год", "В боте MyLineLife можно разложить карты на свой вопрос о новом годе и вернуться к раскладу позже.", "seo_taro_newyear", "🎴 Открыть бота")}
+{faq_html(N.FAQ)}
+<p class="muted">Расклад — повод подумать о планах. Решения о здоровье и деньгах принимайте вместе со специалистами.</p>
+</article>
+<script>
+(function(){{var C={js},P={pos};var b=document.getElementById('ny-btn'),o=document.getElementById('ny-out');if(!b)return;
+b.addEventListener('click',function(){{var d=C.slice(),h='';for(var i=0;i<3;i++){{var c=d.splice(Math.floor(Math.random()*d.length),1)[0],rv=Math.random()<0.25;
+h+='<div class="daily-in"><div class="eyebrow">'+P[i]+'</div><h3><a href="/taro/'+c.s+'/">'+c.n+(rv?' (перевёрнутая)':'')+'</a></h3><p class="muted">'+c.k+'</p><p>'+(rv?c.r:c.a)+'</p></div>';}}
+o.innerHTML=h;b.textContent='🎄 Разложить заново';}});
+}})();
+</script>"""
+    title = "Расклад Таро на Новый год 2027 онлайн: 3 карты и 12 месяцев"
+    desc = "Расклад Таро на 2027 год онлайн бесплатно: вытяните 3 карты на тему года или разложите 12 по месяцам. Позиции, трактовки, аркан года Справедливость."
+    page(url, title, desc, body, [article_ld("Расклад Таро на Новый год 2027", desc, url), crumbs_ld(cr), faq_ld(N.FAQ)],
+         og_type="article", priority="0.9", freq="weekly")
+
+
 def svyatki_page():
     """Сезонная страница к Святкам и Новому году (спрос в Яндексе: середина декабря — 19 января)."""
     import data_svyatki as S
@@ -1349,7 +1389,7 @@ def svyatki_page():
 {summary_table("Когда гадать: даты Святок 2027", ["Дата", "Что за день", "Чем известен"], S.DATES)}
 <section class="prose card"><h2>Народные святочные гадания</h2><p>Самые известные гадания, которые описывают этнографы. Толкования — народные поверья, в разных деревнях они отличались.</p></section>
 <div class="entry-grid">{folk}</div>
-<section class="prose card"><h2>Расклад Таро на год: 12 месяцев и тема года</h2><p>{S.TAROT_YEAR}</p></section>
+<section class="prose card"><h2>Таро и руны как современное гадание</h2><p>Вместо воска и башмака сегодня часто раскладывают карты. Пошаговый <a href="/taro/rasklad-na-novyy-god/">расклад Таро на 2027 год онлайн</a> — на 3 карты и на 12 месяцев — вынесен на отдельную страницу.</p></section>
 <section class="prose card"><h2>Аркан 2027 года</h2><p>{S.ARKAN_YEAR}</p></section>
 <section class="prose card"><h2>Руна на новый год</h2><p>{S.RUNE_YEAR}</p></section>
 <section class="prose card"><h2>Новогодние традиции и гадания</h2><p>{S.NEW_YEAR}</p></section>
@@ -1447,5 +1487,5 @@ def sitemap():
 
 
 if __name__ == "__main__":
-    home(); tarot_pages(); yesno_page(); arkan_page(); compat_page(); sudba_page(); rune_pages(); day_pages(); palm_pages(); sign_pages(); notfound(); privacy(); about(); contacts(); svyatki_page(); widget_files(); widget_page(); llm_info_page(); sitemap()
+    home(); tarot_pages(); yesno_page(); arkan_page(); compat_page(); sudba_page(); rune_pages(); day_pages(); palm_pages(); sign_pages(); notfound(); privacy(); about(); contacts(); svyatki_page(); newyear_page(); widget_files(); widget_page(); llm_info_page(); sitemap()
     print(len(pages), "pages")
