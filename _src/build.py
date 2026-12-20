@@ -890,7 +890,7 @@ def matrica_page():
 <section class="hub-head">
   <div class="eyebrow">Матрица судьбы · калькулятор · бесплатно</div>
   <h1>{h1}</h1>
-  <p class="lead">Введи дату рождения, и калькулятор построит матрицу: личные качества, таланты, деньги, главную задачу, зону комфорта и три предназначения. Для каждой точки — энергия старшего аркана в плюсе и в минусе.</p>
+  <p class="lead">Матрица судьбы — схема из 22 энергий старших арканов Таро, которую строят по дате рождения. Введи дату, и калькулятор построит матрицу: личные качества, таланты, деньги, главную задачу, зону комфорта и три предназначения. Для каждой точки — энергия старшего аркана в плюсе и в минусе.</p>
   <p class="meta">Обновлено {mod_ru(url)} · Редакция MyLineLife, <a href="/o-proekte/#metodika">как мы работаем</a></p>
   <form class="daily arkan-form" id="mtx" onsubmit="return false">
     <label for="mtx-d">Дата рождения</label>
@@ -899,9 +899,9 @@ def matrica_page():
     <div id="mtx-out" aria-live="polite"></div>
   </form>
 </section>
+{secs[1]}
 {secs[0]}
 <section class="prose card"><h2>Что означают точки матрицы</h2><ul class="combos">{points}</ul><p>Из диагональных точек считают три предназначения:</p><ul class="combos">{purpose}</ul></section>
-{secs[1]}
 {secs[2]}
 <section class="prose card"><h2>Расшифровка 22 энергий матрицы судьбы</h2>{energies}</section>
 {secs[3]}
