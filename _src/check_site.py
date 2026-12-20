@@ -62,6 +62,7 @@ REQUIRED_PHRASES = {
     "hiromantiya/liniya-braka": ["количество браков", "на какой руке"],
     # 20.12.2026 реворк рун: уникальные факты вместо шаблона
     "runy/algiz": ["англосаксонской рунической поэме", "ᛦ"],
+    "runy/eyvaz": ["Eoh", "ᛖ"],
     # код вставки виджета: iframe с нашего сайта и видимая ссылка-подпись
     "vidzhet-karta-dnya": ["https://mylinelife.ru/widget/karta-dnya.html", "https://mylinelife.ru/taro/karta-dnya/"],
 }
