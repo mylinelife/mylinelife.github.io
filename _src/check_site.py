@@ -37,7 +37,9 @@ MIN_WORDS = {
     **{f"taro/{s}-zhezlov": 750 for s in ("tuz", "pyaterka")},
     # 11.12.2026: калькулятор «Число судьбы» (новая страница, уникальный инструмент)
     "chislo-sudby-po-date-rozhdeniya": 1200,
-    # 24.12.2026: инструмент «Расклад Таро на 3 карты онлайн»
+    # 21.12.2026: калькулятор «Матрица судьбы»
+    "matrica-sudby": 1600,
+    # 22.12.2026: инструмент «Расклад Таро на 3 карты онлайн»
     "taro/rasklad-na-3-karty": 1300,
     # 24.11.2026: сезонная страница к Святкам и Новому году
     "gadaniya-na-svyatki": 1000,
@@ -85,6 +87,7 @@ OFTEN = {
 }
 # новая страница должна получать ссылки с близких по теме страниц (главную из индекса не трогаем)
 LINKED_FROM = {"/chislo-sudby-po-date-rozhdeniya/": ["sovmestimost-po-date-rozhdeniya", "taro/arkan-po-date-rozhdeniya", "taro", "llm-info"],
+               "/matrica-sudby/": ["chislo-sudby-po-date-rozhdeniya", "taro/arkan-po-date-rozhdeniya", "taro", "llm-info"],
                "/taro/rasklad-na-3-karty/": ["taro", "taro/karta-dnya", "llm-info"]}
 YANDEX_BUSINESS = "https://yandex.ru/profile/169402066273"
 TOOLS = ["/taro/karta-dnya/", "/runy/runa-dnya/", "/taro/da-ili-net/", "/taro/arkan-po-date-rozhdeniya/", "/sovmestimost-po-date-rozhdeniya/"]
@@ -285,6 +288,25 @@ def main():
                         errs.append(f"{name}: sudba({d}) = {got}, ждали {want}")
         if rel == "taro/rasklad-na-3-karty":
             errs += spread_problems(name, h)
+        if rel == "matrica-sudby":
+            if not re.search(r'id="e8">8\. <a href="/taro/spravedlivost/"', h) or not re.search(r'id="e11">11\. <a href="/taro/sila/"', h):
+                errs.append(f"{name}: в матрице 8 должно быть Справедливостью, 11 — Силой")
+            js = (re.search(r"function matrix\(v\)\{.*?\}\}", h, re.S) or [""])[0]
+            if not js:
+                errs.append(f"{name}: нет функции расчёта matrix(v)")
+            else:
+                import subprocess
+                # A,B,C,D,E | F,G,H,I | личное, социальное, духовное
+                cases = {"1995-08-14": "14,8,6,10,11|22,14,16,6|11,4,15",
+                         "1990-11-29": "11,11,19,5,10|22,3,6,16|19,11,3",
+                         "2000-12-22": "22,12,2,9,9|7,14,11,4|9,9,18"}
+                prog = js + ";" + "".join(f'console.log(JSON.stringify(matrix("{d}")));' for d in cases)
+                out = subprocess.run(["node", "-e", prog], capture_output=True, text=True).stdout.split()
+                for (d, want), got in zip(cases.items(), out + [""] * len(cases)):
+                    g = json.loads(got) if got else {}
+                    have = "|".join(",".join(str(g.get(k)) for k in ks) for ks in ("ABCDE", "FGHI", ("p", "s", "d")))
+                    if have != want:
+                        errs.append(f"{name}: matrix({d}) = {have}, ждали {want}")
         if rel == "o-proekte" and not re.search(r'"@type": "Organization"[^<]*' + re.escape(YANDEX_BUSINESS), h):
             errs.append(f"{name}: нет Organization с профилем Яндекс Бизнеса в sameAs")
         nojs = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
