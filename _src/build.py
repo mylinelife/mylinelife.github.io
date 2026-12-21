@@ -27,6 +27,7 @@ import data_arkan
 import data_llm
 import data_compat
 import data_sudba
+import data_matrica
 from bot_links import bot_url
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -64,6 +65,9 @@ for _u in ("/taro/", "/runy/", "/hiromantiya/", "/o-proekte/"):
 # 11.12.2026: ссылки на новый калькулятор «Число судьбы»
 for _u in ("/taro/", "/sovmestimost-po-date-rozhdeniya/", "/taro/arkan-po-date-rozhdeniya/", "/llm-info/"):
     MODIFIED[_u] = "2026-12-11"
+# 21.12.2026: ссылки на калькулятор «Матрица судьбы»
+for _u in ("/taro/", "/taro/arkan-po-date-rozhdeniya/", "/chislo-sudby-po-date-rozhdeniya/", "/llm-info/"):
+    MODIFIED[_u] = "2026-12-20"
 
 
 def mod_iso(url):
@@ -485,7 +489,7 @@ def tarot_pages():
   <h1>Значение карт Таро: все 78 карт</h1>
   <p class="lead">Толкования всех карт колоды Таро: 22 старших аркана и 56 младших в четырёх мастях. Для каждой карты — прямое и перевёрнутое положение, любовь, работа, совет и ответ «да или нет».</p>
   <div class="daily" id="daily"></div>
-  <p class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро на сегодня →</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет →</a><a class="chip" href="/taro/rasklad-na-novyy-god/">🎄 Расклад Таро на Новый год 2027 →</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки и Новый год →</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения →</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения →</a><a class="chip" href="/chislo-sudby-po-date-rozhdeniya/">✨ Число судьбы по дате рождения →</a></p>
+  <p class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро на сегодня →</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет →</a><a class="chip" href="/taro/rasklad-na-novyy-god/">🎄 Расклад Таро на Новый год 2027 →</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки и Новый год →</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения →</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения →</a><a class="chip" href="/chislo-sudby-po-date-rozhdeniya/">✨ Число судьбы по дате рождения →</a><a class="chip" href="/matrica-sudby/">🔷 Матрица судьбы →</a></p>
 </section>
 {often_html([("Иерофант в отношениях", "/taro/ierofant/"), ("Умеренность в отношениях", "/taro/umerennost/"), ("Смерть — что чувствует мужчина", "/taro/smert/"), ("Шут в любви", "/taro/shut/"), ("Колесо Фортуны в отношениях", "/taro/koleso-fortuny/")])}
 <section><h2>Старшие арканы</h2><p class="muted">Большие жизненные темы и этапы</p><div class="grid tiles">{''.join(tile(c, c['num']) for c in TAROT)}</div></section>
@@ -806,7 +810,7 @@ def arkan_page():
   </form>
 </section>
 {secs}
-<section class="prose card"><h2>Значение 22 старших арканов по дате рождения</h2><ul class="combos">{rows}</ul><p>Подробное толкование каждой карты — в прямом и перевёрнутом положении, в любви и работе — в <a href="/taro/">справочнике значений карт Таро</a>.</p><p>Нумерологическое число судьбы от 1 до 9 и мастер-числа считает отдельный калькулятор <a href="/chislo-sudby-po-date-rozhdeniya/">числа судьбы по дате рождения</a>.</p></section>
+<section class="prose card"><h2>Значение 22 старших арканов по дате рождения</h2><ul class="combos">{rows}</ul><p>Подробное толкование каждой карты — в прямом и перевёрнутом положении, в любви и работе — в <a href="/taro/">справочнике значений карт Таро</a>.</p><p>Нумерологическое число судьбы от 1 до 9 и мастер-числа считает отдельный калькулятор <a href="/chislo-sudby-po-date-rozhdeniya/">числа судьбы по дате рождения</a>. А подробную схему из десятка точек строит калькулятор <a href="/matrica-sudby/">матрицы судьбы</a>.</p></section>
 {cta("Код судьбы по дате рождения", "В боте MyLineLife есть подробный разбор по дате рождения — «Код судьбы» — и проверка совместимости пары.", "seo_taro_arkan", "🔢 Узнать код судьбы")}
 {faq_html(qa)}
 <script>
@@ -870,6 +874,63 @@ if(window.ym)ym(113777002,'reachGoal','sudba_calc');}});
 }})();
 </script>"""
     page(url, "Число судьбы по дате рождения: рассчитать онлайн бесплатно — MyLineLife", desc, body,
+         [article_ld(h1, desc, url), crumbs_ld(cr), faq_ld(qa)], og_type="website", priority="0.9", freq="monthly")
+
+
+def matrica_page():
+    """Калькулятор «Матрица судьбы» по дате рождения: 9 точек, 3 предназначения, 22 энергии в плюсе и минусе."""
+    url = "/matrica-sudby/"
+    MODIFIED.setdefault(url, "2026-12-20")
+    cr = [("Главная", "/"), ("Матрица судьбы", url)]
+    M = data_matrica
+    arc = {n: TAROT[n % 22] for n in range(1, 23)}
+    arc[8], arc[11] = TAROT[11], TAROT[8]  # в матрице 8 — Справедливость, 11 — Сила (порядок Марсельского Таро)
+    data = {"e": {n: [arc[n]["name"], arc[n]["slug"], pl, mi] for n, (pl, mi) in M.ENERGY.items()},
+            "pt": [[k, t, w] for k, t, w, _ in M.POINTS] + [[k, t, ""] for k, t, _ in M.PURPOSE]}
+    points = "".join(f"<li><b>{k} — {t}</b> ({w}). {d}</li>" for k, t, w, d in M.POINTS)
+    purpose = "".join(f"<li><b>{t}.</b> {d}</li>" for _, t, d in M.PURPOSE)
+    energies = "".join(
+        f'<h3 id="e{n}">{n}. <a href="/taro/{arc[n]["slug"]}/">{arc[n]["name"]}</a></h3>'
+        f"<p><b>В плюсе:</b> {pl}</p><p><b>В минусе:</b> {mi}</p>"
+        for n, (pl, mi) in M.ENERGY.items())
+    secs = ["".join([f'<section class="prose card"><h2>{h}</h2>'] + [f"<p>{x}</p>" for x in t.split("\n\n")] + ["</section>"]) for h, t in M.SECTIONS]
+    qa = M.FAQ
+    h1 = "Матрица судьбы по дате рождения: рассчитать онлайн с расшифровкой"
+    desc = "Рассчитать матрицу судьбы по дате рождения онлайн бесплатно: личные качества, таланты, деньги, кармический хвост, предназначение и 22 энергии в плюсе и минусе."
+    body = f"""{breadcrumbs(cr)}
+<section class="hub-head">
+  <div class="eyebrow">Матрица судьбы · калькулятор · бесплатно</div>
+  <h1>{h1}</h1>
+  <p class="lead">Матрица судьбы — схема из 22 энергий старших арканов Таро, которую строят по дате рождения. Введи дату, и калькулятор построит матрицу: личные качества, таланты, деньги, главную задачу, зону комфорта и три предназначения. Для каждой точки — энергия старшего аркана в плюсе и в минусе.</p>
+  <p class="meta">Обновлено {mod_ru(url)} · Редакция MyLineLife, <a href="/o-proekte/#metodika">как мы работаем</a></p>
+  <form class="daily arkan-form" id="mtx" onsubmit="return false">
+    <label for="mtx-d">Дата рождения</label>
+    <input type="date" id="mtx-d" class="ym-disable-keys ym-hide-content" min="1900-01-01" max="2026-12-31" required>
+    <button class="btn btn-gold" type="submit">Рассчитать матрицу</button>
+    <div id="mtx-out" aria-live="polite"></div>
+  </form>
+</section>
+{secs[1]}
+{secs[0]}
+<section class="prose card"><h2>Что означают точки матрицы</h2><ul class="combos">{points}</ul><p>Из диагональных точек считают три предназначения:</p><ul class="combos">{purpose}</ul></section>
+{secs[2]}
+<section class="prose card"><h2>Расшифровка 22 энергий матрицы судьбы</h2>{energies}</section>
+{secs[3]}
+{secs[4]}
+{secs[5]}
+{cta("Разбор по дате рождения в боте", "В боте MyLineLife — «Код судьбы» по дате рождения, совместимость пары и расклады Таро.", "seo_matrica", "🔢 Узнать код судьбы")}
+{faq_html(qa)}
+<script>
+function matrix(v){{var p=v.split('-'),q=function(x){{return String(x).split('').reduce(function(a,c){{return a+ +c}},0)}},r=function(n){{while(n>22)n=q(n);return n}};var A=r(+p[2]),B=r(+p[1]),C=r(q(p[0])),D=r(A+B+C),E=r(A+B+C+D),F=r(A+B),G=r(B+C),H=r(C+D),I=r(D+A),P=r(r(B+D)+r(A+C)),S=r(r(F+H)+r(G+I));return {{A:A,B:B,C:C,D:D,E:E,F:F,G:G,H:H,I:I,p:P,s:S,d:r(P+S)}}}}
+(function(){{var X={json.dumps(data, ensure_ascii=False)};var f=document.getElementById('mtx'),o=document.getElementById('mtx-out');
+function dot(x,y,n,big){{return '<circle cx="'+x+'" cy="'+y+'" r="'+(big?17:13)+'" fill="#1c1630" stroke="#c9a45c" stroke-width="1.5"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="'+(big?15:12)+'" fill="#f3e6c4">'+n+'</text>'}}
+f.addEventListener('submit',function(){{var v=document.getElementById('mtx-d').value;if(!v)return;var m=matrix(v);
+var svg='<svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Схема матрицы судьбы" style="display:block;margin:12px auto"><g fill="none" stroke="#c9a45c" stroke-opacity=".5"><rect x="45" y="45" width="150" height="150"/><path d="M20 120 120 20 220 120 120 220Z"/></g>'+dot(20,120,m.A,1)+dot(120,20,m.B,1)+dot(220,120,m.C,1)+dot(120,220,m.D,1)+dot(120,120,m.E,1)+dot(45,45,m.F)+dot(195,45,m.G)+dot(195,195,m.H)+dot(45,195,m.I)+'</svg>';
+var h=X.pt.map(function(t){{var n=m[t[0]],e=X.e[n];return '<div class="daily-in"><div class="eyebrow">'+t[1]+(t[2]?' · '+t[2]:'')+'</div><h3><a href="#e'+n+'">'+n+'. '+e[0]+'</a></h3><p><b>В плюсе:</b> '+e[2]+'</p><p><b>В минусе:</b> '+e[3]+'</p></div>'}}).join('');
+o.innerHTML=svg+h;if(window.ym)ym(113777002,'reachGoal','matrix_calc');}});
+}})();
+</script>"""
+    page(url, "Матрица судьбы по дате рождения: рассчитать онлайн бесплатно — MyLineLife", desc, body,
          [article_ld(h1, desc, url), crumbs_ld(cr), faq_ld(qa)], og_type="website", priority="0.9", freq="monthly")
 
 
@@ -1487,5 +1548,5 @@ def sitemap():
 
 
 if __name__ == "__main__":
-    home(); tarot_pages(); yesno_page(); arkan_page(); compat_page(); sudba_page(); rune_pages(); day_pages(); palm_pages(); sign_pages(); notfound(); privacy(); about(); contacts(); svyatki_page(); newyear_page(); widget_files(); widget_page(); llm_info_page(); sitemap()
+    home(); tarot_pages(); yesno_page(); arkan_page(); compat_page(); sudba_page(); matrica_page(); rune_pages(); day_pages(); palm_pages(); sign_pages(); notfound(); privacy(); about(); contacts(); svyatki_page(); newyear_page(); widget_files(); widget_page(); llm_info_page(); sitemap()
     print(len(pages), "pages")
