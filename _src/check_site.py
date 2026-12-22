@@ -55,7 +55,7 @@ from bot_links import check_start  # noqa: E402
 
 
 # страницы, созданные позже запуска сайта: datePublished в разметке должен совпадать с реальной датой
-PUBLISHED_AFTER_LAUNCH = {"gadaniya-na-svyatki": "2026-11-24"}
+PUBLISHED_AFTER_LAUNCH = {"gadaniya-na-svyatki": "2026-11-24", "taro/rasklad-na-3-karty": "2026-12-22"}
 
 # формулировки реальных запросов из Search Console, на которые страница должна отвечать прямо
 REQUIRED_PHRASES = {
@@ -162,6 +162,44 @@ def bot_links_problems(name, h):
             errs.append(f"{name}: перед кнопкой бота {words} слов текста (нужно от {MIN_WORDS_BEFORE_BOT})")
     if re.search(r'http-equiv=["\']refresh|location\.(replace|assign)\(|location\.href\s*=|window\.location\s*=', h, re.I):
         errs.append(f"{name}: в HTML есть редирект (meta refresh или JS)")
+    return errs
+
+
+# «Расклад на 3 карты»: обороты, снятые редактором, и слова, которые указывают пол читателя или партнёра
+SPREAD_BANNED = re.compile(r"\b(?:он|его|ему|ним|нём)\b|приговор|Важно понимать|сердце расклада|золотая середина|\bпартнёр|\bне [^.!?—]{1,60}, а (?!не\b)", re.I)
+
+
+def spread_text_problems(name, h):
+    """Правки редактора, вероятности старших арканов, пример по трём схемам, разведение с новогодней страницей."""
+    from math import comb
+    errs = []
+    head_h2 = lambda x: {re.sub(r"<[^>]+>", "", t).strip().lower() for t in re.findall(r"<(?:h[123]|summary)[^>]*>(.*?)</(?:h[123]|summary)>", x, re.S)}
+    mainh = re.search(r"<main[^>]*>(.*?)</main>", h, re.S).group(1)
+    txt = re.sub(r"\s+", " ", text_of(mainh))
+    errs += [f"{name}: снятый редактором оборот «{m.group(0)}»" for m in SPREAD_BANNED.finditer(txt)]
+    labels = json.loads(re.search(r"var P=(\{.*?\})", h).group(1))
+    if any(v[2] != "Вероятное продолжение" for v in labels.values()):
+        errs.append(f"{name}: третья позиция должна называться «Вероятное продолжение»")
+    for c in json.loads(re.search(r"var TC=(\[.*?\]);", h, re.S).group(1)):
+        for t in c[2:]:
+            if len(re.findall(r"[.!?…](?=\s|$)", t)) != 2:
+                errs.append(f"{name}: {c[0]}: в толковании не две фразы: «{t}»")
+    total, none = comb(78, 3), comb(56, 3)
+    one = 22 * comb(56, 2)
+    for what, k in (("хотя бы один", total - none), ("два или три", total - none - one)):
+        if not re.search(rf"{what}[^%]*?{round(100 * k / total)} ?%", txt, re.I):
+            errs.append(f"{name}: нет вероятности «{what}» старших арканов ≈ {round(100 * k / total)}%")
+    ex = (re.search(r'<section[^>]*id="primer"[^>]*>(.*?)</section>', h, re.S) or [0, ""])[1]
+    if len(re.findall(r"<h3", ex)) != 3 or len(set(re.findall(r'href="/taro/([^"/]+)/"', ex))) != 3:
+        errs.append(f"{name}: нет примера «три карты по трём схемам» (section id=primer)")
+    ny = open(os.path.join(ROOT, "taro", "rasklad-na-novyy-god", "index.html"), encoding="utf8").read()
+    if 'href="/taro/rasklad-na-novyy-god/"' not in mainh:
+        errs.append(f"{name}: нет ссылки на новогодний расклад")
+    same = (head_h2(mainh) & head_h2(re.search(r"<main[^>]*>(.*?)</main>", ny, re.S).group(1))) - {"частые вопросы"}
+    if same:
+        errs.append(f"{name}: заголовки совпадают с новогодней страницей: {same}")
+    if any(re.search("нов(ый|ого) год", x) for x in head_h2(mainh)):
+        errs.append(f"{name}: заголовок под запрос новогодней страницы")
     return errs
 
 
@@ -287,7 +325,7 @@ def main():
                     if f'{g.get("n")}|{g.get("s")}' != want:
                         errs.append(f"{name}: sudba({d}) = {got}, ждали {want}")
         if rel == "taro/rasklad-na-3-karty":
-            errs += spread_problems(name, h)
+            errs += spread_problems(name, h) + spread_text_problems(name, h)
         if rel == "matrica-sudby":
             if not re.search(r'id="e8">8\. <a href="/taro/spravedlivost/"', h) or not re.search(r'id="e11">11\. <a href="/taro/sila/"', h):
                 errs.append(f"{name}: в матрице 8 должно быть Справедливостью, 11 — Силой")
