@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Сборщик сайта MyLineLife. Запуск: python3 _src/build.py (из корня репозитория).
 Генерирует HTML-страницы, sitemap.xml, robots.txt, 404.html и общий CSS."""
-import json, os, sys, html
+import re, json, os, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from data_tarot import TAROT
 MORE = {}
@@ -101,6 +101,13 @@ def first_sentence(t):
     return t.split(". ")[0].rstrip(".") + "."
 
 
+def two_sentences(t, before="", after=""):
+    """Первые две фразы толкования. Если фраза одна, добавляем первую фразу before (перед ней) или after (после)."""
+    split = lambda x: re.split(r"(?<=[.!?…])\s+", x.strip())
+    s = split(t)
+    return " ".join(s[:2] if len(s) > 1 else [x for x in (split(before)[0], s[0], split(after)[0]) if x])
+
+
 def deep_html(d):
     """Дополнительные разделы страницы из data_deepen: абзацы через пустую строку."""
     if not d:
@@ -161,7 +168,8 @@ def faq_ld(qa):
 
 
 # страницы, вышедшие позже запуска сайта (24.10.2026): реальная дата публикации
-PUBLISHED = {"/gadaniya-na-svyatki/": "2026-11-24", "/taro/rasklad-na-novyy-god/": "2026-12-20"}
+PUBLISHED = {"/gadaniya-na-svyatki/": "2026-11-24", "/taro/rasklad-na-novyy-god/": "2026-12-20",
+             "/taro/rasklad-na-3-karty/": "2026-12-22"}
 
 
 def article_ld(title, desc, url):
@@ -885,21 +893,23 @@ def spread_page():
     """Онлайн-расклад Таро на 3 карты по теме (любовь / работа / общий вопрос), 22.12.2026."""
     url = "/taro/rasklad-na-3-karty/"
     cr = [("Главная", "/"), ("Значения карт Таро", "/taro/"), ("Расклад на 3 карты", url)]
-    # карта: [slug, название, общее, перевёрнутое, любовь, работа] — первые фразы толкований из справочника
-    cards = [[c["slug"], c["name"]] + [first_sentence(c[k]) for k in ("general", "reversed", "love", "work")] for c in TAROT + MINOR]
+    # карта: [slug, название, общее, перевёрнутое, любовь, работа] — по две фразы из справочника
+    cards = [[c["slug"], c["name"]] + [two_sentences(c["general"]), two_sentences(c["reversed"], before=c["general"])] + [two_sentences(c[k], after=c["advice"]) for k in ("love", "work")] for c in TAROT + MINOR]
     topics = {k: v[1] for k, v in data_spread.TOPICS.items()}
     opts = "".join(f'<option value="{k}">{v[0]}</option>' for k, v in data_spread.TOPICS.items())
     para = lambda t: "".join(f"<p>{x}</p>" for x in t.split("\n\n"))
     secs = [f'<section class="prose card"><h2>{h}</h2>{para(t)}</section>' for h, t in data_spread.SECTIONS]
     schemes = "".join(f'<h3>{i}. {n}</h3><p><b>Позиции:</b> {" — ".join(pos)}.</p><p>{t}</p>' for i, (n, pos, t) in enumerate(data_spread.SCHEMES, 1))
+    odds = "".join(f"<tr><td>{a}</td><td>≈ {b}</td></tr>" for a, b in data_spread.ODDS_ROWS)
+    example = "".join(f"<h3>{n}</h3><p>{t}</p>" for (n, _, _), t in zip(data_spread.SCHEMES, data_spread.EXAMPLE))
     qa = data_spread.FAQ
     h1 = "Расклад Таро на 3 карты онлайн бесплатно"
-    desc = "Расклад Таро на 3 карты онлайн бесплатно: прошлое, настоящее и будущее для вопроса о любви, работе или жизни. Позиции, перевёрнутые карты и схемы."
+    desc = "Расклад Таро на 3 карты онлайн бесплатно: прошлое, настоящее и вероятное продолжение. Темы любви и работы, перевёрнутые карты, схемы и разбор примера."
     body = f"""{breadcrumbs(cr)}
 <section class="hub-head">
   <div class="eyebrow">Таро · онлайн · бесплатно</div>
   <h1>{h1}</h1>
-  <p class="lead">Выбери тему, подумай о своём вопросе и нажми кнопку: из колоды в 78 карт выпадут три разные карты — прошлое, настоящее и будущее. У каждой карты есть короткое толкование и ссылка на полное значение. Ниже — как читать расклад, задавать вопрос и понимать перевёрнутые карты.</p>
+  <p class="lead">Выбери тему, подумай о своём вопросе и нажми кнопку. Из колоды в 78 карт выпадут три: прошлое, настоящее и вероятное продолжение. У каждой есть короткое толкование и ссылка на полное значение. Ниже описано, как задать вопрос и связать карты между собой.</p>
   <p class="meta">Обновлено {mod_ru(url)} · Редакция MyLineLife, <a href="/o-proekte/#metodika">как мы работаем</a></p>
   <form class="daily arkan-form" id="sp" onsubmit="return false">
     <label for="sp-t">Тема расклада</label>
@@ -910,9 +920,11 @@ def spread_page():
 </section>
 {"".join(secs[:2])}
 <section class="prose card"><h2>Схемы расклада на 3 карты</h2><p>{data_spread.SCHEMES_INTRO}</p>{schemes}</section>
+<section class="prose card" id="primer"><h2>{data_spread.EXAMPLE_TITLE}</h2><p>{data_spread.EXAMPLE_INTRO}</p>{example}<p>{data_spread.EXAMPLE_OUTRO}</p></section>
 {"".join(secs[2:])}
-<section class="prose card"><h2>Другие инструменты Таро</h2><p>Для быстрого ответа на закрытый вопрос подойдёт <a href="/taro/da-ili-net/">Таро да или нет</a>, а для подсказки на сутки — <a href="/taro/karta-dnya/">карта дня</a>. Толкования всех карт в прямом и перевёрнутом положении собраны в <a href="/taro/">справочнике значений карт Таро</a>.</p></section>
-{cta("Расклад на твой вопрос в боте", "В боте MyLineLife расклад на три карты делается под твой вопрос о любви, работе или выборе: карты читаются вместе, как одна история, с советом в конце.", "seo_spread", "🃏 Сделать расклад в боте")}
+<section class="prose card"><h2>{data_spread.ODDS_TITLE}</h2><p>{data_spread.ODDS_INTRO}</p><div class="tbl"><table style="min-width:0"><thead><tr><th scope="col">Старших арканов в раскладе</th><th scope="col">Вероятность</th></tr></thead><tbody>{odds}</tbody></table></div><p>{data_spread.ODDS_OUTRO}</p></section>
+<section class="prose card"><h2>Другие инструменты Таро</h2><p>Для подсказки на сутки есть <a href="/taro/karta-dnya/">карта дня</a>. Подвести итоги и наметить тему следующих двенадцати месяцев поможет <a href="/taro/rasklad-na-novyy-god/">расклад Таро на Новый год 2027</a>. Толкования всех карт в прямом и перевёрнутом положении собраны в <a href="/taro/">справочнике значений карт Таро</a>.</p></section>
+{cta("Расклад на твой вопрос в боте", "В боте MyLineLife расклад на три карты делается под твой вопрос о любви, работе или выборе: карты читаются вместе, в конце есть совет.", "seo_spread", "🃏 Сделать расклад в боте")}
 {faq_html(qa)}
 <script>
 var TC={json.dumps(cards, ensure_ascii=False)};
@@ -1301,7 +1313,7 @@ def day_pages():
 <section><h2>Значения карт дня: старшие арканы</h2><div class="chips">{chips}<a class="chip more" href="/taro/">Все 78 карт →</a></div></section>
 {cta("Карта дня каждое утро", "Подпишись на канал или открой бота: карта дня и руна дня бесплатно каждое утро, а полный расклад на свой вопрос можно сделать в боте MyLineLife.", "seo_taro_karta_dnya", "🎴 Получить карту дня")}
 {faq_html(qa)}
-<p>Если одной карты мало, сделай <a href="/taro/rasklad-na-3-karty/">расклад Таро на 3 карты онлайн</a>: прошлое, настоящее и будущее по теме любви, работы или общего вопроса.</p>
+<p>Если одной карты мало, сделай <a href="/taro/rasklad-na-3-karty/">расклад Таро на 3 карты онлайн</a>: прошлое, настоящее и вероятное продолжение по теме любви, работы или общего вопроса.</p>
 <p class="muted">Карта дня не заменяет советов специалистов. Хотите карту дня на своём сайте? Возьмите <a href="/vidzhet-karta-dnya/">бесплатный виджет</a>.</p>
 <script>
 (function(){{var C={json.dumps(data, ensure_ascii=False)};var el=document.getElementById('kd');if(!el)return;
