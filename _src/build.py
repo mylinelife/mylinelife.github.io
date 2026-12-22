@@ -20,7 +20,7 @@ from data_runes_extra1 import EXTRA1
 from data_runes_extra2 import EXTRA2
 from data_runes_extra3 import PRACTICE
 RUNE_X = {**EXTRA1, **EXTRA2}
-from data_hubs_extra import SUIT_X, RUNES_HUB_X, PALM_X, PALM_SHOWS, HUB_SOURCES
+from data_hubs_extra import SUIT_X, RUNES_HUB_X, PALM_X, PALM_SHOWS, HUB_SOURCES, TAROT_HUB, RUNES_HUB, SUIT_HUB
 from data_minor import MINOR, SUITS
 from data_deepen import RUNE_DEEP, CARD_DEEP, DAY_DEEP, PALM_DEEP, SUIT_DEEP, MODIFIED
 from data_rework import REWORK
@@ -513,6 +513,11 @@ def card_page(c, deck, i, eyebrow, crumbs_mid, others_title, others, hub_url, hu
     page(url, title, desc, body, [article_ld(h1, desc, url), crumbs_ld(cr), faq_ld(qa)], priority="0.8")
 
 
+# 22.12.2026: свой текст хабов Таро, рун и мастей
+for _u in ("/taro/", "/runy/", "/taro/kubki/", "/taro/mechi/", "/taro/pentakli/"):
+    MODIFIED[_u] = "2026-12-22"
+
+
 def tile(c, top):
     return f'<a class="card tile" href="/taro/{c["slug"]}/"><span class="tnum">{top}</span><h3>{c["name"]}</h3><p>{", ".join(c["kw"][:3])}</p></a>'
 
@@ -528,10 +533,10 @@ def tarot_pages():
                       f"Другие карты масти {s['gen']}", deck, hub, s["name"], {"Паж":"✦","Рыцарь":"♞","Королева":"♛","Король":"♚"}.get(c["num"], c["num"]))
         # хаб масти
         cr = [("Главная", "/"), ("Значения карт Таро", "/taro/"), (s["name"], hub)]
-        qa = [(f"Что означает масть {s['gen']} в Таро?", s["intro"]),
+        qa = ([] if s['slug'] in SUIT_HUB else [(f"Что означает масть {s['gen']} в Таро?", s["intro"])]) + [
               (f"Сколько карт в масти {s['gen']}?", f"14 карт: от Туза до Десятки и четыре придворные карты — Паж, Рыцарь, Королева и Король {s['gen']}."),
               (f"Какой стихии соответствует масть {s['gen']}?", f"Стихия масти — {s['element'].lower()}. Её темы: {s['theme']}.")]
-        qa += SUIT_DEEP.get(s['slug'], {}).get('faq', [])
+        qa += SUIT_DEEP.get(s['slug'], {}).get('faq', []) + SUIT_HUB.get(s['slug'], {}).get('faq', [])
         others = ''.join(f'<a class="chip" href="/taro/{o["slug"]}/">{o["name"]}</a>' for o in SUITS if o is not s)
         body = f"""{breadcrumbs(cr)}
 <section class="hub-head">
@@ -543,7 +548,7 @@ def tarot_pages():
 <section class="prose card"><h2>Числовые карты масти {s['gen']}</h2><p>{SUIT_X[s['slug']]['numbers']}</p></section>
 <section class="prose card"><h2>Придворные карты масти {s['gen']}</h2><p>{SUIT_X[s['slug']]['courts']}</p></section>
 <section class="prose card"><h2>Масть {s['gen']} в раскладе</h2><p>{SUIT_X[s['slug']]['spread']}</p></section>
-{deep_html(SUIT_DEEP.get(s['slug']))}
+{deep_html(SUIT_DEEP.get(s['slug']))}{deep_html(SUIT_HUB.get(s['slug']))}
 {cta("Задай вопрос картам", "Расклад Таро на любовь, работу или выбор — в боте MyLineLife. Карта дня бесплатно каждое утро.", f"seo_taro_{s['slug']}", "🎴 Сделать расклад")}
 {faq_html(qa)}
 <section><h2>Другие масти и старшие арканы</h2><div class="chips">{others}<a class="chip" href="/taro/">Старшие арканы</a></div></section>"""
@@ -559,7 +564,7 @@ def tarot_pages():
 <div class="grid tiles">{''.join(tile(c, c['num']) for c in MINOR if c['suit']==s['slug'])}</div></section>""" for s in SUITS)
     qa = [("Сколько карт в колоде Таро?", "В классической колоде 78 карт: 22 старших аркана и 56 младших. Младшие арканы делятся на четыре масти: Жезлы, Кубки, Мечи и Пентакли."),
           ("Чем старшие арканы отличаются от младших?", "Старшие арканы описывают большие жизненные темы и этапы, а младшие — повседневные события, чувства и дела."),
-          ("Как сделать расклад Таро онлайн?", "Открой бота @mylinelife_bot в Telegram, задай вопрос и выбери расклад. Карта дня — бесплатно каждый день.")]
+          ("Как сделать расклад Таро онлайн?", "Открой бота @mylinelife_bot в Telegram, задай вопрос и выбери расклад. Карта дня — бесплатно каждый день.")] + TAROT_HUB["faq"]
     body = f"""{breadcrumbs(cr)}
 <section class="hub-head">
   <div class="eyebrow">Справочник</div>
@@ -572,11 +577,7 @@ def tarot_pages():
 <section><h2>Старшие арканы</h2><p class="muted">Большие жизненные темы и этапы</p><div class="grid tiles">{''.join(tile(c, c['num']) for c in TAROT)}</div></section>
 {summary_table('Таблица: значение 22 старших арканов', ['№', 'Карта', 'Ключевые слова', 'Да или нет'], [(c['num'], f'<a href="/taro/{c["slug"]}/">{c["name"]}</a>', ', '.join(c['kw'][:3]), c['yesno']) for c in TAROT])}
 {suits_html}
-<section class="prose card">
-  <h2>Как читать карты Таро</h2>
-  <p>Каждая карта несёт несколько слоёв смысла. Прямое положение показывает основное значение, перевёрнутое — его ослабленную, задержанную или искажённую форму. В раскладе важна и позиция: одна и та же карта по-разному звучит в позиции «прошлое», «препятствие» или «совет».</p>
-  <p>Если в раскладе много старших арканов, ситуация воспринимается как значимая. Преобладание одной масти подсказывает сферу: Жезлы — дела и энергия, Кубки — чувства, Мечи — мысли и конфликты, Пентакли — деньги и материальное. Помни, что Таро — это повод взглянуть на ситуацию по-новому, а не готовый ответ.</p>
-</section>
+{deep_html(TAROT_HUB)}
 {sources_html("taro")}
 {cta("Задай свой вопрос картам", "Расклад Таро на любовь, работу или выбор — в боте MyLineLife. Карта дня бесплатно каждое утро.", "seo_taro_hub", "🎴 Сделать расклад")}
 {faq_html(qa)}
@@ -717,7 +718,7 @@ def rune_pages():
         groups += f'<section><h2>Ætt {aett}</h2><div class="grid tiles rtiles">{tiles}</div></section>'
     qa = [("Сколько рун в Старшем Футарке?", "24 руны, разделённые на три группы по восемь — эттира: Фрейра, Хеймдалля и Тюра."),
           ("Какие руны не имеют перевёрнутого положения?", "Симметричные руны: Гебо, Хагалаз, Наутиз, Иса, Йера, Эйваз, Соулу, Ингуз и Дагаз. Они читаются одинаково в любом положении."),
-          ("Как погадать на рунах онлайн?", "Открой бота @mylinelife_bot в Telegram: руна дня бесплатно, а также расклады на рунах на свой вопрос.")]
+          ("Как погадать на рунах онлайн?", "Открой бота @mylinelife_bot в Telegram: руна дня бесплатно, а также расклады на рунах на свой вопрос.")] + RUNES_HUB["faq"]
     body = f"""{breadcrumbs(cr)}
 <section class="hub-head">
   <div class="eyebrow">Справочник</div>
@@ -732,11 +733,8 @@ def rune_pages():
 <section class="prose card"><h2>История Старшего Футарка</h2><p>{RUNES_HUB_X['history']}</p></section>
 <section class="prose card"><h2>Три эттира и их смысл</h2><p>{RUNES_HUB_X['aetts']}</p></section>
 <section class="prose card"><h2>Простые расклады на рунах</h2><p>{RUNES_HUB_X['spreads']}</p></section>
+{deep_html(RUNES_HUB)}
 <section class="prose card"><h2>Частые ошибки новичков</h2><p>{RUNES_HUB_X['mistakes']}</p></section>
-<section class="prose card">
-  <h2>Как читать руны</h2>
-  <p>Руна, выпавшая прямо, показывает своё основное значение. Перевёрнутая — ослабленное или противоположное. Девять рун симметричны и переворачиваться не могут. Самый простой расклад — одна руна на день или на вопрос: она подсказывает настроение и совет.</p>
-</section>
 {sources_html("runy")}
 {cta("Руна дня ждёт тебя", "Руна дня бесплатно каждое утро и расклады на рунах — в боте MyLineLife.", "seo_runy_hub", "ᚠ Вытянуть руну")}
 {faq_html(qa)}"""
