@@ -125,6 +125,7 @@ def deep_html(d):
 # Страницы из индекса Google (check_site.GOOGLE_INDEX) не добавлять.
 REWORKED = [
     "/taro/solnce/", "/taro/zvezda/", "/taro/mir/", "/taro/sud/", "/taro/otshelnik/", "/taro/dyavol/",
+    "/taro/imperatrica/", "/taro/kolesnica/", "/taro/koleso-fortuny/", "/taro/poveshennyy/", "/taro/mag/", "/taro/shut/",
 ]
 # 22.12.2026: переработка карт и исправление ошибок из аудита
 for _u in REWORKED + ["/taro/rycar-pentakley/", "/taro/mag/", "/taro/smert/", "/taro/kubki/", "/hiromantiya/"]:
