@@ -23,6 +23,7 @@ RUNE_X = {**EXTRA1, **EXTRA2}
 from data_hubs_extra import SUIT_X, RUNES_HUB_X, PALM_X, PALM_SHOWS, HUB_SOURCES
 from data_minor import MINOR, SUITS
 from data_deepen import RUNE_DEEP, CARD_DEEP, DAY_DEEP, PALM_DEEP, SUIT_DEEP, MODIFIED
+from data_rework import REWORK
 import data_arkan
 import data_llm
 import data_compat
@@ -117,6 +118,46 @@ def deep_html(d):
         return ""
     return "".join(f'<section class="prose card"><h2>{h}</h2>' + "".join(f"<p>{x}</p>" for x in t.split("\n\n")) + "</section>"
                    for h, t in d["sections"])
+
+
+# Переработанные страницы: свой текст и порядок разделов, короткий дисклеймер, 4-6 связанных страниц с пояснением,
+# в FAQ только новые вопросы. Чтобы добавить карту или руну: текст в data_rework.REWORK и URL сюда.
+# Страницы из индекса Google (check_site.GOOGLE_INDEX) не добавлять.
+REWORKED = [
+    "/taro/solnce/", "/taro/zvezda/", "/taro/mir/", "/taro/sud/", "/taro/otshelnik/", "/taro/dyavol/",
+]
+# 22.12.2026: переработка карт и исправление ошибок из аудита
+for _u in REWORKED + ["/taro/rycar-pentakley/", "/taro/mag/", "/taro/smert/", "/taro/kubki/", "/hiromantiya/"]:
+    MODIFIED[_u] = "2026-12-22"
+
+
+def rework_of(url):
+    """Новый текст страницы, если она в списке REWORKED, иначе None (страница собирается по старому шаблону)."""
+    return REWORK[url] if url in REWORKED else None
+
+
+def rework_sections(rw, yesno=""):
+    """Разделы переработанной страницы в её собственном порядке; вложенный список = два раздела рядом."""
+    def one(h, t, cls):
+        big = f'<p class="big">{yesno}</p>' if yesno and h.endswith(": да или нет") else ""
+        return f'<section class="{cls}{" yes" if big else ""}"><h2>{h}</h2>{big}' + "".join(f"<p>{x}</p>" for x in t.split("\n\n")) + "</section>"
+    return "".join('<div class="entry-grid">' + "".join(one(*x, "card") for x in s) + "</div>" if isinstance(s, list)
+                   else one(*s, "prose card") for s in rw["sections"])
+
+
+def rework_meta(url):
+    """Дата, редакция и оговорка одной строкой вместо трёх."""
+    return (f'<p class="meta">Обновлено {mod_ru(url)} · Редакция MyLineLife, толкования носят развлекательный характер · '
+            f'<a href="/o-proekte/#metodika">как мы работаем</a></p>')
+
+
+def rework_related(rw):
+    """4-6 связанных страниц с пояснением вместо списка всех соседей."""
+    title, items = rw["related"]
+    li = "".join(f'<li><a href="{u}">{n}</a>: {why}</li>' for u, n, why in items)
+    return f'<section class="prose card" data-related><h2>{title}</h2><ul class="combos">{li}</ul></section>'
+
+
 pages = []  # (path, priority, changefreq)
 
 
@@ -166,6 +207,8 @@ def crumbs_ld(items):
 
 
 def faq_ld(qa):
+    if not qa:
+        return None
     return {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
 
@@ -208,6 +251,7 @@ def page(url, title, desc, body, graph=(), og_type="article", priority="0.7", fr
         if len(title) > 70 and title.endswith(suf):
             title = title[:-len(suf)]
     canon = SITE + url
+    graph = [g for g in graph if g]  # пустой FAQ не даёт разметки
     pimg = img_for(url) if og_type == "article" else None
     if pimg:
         alt = title.split(" | ")[0].split(" — ")[0]
@@ -314,6 +358,8 @@ def cta(title, text, src, label="🔮 Открыть MyLineLife в Telegram"):
 
 
 def faq_html(qa):
+    if not qa:
+        return ""
     return '<section class="faq"><h2>Частые вопросы</h2>' + ''.join(
         f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in qa) + '</section>'
 
@@ -402,34 +448,32 @@ def often_html(links):
 def card_page(c, deck, i, eyebrow, crumbs_mid, others_title, others, hub_url, hub_label, sigil_top):
     n = len(deck)
     url = f"/taro/{c['slug']}/"
+    rw = rework_of(url)
     title = f"{c['name']}: значение карты Таро в любви | MyLineLife"
     desc = f"Значение карты {c['name']} в Таро: {', '.join(c['kw'][:3])}. Прямое и перевёрнутое положение, любовь, работа, совет и ответ «да или нет»."
     if len(desc) > 160:
         desc = desc.replace(", совет и ответ «да или нет»", " и совет")
     h1 = f"Карта Таро {c['name']}: значение и толкование"
     prev = deck[(i - 1) % n]; nxt = deck[(i + 1) % n]
-    qa = [(f"Что означает карта {c['name']} в Таро?", c["general"]),
-          (f"Что значит перевёрнутая карта {c['name']}?", c["reversed"]),
-          (f"Что означает {c['name']} в любви и отношениях?", c["love"]),
-          (f"{c['name']}: да или нет?", f"В раскладе «да или нет» карта {c['name']} обычно трактуется как «{c['yesno']}».")]
-    mo = MORE.get(c['slug'])
-    if mo:
-        qa += list(mo['faq'])
-    qa += CARD_DEEP.get(c['slug'], {}).get('faq', [])
+    if rw:
+        qa = rw["faq"]
+    else:
+        qa = [(f"Что означает карта {c['name']} в Таро?", c["general"]),
+              (f"Что значит перевёрнутая карта {c['name']}?", c["reversed"]),
+              (f"Что означает {c['name']} в любви и отношениях?", c["love"]),
+              (f"{c['name']}: да или нет?", f"В раскладе «да или нет» карта {c['name']} обычно трактуется как «{c['yesno']}».")]
+        mo = MORE.get(c['slug'])
+        if mo:
+            qa += list(mo['faq'])
+        qa += CARD_DEEP.get(c['slug'], {}).get('faq', [])
     cr = [("Главная", "/"), ("Значения карт Таро", "/taro/")] + crumbs_mid + [(c["name"], url)]
     chips = ''.join(f'<a class="chip" href="/taro/{t["slug"]}/">{t["name"]}</a>' for t in others if t is not c)
-    body = f"""{breadcrumbs(cr)}
-<article class="entry">
-  <header class="entry-head">
-    <div class="sigil tarot-sigil" aria-hidden="true"><span class="num{" word" if len(sigil_top)>4 else ""}">{sigil_top}</span><span class="nm">{c['name']}</span></div>
-    <div>
-      <div class="eyebrow">{eyebrow}</div>
-      <h1>{h1}</h1>
-      <p class="lead">{c['general']}</p>
-      <ul class="kw">{''.join(f'<li>{k}</li>' for k in c['kw'])}</ul>
-    </div>
-  </header>
-  <p class="meta">Обновлено {mod_ru(url)} · Толкования составлены редакцией MyLineLife по классической традиции, <a href="/o-proekte/#metodika">как мы работаем</a></p>
+    lead = rw["lead"] if rw else c["general"]
+    if rw:
+        content = rework_meta(url) + "\n  " + rework_sections(rw, c["yesno"])
+        related = rework_related(rw) + '\n<p class="chips"><a class="chip more" href="/taro/">Все 78 карт →</a><a class="chip more" href="/taro/da-ili-net/">Таро да или нет →</a></p>'
+    else:
+        content = f"""<p class="meta">Обновлено {mod_ru(url)} · Толкования составлены редакцией MyLineLife по классической традиции, <a href="/o-proekte/#metodika">как мы работаем</a></p>
   <div class="entry-grid">
     <section class="card"><h2>Перевёрнутая карта {c['name']}</h2><p>{c['reversed']}</p></section>
     <section class="card"><h2>{c['name']} в любви и отношениях</h2><p>{c['love']}</p></section>
@@ -438,7 +482,20 @@ def card_page(c, deck, i, eyebrow, crumbs_mid, others_title, others, hub_url, hu
     <section class="card yes"><h2>{c['name']}: да или нет</h2><p class="big">{c['yesno']}</p><p>Ответ зависит от вопроса и соседних карт в раскладе.</p></section>
   </div>
   {more_html(c, mo)}{deep_html(CARD_DEEP.get(c['slug']))}
-  <p class="muted">Значение карты в конкретном раскладе зависит от вопроса и позиции. Описание приведено по традиции колоды Райдера — Уэйта и носит развлекательный характер.</p>
+  <p class="muted">Значение карты в конкретном раскладе зависит от вопроса и позиции. Описание приведено по традиции колоды Райдера — Уэйта и носит развлекательный характер.</p>"""
+        related = f"""<section><h2>{others_title}</h2><div class="chips">{chips}<a class="chip more" href="/taro/">Все 78 карт →</a><a class="chip more" href="/taro/da-ili-net/">Таро да или нет →</a>{'<a class="chip more" href="/taro/arkan-po-date-rozhdeniya/">Аркан по дате рождения →</a>' if deck is TAROT else ''}</div></section>"""
+    body = f"""{breadcrumbs(cr)}
+<article class="entry">
+  <header class="entry-head">
+    <div class="sigil tarot-sigil" aria-hidden="true"><span class="num{" word" if len(sigil_top)>4 else ""}">{sigil_top}</span><span class="nm">{c['name']}</span></div>
+    <div>
+      <div class="eyebrow">{eyebrow}</div>
+      <h1>{h1}</h1>
+      <p class="lead">{lead}</p>
+      <ul class="kw">{''.join(f'<li>{k}</li>' for k in c['kw'])}</ul>
+    </div>
+  </header>
+  {content}
 </article>
 {cta(f"Выпадет ли тебе {c['name']}?", "Задай свой вопрос в боте MyLineLife и получи расклад Таро прямо в Telegram.", f"seo_taro_{c['slug']}", "🎴 Сделать расклад")}
 <nav class="pager" aria-label="Соседние карты">
@@ -447,7 +504,7 @@ def card_page(c, deck, i, eyebrow, crumbs_mid, others_title, others, hub_url, hu
   <a href="/taro/{nxt['slug']}/">{nxt['name']} →</a>
 </nav>
 {faq_html(qa)}
-<section><h2>{others_title}</h2><div class="chips">{chips}<a class="chip more" href="/taro/">Все 78 карт →</a><a class="chip more" href="/taro/da-ili-net/">Таро да или нет →</a>{'<a class="chip more" href="/taro/arkan-po-date-rozhdeniya/">Аркан по дате рождения →</a>' if deck is TAROT else ''}</div></section>"""
+{related}"""
     page(url, title, desc, body, [article_ld(h1, desc, url), crumbs_ld(cr), faq_ld(qa)], priority="0.8")
 
 
@@ -562,21 +619,18 @@ def rune_pages():
         qa += [(f"Руна {r['name']}: да или нет?", x["yesno"]),
                (f"Как читать руну {r['name']} в раскладе?", x["spread"])]
         qa += RUNE_DEEP.get(r['slug'], {}).get('faq', [])
+        rw = rework_of(url)
+        if rw:
+            qa = rw["faq"]
         combos_html = "".join(f'<li><a href="/runy/{cs}/">{RUNE_BY[cs]["sym"]} {RUNE_BY[cs]["name"]}</a> — {ct}</li>' for cs, ct in x["combos"])
         cr = [("Главная", "/"), ("Значения рун", "/runy/"), (r["name"], url)]
         others = ''.join(f'<a class="chip" href="/runy/{t["slug"]}/"><b>{t["sym"]}</b> {t["name"]}</a>' for t in RUNES if t is not r) + '<a class="chip" href="/runy/odin/">Пустая руна (руна Одина)</a>'
-        body = f"""{breadcrumbs(cr)}
-<article class="entry">
-  <header class="entry-head">
-    <div class="sigil rune-sigil" aria-hidden="true">{r['sym']}</div>
-    <div>
-      <div class="eyebrow">Старший Футарк · Ætt {r['aett']} · звук «{r['lit']}»</div>
-      <h1>{h1}</h1>
-      <p class="lead">{r['general']}</p>
-      <ul class="kw"><li>«{r['meaning']}»</li>{''.join(f'<li>{k}</li>' for k in r['kw'])}</ul>
-    </div>
-  </header>
-  <p class="meta">Обновлено {mod_ru(url)} · Толкования составлены редакцией MyLineLife по классической традиции, <a href="/o-proekte/#metodika">как мы работаем</a></p>
+        lead = rw["lead"] if rw else r["general"]
+        if rw:
+            content = rework_meta(url) + "\n  " + rework_sections(rw)
+            related = rework_related(rw) + '\n<p class="chips"><a class="chip more" href="/runy/">Все руны →</a></p>'
+        else:
+            content = f"""<p class="meta">Обновлено {mod_ru(url)} · Толкования составлены редакцией MyLineLife по классической традиции, <a href="/o-proekte/#metodika">как мы работаем</a></p>
   <div class="entry-grid">
     <section class="card"><h2>{'Перевёрнутая руна ' + r['name'] if r['rev'] else 'Перевёрнутое положение'}</h2><p>{revtxt}</p></section>
     <section class="card"><h2>Руна {r['name']} в любви</h2><p>{r['love']}</p></section>
@@ -588,7 +642,20 @@ def rune_pages():
   <section class="prose card"><h2>Сочетания руны {r['name']} с другими рунами</h2><ul class="combos">{combos_html}</ul></section>
   <section class="prose card"><h2>Руна {r['name']}: да или нет</h2><p>{x['yesno']}</p></section>
   <section class="prose card"><h2>Руна {r['name']} как руна дня: практика</h2><p>{PRACTICE[r['slug']]}</p></section>{deep_html(RUNE_DEEP.get(r['slug']))}
-  <p class="muted">Толкование дано по традиции Старшего Футарка и носит развлекательный характер.</p>
+  <p class="muted">Толкование дано по традиции Старшего Футарка и носит развлекательный характер.</p>"""
+            related = f"""<section><h2>Другие руны Футарка</h2><div class="chips">{others}</div></section>"""
+        body = f"""{breadcrumbs(cr)}
+<article class="entry">
+  <header class="entry-head">
+    <div class="sigil rune-sigil" aria-hidden="true">{r['sym']}</div>
+    <div>
+      <div class="eyebrow">Старший Футарк · Ætt {r['aett']} · звук «{r['lit']}»</div>
+      <h1>{h1}</h1>
+      <p class="lead">{lead}</p>
+      <ul class="kw"><li>«{r['meaning']}»</li>{''.join(f'<li>{k}</li>' for k in r['kw'])}</ul>
+    </div>
+  </header>
+  {content}
 </article>
 {cta(f"Какая руна выпадет тебе сегодня?", "Руна дня бесплатно каждое утро и расклады на рунах — в боте MyLineLife.", f"seo_runa_{r['slug']}", "ᚠ Вытянуть руну")}
 <nav class="pager" aria-label="Соседние руны">
@@ -598,7 +665,7 @@ def rune_pages():
   <a href="/runy/{nxt['slug']}/">{nxt['name']} →</a>
 </nav>
 {faq_html(qa)}
-<section><h2>Другие руны Футарка</h2><div class="chips">{others}</div></section>"""
+{related}"""
         page(url, title, desc, body, [article_ld(h1, desc, url), crumbs_ld(cr), faq_ld(qa)], priority="0.8")
 
     # руна Одина (пустая)
@@ -759,8 +826,8 @@ def palm_pages():
 
     url = "/hiromantiya/"
     cr = [("Главная", "/"), ("Хиромантия", url)]
-    tiles = ''.join(f'<a class="card tile" href="/hiromantiya/{p["slug"]}/"><span class="dot" style="background:{p["color"]}"></span><h3>{p["name"]}</h3><p>{p["general"][:110].rsplit(" ",1)[0]}…</p></a>' for p in PALM_MAIN)
-    minor_tiles = ''.join(f'<a class="card tile" href="/hiromantiya/{p["slug"]}/"><span class="dot" style="background:{p["color"]}"></span><h3>{p["name"]}</h3><p>{p["where"][:120].rsplit(" ",1)[0]}…</p></a>' for p in PALM_MINOR)
+    tiles = ''.join(f'<a class="card tile" href="/hiromantiya/{p["slug"]}/"><span class="dot" style="background:{p["color"]}"></span><h3>{p["name"]}</h3><p>{first_sentence(p["general"])}</p></a>' for p in PALM_MAIN)
+    minor_tiles = ''.join(f'<a class="card tile" href="/hiromantiya/{p["slug"]}/"><span class="dot" style="background:{p["color"]}"></span><h3>{p["name"]}</h3><p>{first_sentence(p["where"])}</p></a>' for p in PALM_MINOR)
     qa = [("Какую руку смотрят в хиромантии?", "Обычно смотрят ведущую руку: правую у правшей и левую у левшей. Вторую руку иногда читают как врождённые склонности."),
           ("Можно ли погадать по ладони по фото?", "Да. Пришли фото ладони в бот @mylinelife_bot: раскрытая ведущая рука, ровный свет, линии хорошо видны."),
           ("Меняются ли линии на руке?", "Да, со временем рисунок линий может меняться, поэтому ладонь стоит иногда разглядывать заново.")]

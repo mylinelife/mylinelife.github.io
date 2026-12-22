@@ -48,6 +48,8 @@ MIN_WORDS = {
 }
 # страницы, правленные после 24.10: lastmod в sitemap должен быть новее общего
 MODIFIED_AFTER_BASE = list(MIN_WORDS) + ["hiromantiya/liniya-serdca", "hiromantiya/liniya-zhizni", "runy/odin"]
+# страницы с новым содержанием 22.12.2026: дата в sitemap должна совпадать
+MODIFIED_2212 = [f"taro/{s}" for s in ("solnce", "zvezda", "mir", "sud", "otshelnik", "dyavol", "rycar-pentakley", "mag", "smert", "kubki")] + ["hiromantiya"]
 
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -178,6 +180,75 @@ def bot_links_problems(name, h):
     return errs
 
 
+# страницы, которые Google держит в индексе (22.12.2026): их HTML не меняем и в REWORKED не включаем
+GOOGLE_INDEX = ["/"] + [f"/taro/{s}/" for s in (
+    "spravedlivost", "da-ili-net", "zhezly", "korol-mechey", "semerka-zhezlov", "dvoyka-zhezlov", "chetverka-kubkov",
+    "devyatka-zhezlov", "vlyublennye", "verhovnaya-zhrica", "luna", "shesterka-pentakley", "semerka-pentakley",
+    "tuz-kubkov", "devyatka-kubkov", "semerka-mechey", "bashnya")] + [f"/runy/{s}/" for s in ("nautiz", "kenaz", "isa", "berkana", "teyvaz")]
+# заведомо неверные формулировки из аудита 21.12.2026
+WRONG = {"taro/rycar-pentakley": "который не скачет", "taro/mag": "держит в руках все четыре стихии",
+         "taro/smert": 'Со <a href="/taro/imperatrica/">', "taro/kubki": "в расчёте на эмоции"}
+OLD_DISCLAIMERS = ("Ответ зависит от вопроса и соседних карт", "Значение карты в конкретном раскладе зависит",
+                   "Толкования составлены редакцией", "Толкование дано по традиции")
+
+
+def sentences(t):
+    """Предложения от 5 слов без разметки, регистра и знаков: для поиска дословных повторов."""
+    out = set()
+    for block in re.split(r"</(?:p|h\d|li|summary|a|span)>", re.sub(r"<script.*?</script>", " ", t, flags=re.S)):
+        for x in re.split(r"[.!?…]+", re.sub(r"<[^>]+>", "", block)):
+            w = re.findall(r"[а-яёa-z0-9]+", x.lower())
+            if len(w) >= 5:
+                out.add(" ".join(w))
+    return out
+
+
+def rework_parts(h):
+    """Свой текст страницы: статья без служебной строки, FAQ, блок связанных карт."""
+    art = (re.search(r'<article class="entry">(.*?)</article>', h, re.S) or [0, ""])[1]
+    art = re.sub(r'<p class="meta">.*?</p>', "", art, flags=re.S)
+    faq = (re.search(r'<section class="faq">(.*?)</section>', h, re.S) or [0, ""])[1]
+    rel = (re.search(r'<section[^>]*data-related[^>]*>(.*?)</section>', h, re.S) or [0, ""])[1]
+    return art, faq, rel
+
+
+def rework_problems(all_html):
+    """Требования к переработанным страницам (build.REWORKED): нет повторов внутри страницы и между страницами."""
+    from build import REWORKED, faq_html, faq_ld
+    errs = []
+    if faq_html([]) or faq_ld([]):
+        errs.append("пустой FAQ выводит блок или разметку")
+    errs += [f"{u}: страница из индекса Google попала в REWORKED" for u in REWORKED if u in GOOGLE_INDEX]
+    said = {u: sentences(" ".join(rework_parts(h))) for u, h in all_html.items()}
+    heads = {}
+    for url in REWORKED:
+        h = all_html[url]
+        art, faq, rel = rework_parts(h)
+        errs += [f"{url}: FAQ повторяет текст выше: «{x}»" for x in sentences(faq) & sentences(art)]
+        if bool(faq) != ('"FAQPage"' in h):
+            errs.append(f"{url}: блок FAQ и разметка FAQPage не совпадают")
+        errs += [f"{url}: старый дисклеймер «{d}»" for d in OLD_DISCLAIMERS if d in h]
+        main = re.sub(r"<script.*?</script>", " ", (re.search(r"<main[^>]*>(.*?)</main>", h, re.S) or [0, ""])[1], flags=re.S)
+        if main.count("развлекательн") != 1:
+            errs.append(f"{url}: оговорка о развлекательном характере должна быть ровно одна")
+        items = re.findall(r"<li>(.*?)</li>", rel, re.S)
+        if not 4 <= len(items) <= 6:
+            errs.append(f"{url}: связанных страниц {len(items)}, нужно 4-6")
+        errs += [f"{url}: связь без пояснения «{text_of(x)}»" for x in items if len(text_of(x).split()) < 6]
+        errs += [f"{url}: предложение есть и на {o}: «{x}»" for o in said if o != url for x in said[url] & said[o]]
+        vy = re.findall(r"(?i)\b(?:вы|вас|вам|вами|ваш\w*)\b", text_of(art + faq + rel))
+        if vy:
+            errs.append(f"{url}: обращение на «вы»: {vy}")
+        name = re.search(r'"nm">(.*?)<', h)
+        heads[url] = [re.sub(re.escape(name[1]) if name else "$^", "X", x) for x in re.findall(r"<h2>(.*?)</h2>", art)]
+    for i, a in enumerate(REWORKED):
+        for b in REWORKED[i + 1:]:
+            same = set(heads[a]) & set(heads[b])
+            if len(same) > 5 or heads[a] == heads[b]:
+                errs.append(f"{a} и {b}: одинаковая сетка разделов {sorted(same)}")
+    return errs
+
+
 # «Расклад на 3 карты»: обороты, снятые редактором, и слова, которые указывают пол читателя или партнёра
 SPREAD_BANNED = re.compile(r"\b(?:он|его|ему|ним|нём)\b|приговор|Важно понимать|сердце расклада|золотая середина|\bпартнёр|\bне [^.!?—]{1,60}, а (?!не\b)", re.I)
 
@@ -269,10 +340,15 @@ def exists(path):
 
 
 def main():
-    errs, titles, desc_tails = [], {}, {}
+    errs, titles, desc_tails, all_html = [], {}, {}, {}
     for rel, p in pages():
         h = open(p, encoding="utf8").read()
         name = rel or "/"
+        all_html[f"/{rel}/" if rel else "/"] = h
+        if rel in WRONG and WRONG[rel] in h:
+            errs.append(f"{name}: ошибка в тексте «{WRONG[rel]}»")
+        if rel == "hiromantiya" and re.search(r'class="card tile"[^>]*>(?:(?!</a>).)*…</p></a>', h, re.S):
+            errs.append(f"{name}: текст плитки обрывается многоточием")
         if len(re.findall(r"<h1[ >]", h)) != 1:
             errs.append(f"{name}: H1 не один")
         t = re.search(r"<title>(.*?)</title>", h, re.S)
@@ -396,6 +472,7 @@ def main():
             n = len(text_of(h).split())
             if n < need:
                 errs.append(f"{name}: {n} слов, нужно не меньше {need}")
+    errs += rework_problems(all_html)
     for tail, names in desc_tails.items():
         if len(names) > 2:  # шаблонное описание: отличается только словом до двоеточия
             errs.append(f"одинаковое описание у {len(names)} страниц ({', '.join(sorted(names)[:3])}…): «{tail}»")
@@ -415,6 +492,9 @@ def main():
         m = re.search(rf"<loc>{SITE}/{rel}/</loc><lastmod>(.*?)</lastmod>", sm)
         if not m or m.group(1) <= "2026-10-24":
             errs.append(f"{rel}: lastmod в sitemap не обновлён ({m.group(1) if m else 'нет'})")
+    for rel in MODIFIED_2212:
+        if f"<loc>{SITE}/{rel}/</loc><lastmod>2026-12-22</lastmod>" not in sm:
+            errs.append(f"{rel}: lastmod не 2026-12-22")
     print("\n".join(errs) or "OK")
     sys.exit(1 if errs else 0)
 
