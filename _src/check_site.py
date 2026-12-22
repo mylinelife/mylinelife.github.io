@@ -47,7 +47,7 @@ MIN_WORDS = {
 # страницы, правленные после 24.10: lastmod в sitemap должен быть новее общего
 MODIFIED_AFTER_BASE = list(MIN_WORDS) + ["hiromantiya/liniya-serdca", "hiromantiya/liniya-zhizni", "runy/odin"]
 # страницы с новым содержанием 22.12.2026: дата в sitemap должна совпадать
-MODIFIED_2212 = [f"taro/{s}" for s in ("solnce", "zvezda", "mir", "sud", "otshelnik", "dyavol")]
+MODIFIED_2212 = [f"taro/{s}" for s in ("solnce", "zvezda", "mir", "sud", "otshelnik", "dyavol", "rycar-pentakley", "mag", "smert", "kubki")] + ["hiromantiya"]
 
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -169,6 +169,9 @@ GOOGLE_INDEX = ["/"] + [f"/taro/{s}/" for s in (
     "spravedlivost", "da-ili-net", "zhezly", "korol-mechey", "semerka-zhezlov", "dvoyka-zhezlov", "chetverka-kubkov",
     "devyatka-zhezlov", "vlyublennye", "verhovnaya-zhrica", "luna", "shesterka-pentakley", "semerka-pentakley",
     "tuz-kubkov", "devyatka-kubkov", "semerka-mechey", "bashnya")] + [f"/runy/{s}/" for s in ("nautiz", "kenaz", "isa", "berkana", "teyvaz")]
+# заведомо неверные формулировки из аудита 21.12.2026
+WRONG = {"taro/rycar-pentakley": "который не скачет", "taro/mag": "держит в руках все четыре стихии",
+         "taro/smert": 'Со <a href="/taro/imperatrica/">', "taro/kubki": "в расчёте на эмоции"}
 OLD_DISCLAIMERS = ("Ответ зависит от вопроса и соседних карт", "Значение карты в конкретном раскладе зависит",
                    "Толкования составлены редакцией", "Толкование дано по традиции")
 
@@ -258,6 +261,10 @@ def main():
         h = open(p, encoding="utf8").read()
         name = rel or "/"
         all_html[f"/{rel}/" if rel else "/"] = h
+        if rel in WRONG and WRONG[rel] in h:
+            errs.append(f"{name}: ошибка в тексте «{WRONG[rel]}»")
+        if rel == "hiromantiya" and re.search(r'class="card tile"[^>]*>(?:(?!</a>).)*…</p></a>', h, re.S):
+            errs.append(f"{name}: текст плитки обрывается многоточием")
         if len(re.findall(r"<h1[ >]", h)) != 1:
             errs.append(f"{name}: H1 не один")
         t = re.search(r"<title>(.*?)</title>", h, re.S)

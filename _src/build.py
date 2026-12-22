@@ -112,8 +112,8 @@ def deep_html(d):
 REWORKED = [
     "/taro/solnce/", "/taro/zvezda/", "/taro/mir/", "/taro/sud/", "/taro/otshelnik/", "/taro/dyavol/",
 ]
-# 22.12.2026: переработка карт
-for _u in REWORKED:
+# 22.12.2026: переработка карт и исправление ошибок из аудита
+for _u in REWORKED + ["/taro/rycar-pentakley/", "/taro/mag/", "/taro/smert/", "/taro/kubki/", "/hiromantiya/"]:
     MODIFIED[_u] = "2026-12-22"
 
 
@@ -811,8 +811,8 @@ def palm_pages():
 
     url = "/hiromantiya/"
     cr = [("Главная", "/"), ("Хиромантия", url)]
-    tiles = ''.join(f'<a class="card tile" href="/hiromantiya/{p["slug"]}/"><span class="dot" style="background:{p["color"]}"></span><h3>{p["name"]}</h3><p>{p["general"][:110].rsplit(" ",1)[0]}…</p></a>' for p in PALM_MAIN)
-    minor_tiles = ''.join(f'<a class="card tile" href="/hiromantiya/{p["slug"]}/"><span class="dot" style="background:{p["color"]}"></span><h3>{p["name"]}</h3><p>{p["where"][:120].rsplit(" ",1)[0]}…</p></a>' for p in PALM_MINOR)
+    tiles = ''.join(f'<a class="card tile" href="/hiromantiya/{p["slug"]}/"><span class="dot" style="background:{p["color"]}"></span><h3>{p["name"]}</h3><p>{first_sentence(p["general"])}</p></a>' for p in PALM_MAIN)
+    minor_tiles = ''.join(f'<a class="card tile" href="/hiromantiya/{p["slug"]}/"><span class="dot" style="background:{p["color"]}"></span><h3>{p["name"]}</h3><p>{first_sentence(p["where"])}</p></a>' for p in PALM_MINOR)
     qa = [("Какую руку смотрят в хиромантии?", "Обычно смотрят ведущую руку: правую у правшей и левую у левшей. Вторую руку иногда читают как врождённые склонности."),
           ("Можно ли погадать по ладони по фото?", "Да. Пришли фото ладони в бот @mylinelife_bot: раскрытая ведущая рука, ровный свет, линии хорошо видны."),
           ("Меняются ли линии на руке?", "Да, со временем рисунок линий может меняться, поэтому ладонь стоит иногда разглядывать заново.")]
