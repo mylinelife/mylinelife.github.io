@@ -287,6 +287,11 @@ def spread_text_problems(name, h):
     return errs
 
 
+def run_js(prog):
+    import subprocess
+    return subprocess.run(["node"], input=prog, capture_output=True, text=True, encoding="utf-8").stdout.split()
+
+
 def spread_problems(name, h):
     """Расклад на 3 карты: чистая функция spread(rnd) на данных TC (78 карт) даёт 3 разные карты с живыми slug."""
     import subprocess
@@ -303,7 +308,7 @@ def spread_problems(name, h):
     errs += [f"{name}: карта {c[0]} без страницы" for c in tc if not exists(f"/taro/{c[0]}/")]
     rnds = ["function(){return 0}", "function(){return 0.9999}", "Math.random"] + ["Math.random"] * 200
     prog = data.group(0) + fn.group(0) + "".join(f";console.log(JSON.stringify(spread({r})))" for r in rnds)
-    out = subprocess.run(["node", "-e", prog], capture_output=True, text=True).stdout.split()
+    out = run_js(prog)
     if len(out) != len(rnds):
         return errs + [f"{name}: spread(rnd) не отработал ({len(out)} из {len(rnds)})"]
     slugs, revs = {c[0] for c in tc}, set()
@@ -408,7 +413,7 @@ def main():
                 import subprocess
                 cases = {"1995-08-14": "1|37", "1990-11-29": "5|32", "1991-08-10": "11|29", "1985-12-31": "3|30", "1990-01-11": "22|22"}
                 prog = js + ";" + "".join(f'console.log(JSON.stringify(sudba("{d}")));' for d in cases)
-                out = subprocess.run(["node", "-e", prog], capture_output=True, text=True).stdout.split()
+                out = run_js(prog)
                 for (d, want), got in zip(cases.items(), out + [""] * len(cases)):
                     g = json.loads(got) if got else {}
                     if f'{g.get("n")}|{g.get("s")}' != want:
@@ -428,7 +433,7 @@ def main():
                          "1990-11-29": "11,11,19,5,10|22,3,6,16|19,11,3",
                          "2000-12-22": "22,12,2,9,9|7,14,11,4|9,9,18"}
                 prog = js + ";" + "".join(f'console.log(JSON.stringify(matrix("{d}")));' for d in cases)
-                out = subprocess.run(["node", "-e", prog], capture_output=True, text=True).stdout.split()
+                out = run_js(prog)
                 for (d, want), got in zip(cases.items(), out + [""] * len(cases)):
                     g = json.loads(got) if got else {}
                     have = "|".join(",".join(str(g.get(k)) for k in ks) for ks in ("ABCDE", "FGHI", ("p", "s", "d")))

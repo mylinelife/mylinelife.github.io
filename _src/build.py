@@ -185,9 +185,10 @@ def pin_block(url):
 
 
 def write(path, content):
-    full = os.path.join(ROOT, path.lstrip("/"))
-    if full.endswith("/"):
-        full += "index.html"
+    rel = path.lstrip("/")
+    if rel == "" or rel.endswith("/"):
+        rel += "index.html"
+    full = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(content)
