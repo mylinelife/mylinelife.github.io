@@ -39,6 +39,8 @@ MIN_WORDS = {
     "chislo-sudby-po-date-rozhdeniya": 1200,
     # 21.12.2026: калькулятор «Матрица судьбы»
     "matrica-sudby": 1600,
+    # 22.12.2026: инструмент «Расклад Таро на 3 карты онлайн»
+    "taro/rasklad-na-3-karty": 1300,
     # 24.11.2026: сезонная страница к Святкам и Новому году
     "gadaniya-na-svyatki": 1000,
     # 28.11.2026: страница бесплатного виджета «Карта дня»
@@ -55,7 +57,8 @@ from bot_links import check_start  # noqa: E402
 
 
 # страницы, созданные позже запуска сайта: datePublished в разметке должен совпадать с реальной датой
-PUBLISHED_AFTER_LAUNCH = {"gadaniya-na-svyatki": "2026-11-24"}
+PUBLISHED_AFTER_LAUNCH = {"gadaniya-na-svyatki": "2026-11-24", "taro/rasklad-na-3-karty": "2026-12-22",
+                          "matrica-sudby": "2026-12-20", "chislo-sudby-po-date-rozhdeniya": "2026-12-11"}
 
 # формулировки реальных запросов из Search Console, на которые страница должна отвечать прямо
 REQUIRED_PHRASES = {
@@ -64,6 +67,13 @@ REQUIRED_PHRASES = {
     "runy/otala": ["Отила"],
     # запросы GSC на 10–30 месте (7.12.2026)
     "hiromantiya/liniya-braka": ["количество браков", "на какой руке"],
+    # 20.12.2026 реворк рун: уникальные факты вместо шаблона
+    "runy/algiz": ["англосаксонской рунической поэме", "ᛦ", "Гримм", "22 декабря 2026"],
+    "runy/eyvaz": ["Eoh", "ᛖ", "*īhaz", "22 декабря 2026"],
+    # 22.12.2026: факты, проверенные по источникам (поэмы, надписи, Цезарь)
+    "runy/fehu": ["Гуммарп", "ссорит родню", "22 декабря 2026"],
+    "runy/uruz": ["Цезарь", "шлак", "морось", "22 декабря 2026"],
+    "runy/ansuz": ["Линдхольм", "устье", "ᚩ", "22 декабря 2026"],
     # код вставки виджета: iframe с нашего сайта и видимая ссылка-подпись
     "vidzhet-karta-dnya": ["https://mylinelife.ru/widget/karta-dnya.html", "https://mylinelife.ru/taro/karta-dnya/"],
 }
@@ -87,7 +97,13 @@ OFTEN = {
 }
 # новая страница должна получать ссылки с близких по теме страниц (главную из индекса не трогаем)
 LINKED_FROM = {"/chislo-sudby-po-date-rozhdeniya/": ["sovmestimost-po-date-rozhdeniya", "taro/arkan-po-date-rozhdeniya", "taro", "llm-info"],
-               "/matrica-sudby/": ["chislo-sudby-po-date-rozhdeniya", "taro/arkan-po-date-rozhdeniya", "taro", "llm-info"]}
+               "/matrica-sudby/": ["chislo-sudby-po-date-rozhdeniya", "taro/arkan-po-date-rozhdeniya", "taro", "llm-info"],
+               "/taro/rasklad-na-3-karty/": ["taro", "taro/karta-dnya", "llm-info"]}
+BANNED = {
+    "runy/algiz": ["защищён(а)", "в северных поверьях"], "runy/dagaz": ["второй эттир"], "runy/hagalaz": ["второй эттир"],
+    "runy/yera": ["я посеял", "я о нём забыл"], "runy/turisaz": ["что собирался сказать"],
+    "runy/pert": ["скоро проявятся"], "runy/inguz": ["скоро будет освобождена"],
+}
 YANDEX_BUSINESS = "https://yandex.ru/profile/169402066273"
 TOOLS = ["/taro/karta-dnya/", "/runy/runa-dnya/", "/taro/da-ili-net/", "/taro/arkan-po-date-rozhdeniya/", "/sovmestimost-po-date-rozhdeniya/"]
 
@@ -233,6 +249,74 @@ def rework_problems(all_html):
     return errs
 
 
+# «Расклад на 3 карты»: обороты, снятые редактором, и слова, которые указывают пол читателя или партнёра
+SPREAD_BANNED = re.compile(r"\b(?:он|его|ему|ним|нём)\b|приговор|Важно понимать|сердце расклада|золотая середина|\bпартнёр|\bне [^.!?—]{1,60}, а (?!не\b)", re.I)
+
+
+def spread_text_problems(name, h):
+    """Правки редактора, вероятности старших арканов, пример по трём схемам, разведение с новогодней страницей."""
+    from math import comb
+    errs = []
+    head_h2 = lambda x: {re.sub(r"<[^>]+>", "", t).strip().lower() for t in re.findall(r"<(?:h[123]|summary)[^>]*>(.*?)</(?:h[123]|summary)>", x, re.S)}
+    mainh = re.search(r"<main[^>]*>(.*?)</main>", h, re.S).group(1)
+    txt = re.sub(r"\s+", " ", text_of(mainh))
+    errs += [f"{name}: снятый редактором оборот «{m.group(0)}»" for m in SPREAD_BANNED.finditer(txt)]
+    labels = json.loads(re.search(r"var P=(\{.*?\})", h).group(1))
+    if any(v[2] != "Вероятное продолжение" for v in labels.values()):
+        errs.append(f"{name}: третья позиция должна называться «Вероятное продолжение»")
+    for c in json.loads(re.search(r"var TC=(\[.*?\]);", h, re.S).group(1)):
+        for t in c[2:]:
+            if len(re.findall(r"[.!?…](?=\s|$)", t)) != 2:
+                errs.append(f"{name}: {c[0]}: в толковании не две фразы: «{t}»")
+    total, none = comb(78, 3), comb(56, 3)
+    one = 22 * comb(56, 2)
+    for what, k in (("хотя бы один", total - none), ("два или три", total - none - one)):
+        if not re.search(rf"{what}[^%]*?{round(100 * k / total)} ?%", txt, re.I):
+            errs.append(f"{name}: нет вероятности «{what}» старших арканов ≈ {round(100 * k / total)}%")
+    ex = (re.search(r'<section[^>]*id="primer"[^>]*>(.*?)</section>', h, re.S) or [0, ""])[1]
+    if len(re.findall(r"<h3", ex)) != 3 or len(set(re.findall(r'href="/taro/([^"/]+)/"', ex))) != 3:
+        errs.append(f"{name}: нет примера «три карты по трём схемам» (section id=primer)")
+    ny = open(os.path.join(ROOT, "taro", "rasklad-na-novyy-god", "index.html"), encoding="utf8").read()
+    if 'href="/taro/rasklad-na-novyy-god/"' not in mainh:
+        errs.append(f"{name}: нет ссылки на новогодний расклад")
+    same = (head_h2(mainh) & head_h2(re.search(r"<main[^>]*>(.*?)</main>", ny, re.S).group(1))) - {"частые вопросы"}
+    if same:
+        errs.append(f"{name}: заголовки совпадают с новогодней страницей: {same}")
+    if any(re.search("нов(ый|ого) год", x) for x in head_h2(mainh)):
+        errs.append(f"{name}: заголовок под запрос новогодней страницы")
+    return errs
+
+
+def spread_problems(name, h):
+    """Расклад на 3 карты: чистая функция spread(rnd) на данных TC (78 карт) даёт 3 разные карты с живыми slug."""
+    import subprocess
+    data = re.search(r"var TC=(\[.*?\]);", h, re.S)
+    fn = re.search(r"function spread\(rnd\)\{.*?\n\}", h, re.S)
+    if not data or not fn:
+        return [f"{name}: нет данных TC или функции spread(rnd)"]
+    errs = []
+    if "reachGoal','spread_calc'" not in h:
+        errs.append(f"{name}: нет цели Метрики spread_calc")
+    tc = json.loads(data.group(1))
+    if len(tc) != 78 or len({c[0] for c in tc}) != 78:
+        errs.append(f"{name}: в TC {len(tc)} карт, нужно 78 разных")
+    errs += [f"{name}: карта {c[0]} без страницы" for c in tc if not exists(f"/taro/{c[0]}/")]
+    rnds = ["function(){return 0}", "function(){return 0.9999}", "Math.random"] + ["Math.random"] * 200
+    prog = data.group(0) + fn.group(0) + "".join(f";console.log(JSON.stringify(spread({r})))" for r in rnds)
+    out = subprocess.run(["node", "-e", prog], capture_output=True, text=True).stdout.split()
+    if len(out) != len(rnds):
+        return errs + [f"{name}: spread(rnd) не отработал ({len(out)} из {len(rnds)})"]
+    slugs, revs = {c[0] for c in tc}, set()
+    for o in map(json.loads, out):
+        if len(o) != 3 or len({x["s"] for x in o}) != 3 or any(x["s"] not in slugs for x in o):
+            errs.append(f"{name}: spread дал не 3 разные карты: {o}")
+            break
+        revs |= {x["r"] for x in o}
+    if revs != {True, False}:
+        errs.append(f"{name}: нет и прямых, и перевёрнутых карт ({revs})")
+    return errs
+
+
 def text_of(h):
     h = re.sub(r"<script.*?</script>|<style.*?</style>", " ", h, flags=re.S)
     return re.sub(r"<[^>]+>", " ", h)
@@ -329,6 +413,8 @@ def main():
                     g = json.loads(got) if got else {}
                     if f'{g.get("n")}|{g.get("s")}' != want:
                         errs.append(f"{name}: sudba({d}) = {got}, ждали {want}")
+        if rel == "taro/rasklad-na-3-karty":
+            errs += spread_problems(name, h) + spread_text_problems(name, h)
         if rel == "matrica-sudby":
             if not re.search(r'id="e8">8\. <a href="/taro/spravedlivost/"', h) or not re.search(r'id="e11">11\. <a href="/taro/sila/"', h):
                 errs.append(f"{name}: в матрице 8 должно быть Справедливостью, 11 — Силой")
@@ -350,6 +436,10 @@ def main():
                         errs.append(f"{name}: matrix({d}) = {have}, ждали {want}")
         if rel == "o-proekte" and not re.search(r'"@type": "Organization"[^<]*' + re.escape(YANDEX_BUSINESS), h):
             errs.append(f"{name}: нет Organization с профилем Яндекс Бизнеса в sameAs")
+        # 22.12.2026: ошибки из контент-аудита не должны вернуться
+        for bad in BANNED.get(rel, []):
+            if bad in h:
+                errs.append(f"{name}: осталась ошибочная фраза «{bad}»")
         nojs = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
         for href in set(re.findall(r'href="(/[^"#?]*|https://mylinelife\.ru/[^"#?]*)', nojs)):
             last = href.rstrip().rsplit("/", 1)[-1]
