@@ -68,6 +68,9 @@ for _u in ("/taro/", "/sovmestimost-po-date-rozhdeniya/", "/taro/arkan-po-date-r
 # 21.12.2026: ссылки на калькулятор «Матрица судьбы»
 for _u in ("/taro/", "/taro/arkan-po-date-rozhdeniya/", "/chislo-sudby-po-date-rozhdeniya/", "/llm-info/"):
     MODIFIED[_u] = "2026-12-20"
+# 22.12.2026: реворк рун, проверенные по источникам разделы вместо шаблона
+for _s in ("fehu", "uruz", "ansuz", "algiz", "eyvaz"):
+    MODIFIED[f"/runy/{_s}/"] = "2026-12-22"
 
 
 def mod_iso(url):
