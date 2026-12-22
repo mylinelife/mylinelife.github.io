@@ -93,6 +93,11 @@ OFTEN = {
 # новая страница должна получать ссылки с близких по теме страниц (главную из индекса не трогаем)
 LINKED_FROM = {"/chislo-sudby-po-date-rozhdeniya/": ["sovmestimost-po-date-rozhdeniya", "taro/arkan-po-date-rozhdeniya", "taro", "llm-info"],
                "/matrica-sudby/": ["chislo-sudby-po-date-rozhdeniya", "taro/arkan-po-date-rozhdeniya", "taro", "llm-info"]}
+BANNED = {
+    "runy/algiz": ["защищён(а)", "в северных поверьях"], "runy/dagaz": ["второй эттир"], "runy/hagalaz": ["второй эттир"],
+    "runy/yera": ["я посеял", "я о нём забыл"], "runy/turisaz": ["что собирался сказать"],
+    "runy/pert": ["скоро проявятся"], "runy/inguz": ["скоро будет освобождена"],
+}
 YANDEX_BUSINESS = "https://yandex.ru/profile/169402066273"
 TOOLS = ["/taro/karta-dnya/", "/runy/runa-dnya/", "/taro/da-ili-net/", "/taro/arkan-po-date-rozhdeniya/", "/sovmestimost-po-date-rozhdeniya/"]
 
@@ -281,6 +286,10 @@ def main():
                         errs.append(f"{name}: matrix({d}) = {have}, ждали {want}")
         if rel == "o-proekte" and not re.search(r'"@type": "Organization"[^<]*' + re.escape(YANDEX_BUSINESS), h):
             errs.append(f"{name}: нет Organization с профилем Яндекс Бизнеса в sameAs")
+        # 22.12.2026: ошибки из контент-аудита не должны вернуться
+        for bad in BANNED.get(rel, []):
+            if bad in h:
+                errs.append(f"{name}: осталась ошибочная фраза «{bad}»")
         nojs = re.sub(r"<script.*?</script>", " ", h, flags=re.S)
         for href in set(re.findall(r'href="(/[^"#?]*|https://mylinelife\.ru/[^"#?]*)', nojs)):
             last = href.rstrip().rsplit("/", 1)[-1]

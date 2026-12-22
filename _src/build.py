@@ -69,7 +69,7 @@ for _u in ("/taro/", "/sovmestimost-po-date-rozhdeniya/", "/taro/arkan-po-date-r
 for _u in ("/taro/", "/taro/arkan-po-date-rozhdeniya/", "/chislo-sudby-po-date-rozhdeniya/", "/llm-info/"):
     MODIFIED[_u] = "2026-12-20"
 # 22.12.2026: реворк рун, проверенные по источникам разделы вместо шаблона
-for _s in ("fehu", "uruz", "ansuz", "algiz", "eyvaz"):
+for _s in ("fehu", "uruz", "ansuz", "algiz", "eyvaz", "dagaz", "hagalaz", "yera", "turisaz", "pert", "inguz"):
     MODIFIED[f"/runy/{_s}/"] = "2026-12-22"
 
 
