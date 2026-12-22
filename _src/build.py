@@ -24,6 +24,7 @@ from data_hubs_extra import SUIT_X, RUNES_HUB_X, PALM_X, PALM_SHOWS, HUB_SOURCES
 from data_minor import MINOR, SUITS
 from data_deepen import RUNE_DEEP, CARD_DEEP, DAY_DEEP, PALM_DEEP, SUIT_DEEP, MODIFIED
 from data_rework import REWORK
+from data_rework_more import REWORK_MORE
 import data_arkan
 import data_llm
 import data_compat
@@ -127,6 +128,8 @@ REWORKED = [
     "/taro/solnce/", "/taro/zvezda/", "/taro/mir/", "/taro/sud/", "/taro/otshelnik/", "/taro/dyavol/",
     "/taro/imperatrica/", "/taro/kolesnica/", "/taro/koleso-fortuny/", "/taro/poveshennyy/", "/taro/mag/", "/taro/shut/",
 ]
+REWORK.update(REWORK_MORE)
+REWORKED += list(REWORK_MORE)
 # 22.12.2026: переработка карт и исправление ошибок из аудита
 for _u in REWORKED + ["/taro/rycar-pentakley/", "/taro/mag/", "/taro/smert/", "/taro/kubki/", "/hiromantiya/"]:
     MODIFIED[_u] = "2026-12-22"
