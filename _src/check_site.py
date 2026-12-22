@@ -188,6 +188,8 @@ GOOGLE_INDEX = ["/"] + [f"/taro/{s}/" for s in (
 # заведомо неверные формулировки из аудита 21.12.2026
 WRONG = {"taro/rycar-pentakley": "который не скачет", "taro/mag": "держит в руках все четыре стихии",
          "taro/smert": 'Со <a href="/taro/imperatrica/">', "taro/kubki": "в расчёте на эмоции"}
+# партия 2 реворка (22.12.2026): FAQ без дословных повторов текста страницы
+REWORK_BATCH2 = [f"/taro/{s}/" for s in ("imperatrica", "kolesnica", "koleso-fortuny", "poveshennyy", "mag", "shut")]
 OLD_DISCLAIMERS = ("Ответ зависит от вопроса и соседних карт", "Значение карты в конкретном раскладе зависит",
                    "Толкования составлены редакцией", "Толкование дано по традиции")
 
@@ -219,6 +221,10 @@ def rework_problems(all_html):
     if faq_html([]) or faq_ld([]):
         errs.append("пустой FAQ выводит блок или разметку")
     errs += [f"{u}: страница из индекса Google попала в REWORKED" for u in REWORKED if u in GOOGLE_INDEX]
+    for url in REWORK_BATCH2:
+        art, faq, _ = rework_parts(all_html[url])
+        if sentences(faq) & sentences(art):
+            errs.append(f"{url}: FAQ дословно повторяет текст страницы")
     said = {u: sentences(" ".join(rework_parts(h))) for u, h in all_html.items()}
     heads = {}
     for url in REWORKED:
