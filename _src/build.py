@@ -92,8 +92,8 @@ def mod_ru(url):
 def summary_table(title, head, rows):
     """Сводная таблица хаба: короткие ответы, которые удобно цитировать поиску и ИИ-ответам."""
     th = "".join(f"<th scope=\"col\">{h}</th>" for h in head)
-    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    return f'<section class="card prose"><h2>{title}</h2><div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div></section>'
+    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" if i == 0 and not h.startswith(("№", "Число")) else f'<td data-l="{h}">{c}</td>' for i, (h, c) in enumerate(zip(head, r))) + "</tr>" for r in rows)
+    return f'<section class="card prose"><h2>{title}</h2><div class="tbl"><table class="rows"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div></section>'
 
 
 def sources_html(key):
@@ -566,8 +566,8 @@ def tarot_pages():
     # главный хаб Таро
     url = "/taro/"
     cr = [("Главная", "/"), ("Значения карт Таро", url)]
-    suits_html = ''.join(f"""<section><h2><a href="/taro/{s['slug']}/" class="h-link">Масть {s['gen']}</a></h2><p class="muted">{s['element']}: {s['theme']}</p>
-<div class="grid tiles">{''.join(tile(c, c['num']) for c in MINOR if c['suit']==s['slug'])}</div></section>""" for s in SUITS)
+    suits_html = ''.join(f"""<section id="{s['slug']}"><h2><a href="/taro/{s['slug']}/" class="h-link">Масть {s['gen']}</a></h2><p class="muted">{s['element']}: {s['theme']}</p>
+<div class="grid tiles compact">{''.join(tile(c, c['num']) for c in MINOR if c['suit']==s['slug'])}</div></section>""" for s in SUITS)
     qa = [("Сколько карт в колоде Таро?", "В классической колоде 78 карт: 22 старших аркана и 56 младших. Младшие арканы делятся на четыре масти: Жезлы, Кубки, Мечи и Пентакли."),
           ("Чем старшие арканы отличаются от младших?", "Старшие арканы описывают большие жизненные темы и этапы, а младшие — повседневные события, чувства и дела."),
           ("Как сделать расклад Таро онлайн?", "Открой бота @mylinelife_bot в Telegram, задай вопрос и выбери расклад. Карта дня — бесплатно каждый день.")] + TAROT_HUB["faq"]
@@ -576,16 +576,17 @@ def tarot_pages():
   <div class="eyebrow">Справочник</div>
   <h1>Значение карт Таро: все 78 карт</h1>
   <p class="lead">Толкования всех карт колоды Таро: 22 старших аркана и 56 младших в четырёх мастях. Для каждой карты — прямое и перевёрнутое положение, любовь, работа, совет и ответ «да или нет».</p>
+  <nav class="chips" aria-label="Разделы колоды"><a class="chip" href="#starshie-arkany">Старшие арканы</a>{''.join(f'<a class="chip" href="#{s["slug"]}">{s["name"]}</a>' for s in SUITS)}</nav>
   <div class="daily" id="daily"></div>
   <p class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро на сегодня →</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет →</a><a class="chip" href="/taro/rasklad-na-novyy-god/">🎄 Расклад Таро на Новый год 2027 →</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки и Новый год →</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения →</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения →</a><a class="chip" href="/chislo-sudby-po-date-rozhdeniya/">✨ Число судьбы по дате рождения →</a><a class="chip" href="/matrica-sudby/">🔷 Матрица судьбы →</a><a class="chip" href="/taro/rasklad-na-3-karty/">🃏 Расклад Таро на 3 карты онлайн →</a></p>
 </section>
 {often_html([("Иерофант в отношениях", "/taro/ierofant/"), ("Умеренность в отношениях", "/taro/umerennost/"), ("Смерть — что чувствует мужчина", "/taro/smert/"), ("Шут в любви", "/taro/shut/"), ("Колесо Фортуны в отношениях", "/taro/koleso-fortuny/")])}
-<section><h2>Старшие арканы</h2><p class="muted">Большие жизненные темы и этапы</p><div class="grid tiles">{''.join(tile(c, c['num']) for c in TAROT)}</div></section>
+<section id="starshie-arkany"><h2>Старшие арканы</h2><p class="muted">Большие жизненные темы и этапы</p><div class="grid tiles compact">{''.join(tile(c, c['num']) for c in TAROT)}</div></section>
+{cta("Задай свой вопрос картам", "Расклад Таро на любовь, работу или выбор — в боте MyLineLife. Карта дня бесплатно каждое утро.", "seo_taro_hub", "🎴 Сделать расклад")}
 {summary_table('Таблица: значение 22 старших арканов', ['№', 'Карта', 'Ключевые слова', 'Да или нет'], [(c['num'], f'<a href="/taro/{c["slug"]}/">{c["name"]}</a>', ', '.join(c['kw'][:3]), c['yesno']) for c in TAROT])}
 {suits_html}
 {deep_html(TAROT_HUB)}
 {sources_html("taro")}
-{cta("Задай свой вопрос картам", "Расклад Таро на любовь, работу или выбор — в боте MyLineLife. Карта дня бесплатно каждое утро.", "seo_taro_hub", "🎴 Сделать расклад")}
 {faq_html(qa)}
 {daily_script()}"""
     page(url, "Значение карт Таро: все 78 карт с толкованием — MyLineLife",
@@ -735,6 +736,7 @@ def rune_pages():
 {often_html([("Альгиз — руна защиты", "/runy/algiz/"), ("Эйваз", "/runy/eyvaz/"), ("Манназ", "/runy/mannaz/"), ("Феху перевёрнутая", "/runy/fehu/"), ("Уруз", "/runy/uruz/"), ("Ансуз", "/runy/ansuz/")])}
 {groups}
 <section><a class="card tile" href="/runy/odin/"><span class="rs">◯</span><h3>Пустая руна (руна Одина)</h3><p>Современное дополнение к набору</p></a></section>
+{cta("Руна дня ждёт тебя", "Руна дня бесплатно каждое утро и расклады на рунах — в боте MyLineLife.", "seo_runy_hub", "ᚠ Вытянуть руну")}
 {summary_table('Таблица: значение всех 24 рун', ['Руна', 'Значение', 'Ключевые слова', 'Перевёрнутая'], [(f'<a href="/runy/{r["slug"]}/">{r["sym"]} {r["name"]}</a>', r['meaning'], ', '.join(r['kw'][:3]), first_sentence(r['reversed']) if r['rev'] else 'нет, руна симметрична') for r in RUNES])}
 <section class="prose card"><h2>История Старшего Футарка</h2><p>{RUNES_HUB_X['history']}</p></section>
 <section class="prose card"><h2>Три эттира и их смысл</h2><p>{RUNES_HUB_X['aetts']}</p></section>
@@ -742,7 +744,6 @@ def rune_pages():
 {deep_html(RUNES_HUB)}
 <section class="prose card"><h2>Частые ошибки новичков</h2><p>{RUNES_HUB_X['mistakes']}</p></section>
 {sources_html("runy")}
-{cta("Руна дня ждёт тебя", "Руна дня бесплатно каждое утро и расклады на рунах — в боте MyLineLife.", "seo_runy_hub", "ᚠ Вытянуть руну")}
 {faq_html(qa)}"""
     page(url, "Руны и их значение: все 24 руны Старшего Футарка | MyLineLife",
          "Руны и их значение: описание всех 24 рун Старшего Футарка, прямое и перевёрнутое положение, любовь, работа. Гадание на рунах онлайн и руна дня бесплатно.",

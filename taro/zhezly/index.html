@@ -203,7 +203,17 @@ main:has(article) .final,main:has(article) .entry-grid,.pager,section:has(.calc-
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media (max-width:640px){.tbl table{min-width:0;font-size:14px}.tbl th,.tbl td{padding:8px 6px;overflow-wrap:break-word;hyphens:auto}}
-html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#5a4a8a transparent}</style>
+html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#5a4a8a transparent}
+@media (max-width:640px){
+ .rows,.rows tbody,.rows tr,.rows td{display:block}.rows thead{display:none}
+ .rows tr{padding:12px 0;border-bottom:1px solid var(--line)}.rows tr:last-child{border:0}
+ .tbl .rows td{border:0;padding:2px 0;font-size:16px}.rows td:first-child{font-weight:700;color:var(--gold2)}
+ .rows td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}.rows td[data-l]:first-child::before{content:attr(data-l) " ";color:inherit}
+ .rows td[data-l="№"],.rows td[data-l="№"]+td{display:inline;font-weight:700}.rows td[data-l="№"]::before,.rows td[data-l="№"]+td::before{content:none!important}.rows td[data-l="№"]+td{margin-left:8px}
+ .compact{gap:8px}.compact .tile{padding:11px 12px;border-radius:14px}.compact .tile p,.compact .tnum{display:none}.compact .tile h3{margin:0;font-size:19px}
+ .foot-nav div{gap:0}.foot-nav a{padding:8px 0}.foot-nav b{padding-bottom:4px}
+ .crumbs a{display:inline-block;padding:9px 0}
+}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mylinelife.ru/"}, {"@type": "ListItem", "position": 2, "name": "Значения карт Таро", "item": "https://mylinelife.ru/taro/"}, {"@type": "ListItem", "position": 3, "name": "Жезлы", "item": "https://mylinelife.ru/taro/zhezly/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что означает масть Жезлов в Таро?", "acceptedAnswer": {"@type": "Answer", "text": "Жезлы — масть огня. Она рассказывает об энергии, желаниях, амбициях, творчестве и всём, что человек начинает по собственной инициативе. В раскладе Жезлы часто указывают на работу, проекты и рост."}}, {"@type": "Question", "name": "Сколько карт в масти Жезлов?", "acceptedAnswer": {"@type": "Answer", "text": "14 карт: от Туза до Десятки и четыре придворные карты — Паж, Рыцарь, Королева и Король Жезлов."}}, {"@type": "Question", "name": "Какой стихии соответствует масть Жезлов?", "acceptedAnswer": {"@type": "Answer", "text": "Стихия масти — огонь. Её темы: энергия, действие, амбиции, творчество и карьера."}}, {"@type": "Question", "name": "Жезлы, Посохи и Булавы — это одна масть?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Название зависит от колоды и перевода, значение карт одинаковое."}}, {"@type": "Question", "name": "Что значит много Жезлов в раскладе на отношения?", "acceptedAnswer": {"@type": "Answer", "text": "Период страсти, инициативы и ярких событий, иногда — борьбу характеров. Карты советуют не торопить события и смотреть, есть ли рядом Кубки."}}]}, {"@type": "CollectionPage", "name": "Масть Жезлов", "url": "https://mylinelife.ru/taro/zhezly/", "inLanguage": "ru"}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
