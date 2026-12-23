@@ -518,6 +518,10 @@ def card_page(c, deck, i, eyebrow, crumbs_mid, others_title, others, hub_url, hu
 # 22.12.2026: свой текст хабов Таро, рун и мастей
 for _u in ("/taro/", "/runy/", "/taro/kubki/", "/taro/mechi/", "/taro/pentakli/"):
     MODIFIED[_u] = "2026-12-22"
+for _u in ("/taro/rasklad-na-3-karty/", "/taro/rasklad-na-novyy-god/", "/taro/arkan-po-date-rozhdeniya/", "/chislo-sudby-po-date-rozhdeniya/",
+           "/matrica-sudby/", "/sovmestimost-po-date-rozhdeniya/", "/gadaniya-na-svyatki/"):
+    MODIFIED[_u] = "2026-12-23"
+MODIFIED["/"] = "2026-12-20"
 
 
 def tile(c, top):
@@ -895,10 +899,11 @@ def arkan_page():
     <button class="btn btn-gold" type="submit">Рассчитать аркан</button>
     <div id="ark-out" aria-live="polite"></div>
   </form>
+  <p class="calc-hint"><b>Как читать результат.</b> Аркан личности считают по числу рождения: он описывает характер и то, каким тебя видят другие. Аркан судьбы складывают из всех цифр даты, его читают как общую тему жизни. Если оба номера совпали, эта тема звучит сильнее. Нажми на название карты в результате, чтобы открыть полное толкование: в прямом и перевёрнутом положении, в любви и работе.</p>
 </section>
+{cta("Код судьбы по дате рождения", "В боте MyLineLife есть подробный разбор по дате рождения — «Код судьбы» — и проверка совместимости пары.", "seo_taro_arkan", "🔢 Узнать код судьбы")}
 {secs}
 <section class="prose card"><h2>Значение 22 старших арканов по дате рождения</h2><ul class="combos">{rows}</ul><p>Подробное толкование каждой карты — в прямом и перевёрнутом положении, в любви и работе — в <a href="/taro/">справочнике значений карт Таро</a>.</p><p>Нумерологическое число судьбы от 1 до 9 и мастер-числа считает отдельный калькулятор <a href="/chislo-sudby-po-date-rozhdeniya/">числа судьбы по дате рождения</a>. А подробную схему из десятка точек строит калькулятор <a href="/matrica-sudby/">матрицы судьбы</a>.</p></section>
-{cta("Код судьбы по дате рождения", "В боте MyLineLife есть подробный разбор по дате рождения — «Код судьбы» — и проверка совместимости пары.", "seo_taro_arkan", "🔢 Узнать код судьбы")}
 {faq_html(qa)}
 <script>
 (function(){{var A={json.dumps(data, ensure_ascii=False)};var f=document.getElementById('ark'),o=document.getElementById('ark-out');
@@ -945,12 +950,13 @@ def sudba_page():
     <button class="btn btn-gold" type="submit">Рассчитать число судьбы</button>
     <div id="sud-out" aria-live="polite"></div>
   </form>
+  <p class="calc-hint"><b>Как читать результат.</b> Цепочка над результатом показывает каждый шаг сложения, её легко повторить на бумаге. Мастер-числа 11, 22 и 33 дальше не сокращают. Нажми на число в результате, чтобы перейти к полной расшифровке: там описаны любовь, работа и совет. Число показывает склонности, а как ими распорядиться, решаешь ты.</p>
 </section>
+{cta("Код судьбы в боте", "В боте MyLineLife — подробный разбор по дате рождения «Код судьбы», совместимость пары и расклады Таро.", "seo_sudba", "🔢 Узнать код судьбы")}
 {secs.split('</section>', 1)[0]}</section>
 {table}
 {blocks}
 {''.join(x + '</section>' for x in secs.split('</section>')[1:] if x.strip())}
-{cta("Код судьбы в боте", "В боте MyLineLife — подробный разбор по дате рождения «Код судьбы», совместимость пары и расклады Таро.", "seo_sudba", "🔢 Узнать код судьбы")}
 {faq_html(qa)}
 <script>
 function sudba(v){{var d=v.replace(/\\D/g,'').split(''),n=d.reduce(function(a,x){{return a+ +x}},0),s=n,ch=[n];while(n>9&&n!==11&&n!==22&&n!==33){{n=String(n).split('').reduce(function(a,x){{return a+ +x}},0);ch.push(n)}}return {{n:n,s:s,ch:ch,d:d}}}}
@@ -992,14 +998,15 @@ def spread_page():
     <button class="btn btn-gold" type="submit">Сделать расклад</button>
     <div id="sp-out" aria-live="polite"></div>
   </form>
+  <p class="calc-hint"><b>Как читать результат.</b> Сначала посмотри на три карты вместе: есть ли среди них старшие арканы, повторяется ли масть. Потом прочитай позиции по порядку и свяжи их в одну историю. Третья карта показывает, куда всё идёт, если ничего не менять. Если ответ непонятен, не тяни карты заново: запиши расклад и вернись к нему через день.</p>
 </section>
+{cta("Расклад на твой вопрос в боте", "В боте MyLineLife расклад на три карты делается под твой вопрос о любви, работе или выборе: карты читаются вместе, в конце есть совет.", "seo_spread", "🃏 Сделать расклад в боте")}
 {"".join(secs[:2])}
 <section class="prose card"><h2>Схемы расклада на 3 карты</h2><p>{data_spread.SCHEMES_INTRO}</p>{schemes}</section>
 <section class="prose card" id="primer"><h2>{data_spread.EXAMPLE_TITLE}</h2><p>{data_spread.EXAMPLE_INTRO}</p>{example}<p>{data_spread.EXAMPLE_OUTRO}</p></section>
 {"".join(secs[2:])}
 <section class="prose card"><h2>{data_spread.ODDS_TITLE}</h2><p>{data_spread.ODDS_INTRO}</p><div class="tbl"><table style="min-width:0"><thead><tr><th scope="col">Старших арканов в раскладе</th><th scope="col">Вероятность</th></tr></thead><tbody>{odds}</tbody></table></div><p>{data_spread.ODDS_OUTRO}</p></section>
 <section class="prose card"><h2>Другие инструменты Таро</h2><p>Для подсказки на сутки есть <a href="/taro/karta-dnya/">карта дня</a>. Подвести итоги и наметить тему следующих двенадцати месяцев поможет <a href="/taro/rasklad-na-novyy-god/">расклад Таро на Новый год 2027</a>. Толкования всех карт в прямом и перевёрнутом положении собраны в <a href="/taro/">справочнике значений карт Таро</a>.</p></section>
-{cta("Расклад на твой вопрос в боте", "В боте MyLineLife расклад на три карты делается под твой вопрос о любви, работе или выборе: карты читаются вместе, в конце есть совет.", "seo_spread", "🃏 Сделать расклад в боте")}
 {faq_html(qa)}
 <script>
 var TC={json.dumps(cards, ensure_ascii=False)};
@@ -1050,7 +1057,9 @@ def matrica_page():
     <button class="btn btn-gold" type="submit">Рассчитать матрицу</button>
     <div id="mtx-out" aria-live="polite"></div>
   </form>
+  <p class="calc-hint"><b>Как читать результат.</b> На схеме подписаны пять главных точек: качества, таланты, деньги, главная задача и зона комфорта в центре. Начни с центра, это основная энергия характера. Потом сравни качества и таланты: первое видят другие, второе даётся тебе легко. Блок «в минусе» показывает, во что та же энергия превращается при перекосе.</p>
 </section>
+{cta("Разбор по дате рождения в боте", "В боте MyLineLife — «Код судьбы» по дате рождения, совместимость пары и расклады Таро.", "seo_matrica", "🔢 Узнать код судьбы")}
 {secs[1]}
 {secs[0]}
 <section class="prose card"><h2>Что означают точки матрицы</h2><ul class="combos">{points}</ul><p>Из диагональных точек считают три предназначения:</p><ul class="combos">{purpose}</ul></section>
@@ -1059,14 +1068,14 @@ def matrica_page():
 {secs[3]}
 {secs[4]}
 {secs[5]}
-{cta("Разбор по дате рождения в боте", "В боте MyLineLife — «Код судьбы» по дате рождения, совместимость пары и расклады Таро.", "seo_matrica", "🔢 Узнать код судьбы")}
 {faq_html(qa)}
 <script>
 function matrix(v){{var p=v.split('-'),q=function(x){{return String(x).split('').reduce(function(a,c){{return a+ +c}},0)}},r=function(n){{while(n>22)n=q(n);return n}};var A=r(+p[2]),B=r(+p[1]),C=r(q(p[0])),D=r(A+B+C),E=r(A+B+C+D),F=r(A+B),G=r(B+C),H=r(C+D),I=r(D+A),P=r(r(B+D)+r(A+C)),S=r(r(F+H)+r(G+I));return {{A:A,B:B,C:C,D:D,E:E,F:F,G:G,H:H,I:I,p:P,s:S,d:r(P+S)}}}}
 (function(){{var X={json.dumps(data, ensure_ascii=False)};var f=document.getElementById('mtx'),o=document.getElementById('mtx-out');
+function cap(x,y,s){{return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="12" fill="#b5abd1" stroke="#120d1f" stroke-width="5" paint-order="stroke">'+s+'</text>'}}
 function dot(x,y,n,big){{return '<circle cx="'+x+'" cy="'+y+'" r="'+(big?17:13)+'" fill="#1c1630" stroke="#c9a45c" stroke-width="1.5"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="'+(big?15:12)+'" fill="#f3e6c4">'+n+'</text>'}}
 f.addEventListener('submit',function(){{var v=document.getElementById('mtx-d').value;if(!v)return;var m=matrix(v);
-var svg='<svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Схема матрицы судьбы" style="display:block;margin:12px auto"><g fill="none" stroke="#c9a45c" stroke-opacity=".5"><rect x="45" y="45" width="150" height="150"/><path d="M20 120 120 20 220 120 120 220Z"/></g>'+dot(20,120,m.A,1)+dot(120,20,m.B,1)+dot(220,120,m.C,1)+dot(120,220,m.D,1)+dot(120,120,m.E,1)+dot(45,45,m.F)+dot(195,45,m.G)+dot(195,195,m.H)+dot(45,195,m.I)+'</svg>';
+var svg='<svg viewBox="-40 -14 320 278" width="340" height="295" role="img" aria-label="Схема матрицы судьбы" style="display:block;max-width:100%;height:auto;margin:12px auto"><g fill="none" stroke="#c9a45c" stroke-opacity=".5"><rect x="45" y="45" width="150" height="150"/><path d="M20 120 120 20 220 120 120 220Z"/></g>'+dot(20,120,m.A,1)+dot(120,20,m.B,1)+dot(220,120,m.C,1)+dot(120,220,m.D,1)+dot(120,120,m.E,1)+dot(45,45,m.F)+dot(195,45,m.G)+dot(195,195,m.H)+dot(45,195,m.I)+cap(20,154,'Качества')+cap(120,-3,'Таланты')+cap(220,154,'Деньги')+cap(120,254,'Главная задача')+cap(120,154,'Комфорт')+'</svg>';
 var h=X.pt.map(function(t){{var n=m[t[0]],e=X.e[n];return '<div class="daily-in"><div class="eyebrow">'+t[1]+(t[2]?' · '+t[2]:'')+'</div><h3><a href="#e'+n+'">'+n+'. '+e[0]+'</a></h3><p><b>В плюсе:</b> '+e[2]+'</p><p><b>В минусе:</b> '+e[3]+'</p></div>'}}).join('');
 o.innerHTML=svg+h;if(window.ym)ym(113777002,'reachGoal','matrix_calc');}});
 }})();
@@ -1133,11 +1142,12 @@ def compat_page():
     <button class="btn btn-gold" type="submit">Рассчитать совместимость</button>
     <div id="cmp-out" aria-live="polite"></div>
   </form>
+  <p class="calc-hint"><b>Как читать результат.</b> Сначала прочитай описание каждого из вас, потом число пары: его получают сложением двух чисел судьбы. Плохих сочетаний в этом расчёте нет, у каждого числа есть сильная сторона и тема, о которой стоит договориться. Попробуй прочитать результат вместе и сравнить, с чем каждый согласен, а с чем нет.</p>
 </section>
+{cta("Подробная совместимость пары", "В боте MyLineLife — развёрнутый разбор совместимости: сильные стороны союза, точки напряжения и что помогает быть вместе.", "seo_compat_page", "👩‍❤️‍👨 Проверить совместимость в боте")}
 {secs}
 {table}
 <section class="prose card"><h2>Число судьбы: характер партнёра</h2><ul class="combos">{persons}</ul><p>Подробная расшифровка каждого числа, включая мастер-числа 11, 22 и 33, — на странице <a href="/chislo-sudby-po-date-rozhdeniya/">число судьбы по дате рождения</a>.</p></section>
-{cta("Подробная совместимость пары", "В боте MyLineLife — развёрнутый разбор совместимости: сильные стороны союза, точки напряжения и что помогает быть вместе.", "seo_compat_page", "👩‍❤️‍👨 Проверить совместимость в боте")}
 {faq_html(qa)}
 <script>
 (function(){{var D={json.dumps(data, ensure_ascii=False)};
@@ -1550,17 +1560,17 @@ def newyear_page():
   <div class="eyebrow">Таро онлайн · 2027</div>
   <h1>Расклад Таро на Новый год 2027</h1>
   <p class="lead">{E(N.LEAD)}</p>
-  <div class="daily" id="ny"><button class="btn" id="ny-btn" type="button">🎄 Разложить 3 карты</button><div id="ny-out" aria-live="polite"></div></div>
+  <div class="daily" id="ny"><button class="btn btn-gold" id="ny-btn" type="button">🎄 Разложить 3 карты</button><div id="ny-out" aria-live="polite"></div></div>
 </section>
 <section class="prose card"><h2>Онлайн-расклад на 3 карты</h2><p>{E(N.THREE_HOWTO)}</p></section>
+{cta("Развёрнутый расклад на 2027 год", "В боте MyLineLife можно разложить карты на свой вопрос о новом годе и вернуться к раскладу позже.", "seo_taro_newyear", "🎴 Открыть бота")}
 <section class="prose card"><h2>Расклад на 12 месяцев: как разложить и читать</h2><p>Большой вариант удобнее делать живой колодой. Понадобится 13 карт и полчаса тишины.</p></section>
 <div class="entry-grid">{steps}</div>
 <section class="prose card"><h2>Аркан 2027 года — Справедливость</h2><p>{E(N.ARKAN)} <a href="/taro/spravedlivost/">Значение карты Справедливость</a> · <a href="/taro/arkan-po-date-rozhdeniya/">рассчитать личный аркан</a>.</p></section>
 <section class="prose card"><h2>Когда делать расклад</h2><p>{E(N.WHEN)} Народные гадания этих дней собраны на странице <a href="/gadaniya-na-svyatki/">гадания на Святки и Новый год</a>.</p></section>
 <section class="prose card"><h2>Если нужен ответ на конкретный вопрос</h2><p>Для вопроса «да или нет» подойдёт <a href="/taro/da-ili-net/">одна карта</a>, для настроя на день — <a href="/taro/karta-dnya/">карта дня</a>. Значения всех 78 карт — в <a href="/taro/">справочнике Таро</a>.</p></section>
-{cta("Развёрнутый расклад на 2027 год", "В боте MyLineLife можно разложить карты на свой вопрос о новом годе и вернуться к раскладу позже.", "seo_taro_newyear", "🎴 Открыть бота")}
 {faq_html(N.FAQ)}
-<p class="muted">Расклад — повод подумать о планах. Решения о здоровье и деньгах принимайте вместе со специалистами.</p>
+<p class="muted">Расклад — повод подумать о планах. Решения о здоровье и деньгах принимай вместе со специалистами.</p>
 </article>
 <script>
 (function(){{var C={js},P={pos};var b=document.getElementById('ny-btn'),o=document.getElementById('ny-out');if(!b)return;
@@ -1580,7 +1590,7 @@ def svyatki_page():
     import data_svyatki as S
     url = "/gadaniya-na-svyatki/"
     cr = [("Главная", "/"), ("Таро", "/taro/"), ("Гадания на Святки", url)]
-    folk = "".join(f'<section class="card"><h3>{E(t)}</h3><p>{E(x)}</p></section>' for t, x in S.FOLK)
+    grid = lambda xs: '<div class="entry-grid">' + "".join(f'<section class="card"><h3>{E(h)}</h3><p>{E(x)}</p></section>' for h, x in xs) + "</div>"
     src = "".join(f'<li>{E(t)} <a href="{u}" rel="noopener" target="_blank">источник</a></li>' for t, u in S.SOURCES)
     body = f"""{breadcrumbs(cr)}
 <article>
@@ -1590,19 +1600,24 @@ def svyatki_page():
   <p class="lead">{E(S.LEAD)}</p>
 </section>
 {summary_table("Когда гадать: даты Святок 2027", ["Дата", "Что за день", "Чем известен"], S.DATES)}
-<section class="prose card"><h2>Народные святочные гадания</h2><p>Самые известные гадания, которые описывают этнографы. Толкования — народные поверья, в разных деревнях они отличались.</p></section>
-<div class="entry-grid">{folk}</div>
+<section class="prose card"><h2>Гадания на старый Новый год: ночь с 13 на 14 января</h2>{"".join(f"<p>{E(x)}</p>" for x in S.OLD_NEW_YEAR)}</section>
+{grid(S.FOLK_OLD_NEW_YEAR)}
+<section class="prose card"><h2>Гадания на Рождество: вечер 6 января</h2><p>{E(S.CHRISTMAS)}</p></section>
+<section class="prose card"><h2>Гадания на суженого</h2><p>{E(S.LOVE_INTRO)}</p></section>
+{grid(S.FOLK_LOVE)}
+<section class="prose card"><h2>Гадания на судьбу и погоду</h2><p>{E(S.FATE_INTRO)}</p></section>
+{grid(S.FOLK_FATE)}
 <section class="prose card"><h2>Таро и руны как современное гадание</h2><p>Вместо воска и башмака сегодня часто раскладывают карты. Пошаговый <a href="/taro/rasklad-na-novyy-god/">расклад Таро на 2027 год онлайн</a> — на 3 карты и на 12 месяцев — вынесен на отдельную страницу.</p></section>
 <section class="prose card"><h2>Аркан 2027 года</h2><p>{S.ARKAN_YEAR}</p></section>
 <section class="prose card"><h2>Руна на новый год</h2><p>{S.RUNE_YEAR}</p></section>
 <section class="prose card"><h2>Новогодние традиции и гадания</h2><p>{S.NEW_YEAR}</p></section>
 <section class="prose card"><h2>Как относится к гаданиям церковь</h2><p>{E(S.CHURCH)}</p></section>
-{cta("Расклад Таро в боте MyLineLife", "Вытяните карты на новый год в Telegram-боте: Таро, руны и разбор по дате рождения.", "seo_taro_svyatki")}
+{cta("Расклад Таро в боте MyLineLife", "Вытяни карты на новый год в Telegram-боте: Таро, руны и разбор по дате рождения.", "seo_taro_svyatki")}
 {faq_html(S.FAQ)}
 <section class="prose card"><h2>Источники</h2><ol>{src}</ol></section>
 </article>"""
     title = "Гадания на Святки и Новый год 2027: даты, способы, Таро"
-    desc = "Гадания на Святки и Новый год 2027: даты Святок, гадание на воске, башмак за ворота и другие народные обычаи, расклад Таро на год, аркан и руна года."
+    desc = "Гадания на Святки 2027: даты, Рождество и старый Новый год, гадания на суженого, на воске, башмак за ворота, расклад Таро, аркан и руна года."
     page(url, title, desc, body, [crumbs_ld(cr), article_ld(title, desc, url), faq_ld(S.FAQ)], priority="0.8", freq="weekly")
 
 
