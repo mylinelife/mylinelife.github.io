@@ -476,7 +476,9 @@ def card_page(c, deck, i, eyebrow, crumbs_mid, others_title, others, hub_url, hu
     lead = rw["lead"] if rw else c["general"]
     if rw:
         content = rework_meta(url) + "\n  " + rework_sections(rw, c["yesno"])
-        related = rework_related(rw) + '\n<p class="chips"><a class="chip more" href="/taro/">Все 78 карт →</a><a class="chip more" href="/taro/da-ili-net/">Таро да или нет →</a></p>'
+        related = rework_related(rw) + '\n<p class="chips"><a class="chip more" href="/taro/">Все 78 карт →</a><a class="chip more" href="/taro/da-ili-net/">Таро да или нет →</a><a class="chip more" href="/taro/rasklad-na-3-karty/">Расклад на 3 карты →</a>' + (
+            '<a class="chip more" href="/matrica-sudby/">Матрица судьбы →</a><a class="chip more" href="/chislo-sudby-po-date-rozhdeniya/">Число судьбы →</a>' if deck is TAROT
+            else '<a class="chip more" href="/taro/rasklad-na-novyy-god/">Расклад на Новый год →</a>') + '</p>'
     else:
         content = f"""<p class="meta">Обновлено {mod_ru(url)} · Толкования составлены редакцией MyLineLife по классической традиции, <a href="/o-proekte/#metodika">как мы работаем</a></p>
   <div class="entry-grid">
@@ -634,7 +636,7 @@ def rune_pages():
         lead = rw["lead"] if rw else r["general"]
         if rw:
             content = rework_meta(url) + "\n  " + rework_sections(rw)
-            related = rework_related(rw) + '\n<p class="chips"><a class="chip more" href="/runy/">Все руны →</a></p>'
+            related = rework_related(rw) + '\n<p class="chips"><a class="chip more" href="/runy/">Все руны →</a><a class="chip more" href="/runy/runa-dnya/">Руна дня →</a><a class="chip more" href="/gadaniya-na-svyatki/">Гадания на Святки →</a></p>'
         else:
             content = f"""<p class="meta">Обновлено {mod_ru(url)} · Толкования составлены редакцией MyLineLife по классической традиции, <a href="/o-proekte/#metodika">как мы работаем</a></p>
   <div class="entry-grid">
