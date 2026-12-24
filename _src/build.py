@@ -1680,8 +1680,8 @@ def widget_page():
 <p>Карта одна для всех в течение суток и совпадает с картой на странице <a href="/taro/karta-dnya/">«Карта дня Таро»</a>. Значения всех карт описаны в <a href="/taro/">справочнике Таро</a>.</p></section>
 <section class="card prose"><h2>Код для вставки</h2>
 <p>Скопируйте код и вставьте его в HTML вашей страницы там, где должен быть виджет:</p>
-<pre id="wcode" style="white-space:pre-wrap;word-break:break-all;font-size:13px;background:rgba(0,0,0,.25);padding:12px;border-radius:10px"><code>{E(code)}</code></pre>
-<p><button class="btn" type="button" id="wcopy">Скопировать код</button></p>
+<pre id="wcode" style="margin:14px 0 0;white-space:pre-wrap;word-break:break-all;font-size:13px;background:rgba(0,0,0,.25);padding:12px;border-radius:10px"><code>{E(code)}</code></pre>
+<p style="margin:18px 0"><button class="btn" type="button" id="wcopy">Скопировать код</button></p>
 <script>document.getElementById('wcopy').addEventListener('click',function(){{var b=this,c=document.getElementById('wcode');function ok(){{b.textContent='Скопировано ✓'}}
 function alt(){{var s=getSelection(),r=document.createRange(),d=false;r.selectNodeContents(c);s.removeAllRanges();s.addRange(r);try{{d=document.execCommand('copy')}}catch(e){{}}if(d){{s.removeAllRanges();ok()}}else b.textContent='Код выделен, скопируйте его'}}
 if(navigator.clipboard)navigator.clipboard.writeText(c.innerText).then(ok,alt);else alt()}});</script>
