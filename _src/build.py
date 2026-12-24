@@ -251,6 +251,14 @@ def webp_for(jpg):
     return jpg[:-4] + ".webp"
 
 
+from check_site import GOOGLE_INDEX
+
+
+def plain(t):
+    t = re.sub("(?:[\U0001F000-\U0001FAFF\u2600-\u2653\u2744\u2728\u2764]\uFE0F?\u200D?)+ ?", "", t)
+    return re.sub(r'(class="chip[^"]*"[^>]*>[^<]*?) →</a>', r"\1</a>", t)
+
+
 def page(url, title, desc, body, graph=(), og_type="article", priority="0.7", freq="monthly", robots="index, follow, max-image-preview:large, max-snippet:-1", sitemap=True):
     for suf in (" — MyLineLife", " | MyLineLife"):
         if len(title) > 70 and title.endswith(suf):
@@ -265,6 +273,7 @@ def page(url, title, desc, body, graph=(), og_type="article", priority="0.7", fr
         body = body.replace("</article>", fig + "</article>", 1)
         graph = [dict(g, image=SITE + pimg) if g.get("@type") == "Article" else g for g in graph]
     gr = {"@context": "https://schema.org", "@graph": list(graph)} if graph else None
+    body = body if url in GOOGLE_INDEX else plain(body)
     save = '\n<script src="/assets/save.js" defer></script>' if "arkan-form" in body or 'id="ny-out"' in body else ""
     out = f"""<!doctype html>
 <html lang="ru">
@@ -551,7 +560,7 @@ def tarot_pages():
   <h1>Масть {s['gen']} в Таро: значение всех карт</h1>
   <p class="lead">{s['intro']}</p>
 </section>
-<section><h2>Все карты масти {s['gen']}</h2><div class="grid tiles">{''.join(tile(c, c['num']) for c in deck)}</div></section>
+<section><h2>Все карты масти {s['gen']}</h2><div class="grid tiles">{''.join(tile(c, c['num'] if len(c['num']) < 3 or f'/taro/{s["slug"]}/' in GOOGLE_INDEX else '') for c in deck)}</div></section>
 <section class="prose card"><h2>Числовые карты масти {s['gen']}</h2><p>{SUIT_X[s['slug']]['numbers']}</p></section>
 <section class="prose card"><h2>Придворные карты масти {s['gen']}</h2><p>{SUIT_X[s['slug']]['courts']}</p></section>
 <section class="prose card"><h2>Масть {s['gen']} в раскладе</h2><p>{SUIT_X[s['slug']]['spread']}</p></section>
@@ -568,7 +577,7 @@ def tarot_pages():
     url = "/taro/"
     cr = [("Главная", "/"), ("Значения карт Таро", url)]
     suits_html = ''.join(f"""<section id="{s['slug']}"><h2><a href="/taro/{s['slug']}/" class="h-link">Масть {s['gen']}</a></h2><p class="muted">{s['element']}: {s['theme']}</p>
-<div class="grid tiles compact">{''.join(tile(c, c['num']) for c in MINOR if c['suit']==s['slug'])}</div></section>""" for s in SUITS)
+<div class="grid tiles compact">{''.join(tile(c, c['num'] if len(c['num']) < 3 else '') for c in MINOR if c['suit']==s['slug'])}</div></section>""" for s in SUITS)
     qa = [("Сколько карт в колоде Таро?", "В классической колоде 78 карт: 22 старших аркана и 56 младших. Младшие арканы делятся на четыре масти: Жезлы, Кубки, Мечи и Пентакли."),
           ("Чем старшие арканы отличаются от младших?", "Старшие арканы описывают большие жизненные темы и этапы, а младшие — повседневные события, чувства и дела."),
           ("Как сделать расклад Таро онлайн?", "Открой бота @mylinelife_bot в Telegram, задай вопрос и выбери расклад. Карта дня — бесплатно каждый день.")] + TAROT_HUB["faq"]
@@ -579,10 +588,12 @@ def tarot_pages():
   <p class="lead">Толкования всех карт колоды Таро: 22 старших аркана и 56 младших в четырёх мастях. Для каждой карты — прямое и перевёрнутое положение, любовь, работа, совет и ответ «да или нет».</p>
   <nav class="chips" aria-label="Разделы колоды"><a class="chip" href="#starshie-arkany">Старшие арканы</a>{''.join(f'<a class="chip" href="#{s["slug"]}">{s["name"]}</a>' for s in SUITS)}</nav>
   <div class="daily" id="daily"></div>
-  <p class="chips"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро на сегодня →</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет →</a><a class="chip" href="/taro/rasklad-na-novyy-god/">🎄 Расклад Таро на Новый год 2027 →</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки и Новый год →</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения →</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения →</a><a class="chip" href="/chislo-sudby-po-date-rozhdeniya/">✨ Число судьбы по дате рождения →</a><a class="chip" href="/matrica-sudby/">🔷 Матрица судьбы →</a><a class="chip" href="/taro/rasklad-na-3-karty/">🃏 Расклад Таро на 3 карты онлайн →</a></p>
+</section>
+<section id="starshie-arkany"><h2>Старшие арканы</h2><p class="muted">Большие жизненные темы и этапы</p><div class="grid tiles compact">{''.join(tile(c, c['num']) for c in TAROT)}</div></section>
+<section><h2>Расклады и расчёты онлайн</h2>
+  <p class="chips list"><a class="chip" href="/taro/karta-dnya/">🎴 Карта дня Таро на сегодня →</a><a class="chip" href="/taro/da-ili-net/">🔮 Таро да или нет →</a><a class="chip" href="/taro/rasklad-na-novyy-god/">🎄 Расклад Таро на Новый год 2027 →</a><a class="chip" href="/gadaniya-na-svyatki/">❄️ Гадания на Святки и Новый год →</a><a class="chip" href="/taro/arkan-po-date-rozhdeniya/">🔢 Аркан по дате рождения →</a><a class="chip" href="/sovmestimost-po-date-rozhdeniya/">👩‍❤️‍👨 Совместимость по дате рождения →</a><a class="chip" href="/chislo-sudby-po-date-rozhdeniya/">✨ Число судьбы по дате рождения →</a><a class="chip" href="/matrica-sudby/">🔷 Матрица судьбы →</a><a class="chip" href="/taro/rasklad-na-3-karty/">🃏 Расклад Таро на 3 карты онлайн →</a></p>
 </section>
 {often_html([("Иерофант в отношениях", "/taro/ierofant/"), ("Умеренность в отношениях", "/taro/umerennost/"), ("Смерть — что чувствует мужчина", "/taro/smert/"), ("Шут в любви", "/taro/shut/"), ("Колесо Фортуны в отношениях", "/taro/koleso-fortuny/")])}
-<section id="starshie-arkany"><h2>Старшие арканы</h2><p class="muted">Большие жизненные темы и этапы</p><div class="grid tiles compact">{''.join(tile(c, c['num']) for c in TAROT)}</div></section>
 {cta("Задай свой вопрос картам", "Расклад Таро на любовь, работу или выбор — в боте MyLineLife. Карта дня бесплатно каждое утро.", "seo_taro_hub", "🎴 Сделать расклад")}
 {summary_table('Таблица: значение 22 старших арканов', ['№', 'Карта', 'Ключевые слова', 'Да или нет'], [(c['num'], f'<a href="/taro/{c["slug"]}/">{c["name"]}</a>', ', '.join(c['kw'][:3]), c['yesno']) for c in TAROT])}
 {suits_html}

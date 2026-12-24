@@ -213,7 +213,55 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
  .compact{gap:8px}.compact .tile{padding:11px 12px;border-radius:14px}.compact .tile p,.compact .tnum{display:none}.compact .tile h3{margin:0;font-size:19px}
  .foot-nav div{gap:0}.foot-nav a{padding:8px 0}.foot-nav b{padding-bottom:4px}
  .crumbs a{display:inline-block;padding:9px 0}
-}</style>
+}
+:root{--body:#d8d0ec;--ink:#21163a}
+body::before{display:none}
+h1,h2,h3{text-wrap:balance}
+.eyebrow{font-size:15px;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.free{font-size:13px;letter-spacing:0;text-transform:none;border-radius:6px}
+.card,.daily-in,.final{background:var(--bg2);border-radius:14px}
+.card p+h2,.card p+h3{margin-top:24px}
+.btn{border-radius:10px;text-align:center;transition:background-color .15s,border-color .15s}
+.btn-gold,.btn-gold:hover{background:var(--gold);color:var(--ink);box-shadow:none;transform:none}
+.btn-gold:hover{background:var(--gold2)}
+.tile:hover{transform:none}
+.palm{filter:none}
+.sigil{background:var(--bg2);border-radius:12px;box-shadow:none;outline:1px solid var(--line);outline-offset:-10px}
+.kw{gap:2px 8px}.kw li{border:0;border-radius:0;padding:0;font-size:16px}.kw li:not(:last-child)::after{content:","}
+.chips{gap:4px 24px}
+.chip,.pager a{border:0;border-radius:0;padding:8px 0;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.chip:hover,.pager a:hover{color:var(--gold);text-decoration-color:var(--gold)}
+.chip.more,.pager a{color:var(--gold)}
+.chips.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.chips.list .chip{border-top:1px solid var(--line);padding:12px 0;text-decoration:none}
+.prose.card{background:none;border:0;border-radius:0;padding:0;max-width:none}
+.prose.card p,.prose.card li{color:var(--body)}
+.prose.card h2,.faq h2{font-size:28px;margin:0 0 12px}
+.prose.card h3{margin-top:32px}.prose.card h2+h3{margin-top:0}
+.faq{max-width:none}
+.pager,main:has(article) .pager{max-width:none}
+.final{text-align:left;padding:32px;max-width:none!important}
+.final h2{font-size:30px;margin-bottom:8px}.final p{margin:0 0 20px;max-width:560px}.final .note{margin:12px 0 0}
+.compact{gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.compact .tile{display:grid;grid-template-columns:52px 1fr;align-content:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
+.compact .tile h3{margin:0;font-size:22px}.compact .tile p{grid-column:2;font-size:15px}.compact .tnum{font-size:19px;line-height:1.5}
+.compact .tile:hover h3{color:var(--gold)}
+@media (min-width:900px){
+ .prose.card,.faq{display:grid;grid-template-columns:260px minmax(0,680px);column-gap:48px;border-top:1px solid var(--line);padding-top:28px;margin:44px 0}
+ .prose.card>*,.faq>*{grid-column:2}
+ .prose.card>h2,.faq>h2{grid-column:1;grid-row:1/span 99}
+ .faq details:first-of-type summary{padding-top:0}
+ article .entry-grid,article .shot{max-width:680px;margin-left:308px}
+ .final{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center}
+ .final h2,.final p{grid-column:1}.final .btn{grid-column:2;grid-row:1/span 3}
+}
+@media (max-width:860px){.tarot-sigil{display:none}}
+@media (max-width:640px){
+ .compact{gap:0 20px;grid-template-columns:repeat(2,minmax(0,1fr))}.compact .tile{display:block;padding:12px 0;border-radius:0}.compact .tile h3{font-size:19px}
+ .final{padding:24px 20px}.final .btn{width:100%;justify-content:center}
+ .prose.card h2,.faq h2{font-size:26px}
+}
+@media (max-width:520px){.tbl{background:none}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mylinelife.ru/"}, {"@type": "ListItem", "position": 2, "name": "Значения рун", "item": "https://mylinelife.ru/runy/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько рун в Старшем Футарке?", "acceptedAnswer": {"@type": "Answer", "text": "24 руны, разделённые на три группы по восемь — эттира: Фрейра, Хеймдалля и Тюра."}}, {"@type": "Question", "name": "Какие руны не имеют перевёрнутого положения?", "acceptedAnswer": {"@type": "Answer", "text": "Симметричные руны: Гебо, Хагалаз, Наутиз, Иса, Йера, Эйваз, Соулу, Ингуз и Дагаз. Они читаются одинаково в любом положении."}}, {"@type": "Question", "name": "Как погадать на рунах онлайн?", "acceptedAnswer": {"@type": "Answer", "text": "Открой бота @mylinelife_bot в Telegram: руна дня бесплатно, а также расклады на рунах на свой вопрос."}}, {"@type": "Question", "name": "Можно ли сделать руны самому?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Руны вырезают или выжигают на деревянных плашках, рисуют на гладких камнях или лепят из глины. Главное, чтобы все 24 знака были одного размера и не отличались на ощупь."}}, {"@type": "Question", "name": "Чем руны отличаются от Таро?", "acceptedAnswer": {"@type": "Answer", "text": "В Старшем Футарке 24 знака, в колоде Таро 78 карт. На рунах нет картинок: смысл держится на названии и форме знака. Расклады на рунах обычно короче, чаще всего это одна или три руны."}}]}, {"@type": "CollectionPage", "name": "Значение рун", "url": "https://mylinelife.ru/runy/", "inLanguage": "ru"}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -244,7 +292,7 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
   <h1>Значение рун Старшего Футарка</h1>
   <p class="lead">24 руны Старшего Футарка с толкованием: прямое и перевёрнутое положение, значение в любви и работе, совет руны. Руны разделены на три эттира по восемь знаков.</p>
 </section>
-<p class="chips"><a class="chip" href="/runy/runa-dnya/">ᚠ Руна дня на сегодня: гадание на рунах онлайн →</a></p>
+<p class="chips"><a class="chip" href="/runy/runa-dnya/">ᚠ Руна дня на сегодня: гадание на рунах онлайн</a></p>
 <section class="card" data-often style="margin:18px 0"><h2 style="margin-top:0">Часто ищут</h2><div class="chips"><a class="chip" href="/runy/algiz/">Альгиз — руна защиты</a><a class="chip" href="/runy/eyvaz/">Эйваз</a><a class="chip" href="/runy/mannaz/">Манназ</a><a class="chip" href="/runy/fehu/">Феху перевёрнутая</a><a class="chip" href="/runy/uruz/">Уруз</a><a class="chip" href="/runy/ansuz/">Ансуз</a></div></section>
 <section><h2>Ætt Фрейра</h2><div class="grid tiles rtiles"><a class="card tile rune-tile" href="/runy/fehu/"><span class="rs">ᚠ</span><h3>Феху</h3><p>скот, богатство</p></a><a class="card tile rune-tile" href="/runy/uruz/"><span class="rs">ᚢ</span><h3>Уруз</h3><p>тур, первобытная сила</p></a><a class="card tile rune-tile" href="/runy/turisaz/"><span class="rs">ᚦ</span><h3>Турисаз</h3><p>шип, великан</p></a><a class="card tile rune-tile" href="/runy/ansuz/"><span class="rs">ᚨ</span><h3>Ансуз</h3><p>бог, слово, послание</p></a><a class="card tile rune-tile" href="/runy/raido/"><span class="rs">ᚱ</span><h3>Райдо</h3><p>путь, колесница</p></a><a class="card tile rune-tile" href="/runy/kenaz/"><span class="rs">ᚲ</span><h3>Кеназ</h3><p>факел, огонь</p></a><a class="card tile rune-tile" href="/runy/gebo/"><span class="rs">ᚷ</span><h3>Гебо</h3><p>дар</p></a><a class="card tile rune-tile" href="/runy/vunyo/"><span class="rs">ᚹ</span><h3>Вуньо</h3><p>радость</p></a></div></section><section><h2>Ætt Хеймдалля</h2><div class="grid tiles rtiles"><a class="card tile rune-tile" href="/runy/hagalaz/"><span class="rs">ᚺ</span><h3>Хагалаз</h3><p>град</p></a><a class="card tile rune-tile" href="/runy/nautiz/"><span class="rs">ᚾ</span><h3>Наутиз</h3><p>нужда</p></a><a class="card tile rune-tile" href="/runy/isa/"><span class="rs">ᛁ</span><h3>Иса</h3><p>лёд</p></a><a class="card tile rune-tile" href="/runy/yera/"><span class="rs">ᛃ</span><h3>Йера</h3><p>год, урожай</p></a><a class="card tile rune-tile" href="/runy/eyvaz/"><span class="rs">ᛇ</span><h3>Эйваз</h3><p>тис</p></a><a class="card tile rune-tile" href="/runy/pert/"><span class="rs">ᛈ</span><h3>Перт</h3><p>тайна, жребий</p></a><a class="card tile rune-tile" href="/runy/algiz/"><span class="rs">ᛉ</span><h3>Альгиз</h3><p>лось, защита</p></a><a class="card tile rune-tile" href="/runy/sovilo/"><span class="rs">ᛊ</span><h3>Соулу</h3><p>солнце</p></a></div></section><section><h2>Ætt Тюра</h2><div class="grid tiles rtiles"><a class="card tile rune-tile" href="/runy/teyvaz/"><span class="rs">ᛏ</span><h3>Тейваз</h3><p>бог Тюр, воин</p></a><a class="card tile rune-tile" href="/runy/berkana/"><span class="rs">ᛒ</span><h3>Беркана</h3><p>берёза</p></a><a class="card tile rune-tile" href="/runy/evaz/"><span class="rs">ᛖ</span><h3>Эваз</h3><p>конь</p></a><a class="card tile rune-tile" href="/runy/mannaz/"><span class="rs">ᛗ</span><h3>Манназ</h3><p>человек</p></a><a class="card tile rune-tile" href="/runy/laguz/"><span class="rs">ᛚ</span><h3>Лагуз</h3><p>вода</p></a><a class="card tile rune-tile" href="/runy/inguz/"><span class="rs">ᛜ</span><h3>Ингуз</h3><p>бог Инг, плодородие</p></a><a class="card tile rune-tile" href="/runy/dagaz/"><span class="rs">ᛞ</span><h3>Дагаз</h3><p>день</p></a><a class="card tile rune-tile" href="/runy/otala/"><span class="rs">ᛟ</span><h3>Отала</h3><p>наследие, родовая земля</p></a></div></section>
 <section><a class="card tile" href="/runy/odin/"><span class="rs">◯</span><h3>Пустая руна (руна Одина)</h3><p>Современное дополнение к набору</p></a></section>

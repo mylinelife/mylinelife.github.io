@@ -213,7 +213,55 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
  .compact{gap:8px}.compact .tile{padding:11px 12px;border-radius:14px}.compact .tile p,.compact .tnum{display:none}.compact .tile h3{margin:0;font-size:19px}
  .foot-nav div{gap:0}.foot-nav a{padding:8px 0}.foot-nav b{padding-bottom:4px}
  .crumbs a{display:inline-block;padding:9px 0}
-}</style>
+}
+:root{--body:#d8d0ec;--ink:#21163a}
+body::before{display:none}
+h1,h2,h3{text-wrap:balance}
+.eyebrow{font-size:15px;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.free{font-size:13px;letter-spacing:0;text-transform:none;border-radius:6px}
+.card,.daily-in,.final{background:var(--bg2);border-radius:14px}
+.card p+h2,.card p+h3{margin-top:24px}
+.btn{border-radius:10px;text-align:center;transition:background-color .15s,border-color .15s}
+.btn-gold,.btn-gold:hover{background:var(--gold);color:var(--ink);box-shadow:none;transform:none}
+.btn-gold:hover{background:var(--gold2)}
+.tile:hover{transform:none}
+.palm{filter:none}
+.sigil{background:var(--bg2);border-radius:12px;box-shadow:none;outline:1px solid var(--line);outline-offset:-10px}
+.kw{gap:2px 8px}.kw li{border:0;border-radius:0;padding:0;font-size:16px}.kw li:not(:last-child)::after{content:","}
+.chips{gap:4px 24px}
+.chip,.pager a{border:0;border-radius:0;padding:8px 0;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.chip:hover,.pager a:hover{color:var(--gold);text-decoration-color:var(--gold)}
+.chip.more,.pager a{color:var(--gold)}
+.chips.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.chips.list .chip{border-top:1px solid var(--line);padding:12px 0;text-decoration:none}
+.prose.card{background:none;border:0;border-radius:0;padding:0;max-width:none}
+.prose.card p,.prose.card li{color:var(--body)}
+.prose.card h2,.faq h2{font-size:28px;margin:0 0 12px}
+.prose.card h3{margin-top:32px}.prose.card h2+h3{margin-top:0}
+.faq{max-width:none}
+.pager,main:has(article) .pager{max-width:none}
+.final{text-align:left;padding:32px;max-width:none!important}
+.final h2{font-size:30px;margin-bottom:8px}.final p{margin:0 0 20px;max-width:560px}.final .note{margin:12px 0 0}
+.compact{gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.compact .tile{display:grid;grid-template-columns:52px 1fr;align-content:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
+.compact .tile h3{margin:0;font-size:22px}.compact .tile p{grid-column:2;font-size:15px}.compact .tnum{font-size:19px;line-height:1.5}
+.compact .tile:hover h3{color:var(--gold)}
+@media (min-width:900px){
+ .prose.card,.faq{display:grid;grid-template-columns:260px minmax(0,680px);column-gap:48px;border-top:1px solid var(--line);padding-top:28px;margin:44px 0}
+ .prose.card>*,.faq>*{grid-column:2}
+ .prose.card>h2,.faq>h2{grid-column:1;grid-row:1/span 99}
+ .faq details:first-of-type summary{padding-top:0}
+ article .entry-grid,article .shot{max-width:680px;margin-left:308px}
+ .final{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center}
+ .final h2,.final p{grid-column:1}.final .btn{grid-column:2;grid-row:1/span 3}
+}
+@media (max-width:860px){.tarot-sigil{display:none}}
+@media (max-width:640px){
+ .compact{gap:0 20px;grid-template-columns:repeat(2,minmax(0,1fr))}.compact .tile{display:block;padding:12px 0;border-radius:0}.compact .tile h3{font-size:19px}
+ .final{padding:24px 20px}.final .btn{width:100%;justify-content:center}
+ .prose.card h2,.faq h2{font-size:26px}
+}
+@media (max-width:520px){.tbl{background:none}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mylinelife.ru/"}, {"@type": "ListItem", "position": 2, "name": "Значения карт Таро", "item": "https://mylinelife.ru/taro/"}, {"@type": "ListItem", "position": 3, "name": "Мечи", "item": "https://mylinelife.ru/taro/mechi/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько карт в масти Мечей?", "acceptedAnswer": {"@type": "Answer", "text": "14 карт: от Туза до Десятки и четыре придворные карты — Паж, Рыцарь, Королева и Король Мечей."}}, {"@type": "Question", "name": "Какой стихии соответствует масть Мечей?", "acceptedAnswer": {"@type": "Answer", "text": "Стихия масти — воздух. Её темы: мысли, решения, конфликты и правда."}}, {"@type": "Question", "name": "Мечи — плохая масть?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. В ней больше трудных карт, чем в других мастях, но Мечи — это ещё и ясность, честность и решения. Туз и Шестёрка Мечей, например, считаются благоприятными."}}, {"@type": "Question", "name": "Что значит много Мечей в раскладе на отношения?", "acceptedAnswer": {"@type": "Answer", "text": "В паре сейчас много разговоров, сомнений или споров. Карты советуют обсудить всё открыто и не додумывать за партнёра."}}, {"@type": "Question", "name": "Какие карты Мечей говорят о разговоре?", "acceptedAnswer": {"@type": "Answer", "text": "Туз Мечей — ясное и прямое слово. Паж — новости, слухи, письмо. Рыцарь — резкий и быстрый разговор. Королева — честный ответ без смягчений."}}, {"@type": "Question", "name": "Мечи — это масть Воздуха или Огня?", "acceptedAnswer": {"@type": "Answer", "text": "У Уэйта и в большинстве современных колод — Воздуха. Встречаются и авторские схемы, где Мечи и Жезлы меняются стихиями."}}]}, {"@type": "CollectionPage", "name": "Масть Мечей", "url": "https://mylinelife.ru/taro/mechi/", "inLanguage": "ru"}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -244,7 +292,7 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
   <h1>Масть Мечей в Таро: значение всех карт</h1>
   <p class="lead">Мечи — масть воздуха. Она описывает мысли, решения, слова, конфликты и поиск правды. Карты этой масти бывают непростыми, но они помогают увидеть ситуацию трезво.</p>
 </section>
-<section><h2>Все карты масти Мечей</h2><div class="grid tiles"><a class="card tile" href="/taro/tuz-mechey/"><span class="tnum">A</span><h3>Туз Мечей</h3><p>ясность, истина, решение</p></a><a class="card tile" href="/taro/dvoyka-mechey/"><span class="tnum">2</span><h3>Двойка Мечей</h3><p>нерешительность, тупик, выбор</p></a><a class="card tile" href="/taro/troyka-mechey/"><span class="tnum">3</span><h3>Тройка Мечей</h3><p>боль, разочарование, грусть</p></a><a class="card tile" href="/taro/chetverka-mechey/"><span class="tnum">4</span><h3>Четвёрка Мечей</h3><p>отдых, восстановление, пауза</p></a><a class="card tile" href="/taro/pyaterka-mechey/"><span class="tnum">5</span><h3>Пятёрка Мечей</h3><p>конфликт, поражение, эгоизм</p></a><a class="card tile" href="/taro/shesterka-mechey/"><span class="tnum">6</span><h3>Шестёрка Мечей</h3><p>переход, переезд, уход от трудностей</p></a><a class="card tile" href="/taro/semerka-mechey/"><span class="tnum">7</span><h3>Семёрка Мечей</h3><p>хитрость, скрытность, стратегия</p></a><a class="card tile" href="/taro/vosmerka-mechey/"><span class="tnum">8</span><h3>Восьмёрка Мечей</h3><p>ограничения, страх, безвыходность</p></a><a class="card tile" href="/taro/devyatka-mechey/"><span class="tnum">9</span><h3>Девятка Мечей</h3><p>тревога, бессонница, страхи</p></a><a class="card tile" href="/taro/desyatka-mechey/"><span class="tnum">10</span><h3>Десятка Мечей</h3><p>конец, дно, завершение</p></a><a class="card tile" href="/taro/pazh-mechey/"><span class="tnum">Паж</span><h3>Паж Мечей</h3><p>любознательность, наблюдение, новости</p></a><a class="card tile" href="/taro/rycar-mechey/"><span class="tnum">Рыцарь</span><h3>Рыцарь Мечей</h3><p>напор, спешка, решительность</p></a><a class="card tile" href="/taro/koroleva-mechey/"><span class="tnum">Королева</span><h3>Королева Мечей</h3><p>независимость, честность, ясность</p></a><a class="card tile" href="/taro/korol-mechey/"><span class="tnum">Король</span><h3>Король Мечей</h3><p>логика, авторитет, справедливость</p></a></div></section>
+<section><h2>Все карты масти Мечей</h2><div class="grid tiles"><a class="card tile" href="/taro/tuz-mechey/"><span class="tnum">A</span><h3>Туз Мечей</h3><p>ясность, истина, решение</p></a><a class="card tile" href="/taro/dvoyka-mechey/"><span class="tnum">2</span><h3>Двойка Мечей</h3><p>нерешительность, тупик, выбор</p></a><a class="card tile" href="/taro/troyka-mechey/"><span class="tnum">3</span><h3>Тройка Мечей</h3><p>боль, разочарование, грусть</p></a><a class="card tile" href="/taro/chetverka-mechey/"><span class="tnum">4</span><h3>Четвёрка Мечей</h3><p>отдых, восстановление, пауза</p></a><a class="card tile" href="/taro/pyaterka-mechey/"><span class="tnum">5</span><h3>Пятёрка Мечей</h3><p>конфликт, поражение, эгоизм</p></a><a class="card tile" href="/taro/shesterka-mechey/"><span class="tnum">6</span><h3>Шестёрка Мечей</h3><p>переход, переезд, уход от трудностей</p></a><a class="card tile" href="/taro/semerka-mechey/"><span class="tnum">7</span><h3>Семёрка Мечей</h3><p>хитрость, скрытность, стратегия</p></a><a class="card tile" href="/taro/vosmerka-mechey/"><span class="tnum">8</span><h3>Восьмёрка Мечей</h3><p>ограничения, страх, безвыходность</p></a><a class="card tile" href="/taro/devyatka-mechey/"><span class="tnum">9</span><h3>Девятка Мечей</h3><p>тревога, бессонница, страхи</p></a><a class="card tile" href="/taro/desyatka-mechey/"><span class="tnum">10</span><h3>Десятка Мечей</h3><p>конец, дно, завершение</p></a><a class="card tile" href="/taro/pazh-mechey/"><span class="tnum"></span><h3>Паж Мечей</h3><p>любознательность, наблюдение, новости</p></a><a class="card tile" href="/taro/rycar-mechey/"><span class="tnum"></span><h3>Рыцарь Мечей</h3><p>напор, спешка, решительность</p></a><a class="card tile" href="/taro/koroleva-mechey/"><span class="tnum"></span><h3>Королева Мечей</h3><p>независимость, честность, ясность</p></a><a class="card tile" href="/taro/korol-mechey/"><span class="tnum"></span><h3>Король Мечей</h3><p>логика, авторитет, справедливость</p></a></div></section>
 <section class="prose card"><h2>Числовые карты масти Мечей</h2><p>Мечи — самая напряжённая масть, и её числа описывают борьбу с мыслями. Туз — ясность и решение, Двойка — выбор без подсказок, Тройка — боль разрыва, Четвёрка — отдых после тревоги, Пятёрка — победа с горьким привкусом, Шестёрка — переход к спокойствию, Семёрка — хитрость и уклонение, Восьмёрка — ощущение ловушки, Девятка — бессонница и тревога, Десятка — завершение тяжёлого периода. Худшие образы здесь часто лишь начало освобождения.</p></section>
 <section class="prose card"><h2>Придворные карты масти Мечей</h2><p>Придворные Мечи — острые умы. Паж — любопытство и наблюдательность, Рыцарь — резкость и напор в словах, Королева — прямота и независимость, Король — разум, справедливость и закон. Люди этой масти ценят правду, но иногда ранят словом.</p></section>
 <section class="prose card"><h2>Масть Мечей в раскладе</h2><p>Мечи легче читать, если держать в голове, что они о мыслях и словах. С Кубками они дают борьбу между чувством и логикой, с Пентаклями — трезвые расчёты, с Жезлами — решительные действия. Много Мечей в раскладе — признак напряжённой ситуации, где пригодятся ясность и спокойствие.</p></section>
@@ -252,7 +300,7 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
 <aside class="final">
   <h2>Задай вопрос картам</h2>
   <p>Расклад Таро на любовь, работу или выбор — в боте MyLineLife. Карта дня бесплатно каждое утро.</p>
-  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=tarot__src_seo_taro_mechi">🎴 Сделать расклад</a>
+  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=tarot__src_seo_taro_mechi">Сделать расклад</a>
   <p class="note">Карта дня и руна дня — бесплатно.</p>
 </aside>
 <section class="faq"><h2>Частые вопросы</h2><details><summary>Сколько карт в масти Мечей?</summary><p>14 карт: от Туза до Десятки и четыре придворные карты — Паж, Рыцарь, Королева и Король Мечей.</p></details><details><summary>Какой стихии соответствует масть Мечей?</summary><p>Стихия масти — воздух. Её темы: мысли, решения, конфликты и правда.</p></details><details><summary>Мечи — плохая масть?</summary><p>Нет. В ней больше трудных карт, чем в других мастях, но Мечи — это ещё и ясность, честность и решения. Туз и Шестёрка Мечей, например, считаются благоприятными.</p></details><details><summary>Что значит много Мечей в раскладе на отношения?</summary><p>В паре сейчас много разговоров, сомнений или споров. Карты советуют обсудить всё открыто и не додумывать за партнёра.</p></details><details><summary>Какие карты Мечей говорят о разговоре?</summary><p>Туз Мечей — ясное и прямое слово. Паж — новости, слухи, письмо. Рыцарь — резкий и быстрый разговор. Королева — честный ответ без смягчений.</p></details><details><summary>Мечи — это масть Воздуха или Огня?</summary><p>У Уэйта и в большинстве современных колод — Воздуха. Встречаются и авторские схемы, где Мечи и Жезлы меняются стихиями.</p></details></section>

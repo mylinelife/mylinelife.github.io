@@ -213,7 +213,55 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
  .compact{gap:8px}.compact .tile{padding:11px 12px;border-radius:14px}.compact .tile p,.compact .tnum{display:none}.compact .tile h3{margin:0;font-size:19px}
  .foot-nav div{gap:0}.foot-nav a{padding:8px 0}.foot-nav b{padding-bottom:4px}
  .crumbs a{display:inline-block;padding:9px 0}
-}</style>
+}
+:root{--body:#d8d0ec;--ink:#21163a}
+body::before{display:none}
+h1,h2,h3{text-wrap:balance}
+.eyebrow{font-size:15px;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.free{font-size:13px;letter-spacing:0;text-transform:none;border-radius:6px}
+.card,.daily-in,.final{background:var(--bg2);border-radius:14px}
+.card p+h2,.card p+h3{margin-top:24px}
+.btn{border-radius:10px;text-align:center;transition:background-color .15s,border-color .15s}
+.btn-gold,.btn-gold:hover{background:var(--gold);color:var(--ink);box-shadow:none;transform:none}
+.btn-gold:hover{background:var(--gold2)}
+.tile:hover{transform:none}
+.palm{filter:none}
+.sigil{background:var(--bg2);border-radius:12px;box-shadow:none;outline:1px solid var(--line);outline-offset:-10px}
+.kw{gap:2px 8px}.kw li{border:0;border-radius:0;padding:0;font-size:16px}.kw li:not(:last-child)::after{content:","}
+.chips{gap:4px 24px}
+.chip,.pager a{border:0;border-radius:0;padding:8px 0;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.chip:hover,.pager a:hover{color:var(--gold);text-decoration-color:var(--gold)}
+.chip.more,.pager a{color:var(--gold)}
+.chips.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.chips.list .chip{border-top:1px solid var(--line);padding:12px 0;text-decoration:none}
+.prose.card{background:none;border:0;border-radius:0;padding:0;max-width:none}
+.prose.card p,.prose.card li{color:var(--body)}
+.prose.card h2,.faq h2{font-size:28px;margin:0 0 12px}
+.prose.card h3{margin-top:32px}.prose.card h2+h3{margin-top:0}
+.faq{max-width:none}
+.pager,main:has(article) .pager{max-width:none}
+.final{text-align:left;padding:32px;max-width:none!important}
+.final h2{font-size:30px;margin-bottom:8px}.final p{margin:0 0 20px;max-width:560px}.final .note{margin:12px 0 0}
+.compact{gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.compact .tile{display:grid;grid-template-columns:52px 1fr;align-content:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
+.compact .tile h3{margin:0;font-size:22px}.compact .tile p{grid-column:2;font-size:15px}.compact .tnum{font-size:19px;line-height:1.5}
+.compact .tile:hover h3{color:var(--gold)}
+@media (min-width:900px){
+ .prose.card,.faq{display:grid;grid-template-columns:260px minmax(0,680px);column-gap:48px;border-top:1px solid var(--line);padding-top:28px;margin:44px 0}
+ .prose.card>*,.faq>*{grid-column:2}
+ .prose.card>h2,.faq>h2{grid-column:1;grid-row:1/span 99}
+ .faq details:first-of-type summary{padding-top:0}
+ article .entry-grid,article .shot{max-width:680px;margin-left:308px}
+ .final{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center}
+ .final h2,.final p{grid-column:1}.final .btn{grid-column:2;grid-row:1/span 3}
+}
+@media (max-width:860px){.tarot-sigil{display:none}}
+@media (max-width:640px){
+ .compact{gap:0 20px;grid-template-columns:repeat(2,minmax(0,1fr))}.compact .tile{display:block;padding:12px 0;border-radius:0}.compact .tile h3{font-size:19px}
+ .final{padding:24px 20px}.final .btn{width:100%;justify-content:center}
+ .prose.card h2,.faq h2{font-size:26px}
+}
+@media (max-width:520px){.tbl{background:none}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Линия судьбы на руке: где находится и что означает", "description": "Линия судьбы на ладони: что значит чёткая, прерывистая линия или её отсутствие и откуда она начинается — от линии жизни, у запястья или в центре ладони.", "inLanguage": "ru", "datePublished": "2026-10-24", "dateModified": "2026-11-14", "mainEntityOfPage": "https://mylinelife.ru/hiromantiya/liniya-sudby/", "image": "https://mylinelife.ru/assets/img/hiromantiya/liniya-sudby.jpg", "author": {"@type": "Organization", "name": "Редакция MyLineLife", "url": "https://mylinelife.ru/o-proekte/"}, "publisher": {"@type": "Organization", "@id": "https://mylinelife.ru/#organization", "name": "MyLineLife", "logo": {"@type": "ImageObject", "url": "https://mylinelife.ru/assets/icon-512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mylinelife.ru/"}, {"@type": "ListItem", "position": 2, "name": "Хиромантия", "item": "https://mylinelife.ru/hiromantiya/"}, {"@type": "ListItem", "position": 3, "name": "Линия судьбы", "item": "https://mylinelife.ru/hiromantiya/liniya-sudby/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что значит, если нет линии судьбы?", "acceptedAnswer": {"@type": "Answer", "text": "Её отсутствие не считается плохим знаком. Его связывают со свободой выбора и тем, что человек сам строит свой путь."}}, {"@type": "Question", "name": "Может ли линия судьбы меняться?", "acceptedAnswer": {"@type": "Answer", "text": "Да, линии на ладони со временем меняются. Поэтому хироманты советуют периодически смотреть на них заново."}}, {"@type": "Question", "name": "Что означает крест на линии судьбы?", "acceptedAnswer": {"@type": "Answer", "text": "В хиромантии — трудный выбор или препятствие, после которого путь меняется. Знак читают вместе с тем, продолжается ли линия после креста: если да, человек справился и пошёл дальше."}}, {"@type": "Question", "name": "Что значит двойная линия судьбы?", "acceptedAnswer": {"@type": "Answer", "text": "Два дела или две роли одновременно: например, работа и собственный проект, карьера и творчество."}}, {"@type": "Question", "name": "На какой руке смотреть линию судьбы?", "acceptedAnswer": {"@type": "Answer", "text": "На ведущей (правой у правшей) — то, как складывается путь. На второй руке — задатки, с которыми человек родился."}}, {"@type": "Question", "name": "Что означает разрыв на линии судьбы?", "acceptedAnswer": {"@type": "Answer", "text": "Смену работы, сферы или образа жизни. Если рядом начинается новая линия, перемена прошла гладко."}}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -263,7 +311,7 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
 <aside class="final">
   <h2>Что говорит твоя линия судьбы?</h2>
   <p>Пришли фото ладони в бот MyLineLife — и получи разбор линий прямо в Telegram.</p>
-  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=palm__src_seo_palm_liniya-sudby">🖐 Прочитать мою ладонь</a>
+  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=palm__src_seo_palm_liniya-sudby">Прочитать мою ладонь</a>
   <p class="note">Карта дня и руна дня — бесплатно.</p>
 </aside>
 <section class="prose card"><h2>Откуда начинается линия судьбы</h2><p>Начало линии показывает, на что человек опирался в начале пути. <b>От запястья</b>, по центру ладони — рано нашёл своё дело и идёт собственной дорогой. <b>От <a href="/hiromantiya/liniya-zhizni/">линии жизни</a></b> — в начале пути многое определила семья: её поддержка или её ожидания. <b>От холма Луны</b> (основание ладони со стороны мизинца) — путь, связанный с людьми и публикой, где важны чужое мнение и помощь со стороны. <b>От середины ладони</b> — призвание нашлось не сразу, после периода поисков. <b>От <a href="/hiromantiya/liniya-golovy/">линии головы</a></b> и выше — поздний старт: дело жизни появилось в зрелом возрасте.</p></section><section class="prose card"><h2>Где заканчивается линия судьбы и что значат разрывы</h2><p>Линия, которая доходит до основания среднего пальца, в хиромантии говорит о человеке, который остаётся активным в своём деле всю жизнь. Если линия останавливается на линии головы, её читают как смену курса из-за собственного решения, а если на <a href="/hiromantiya/liniya-serdca/">линии сердца</a> — из-за чувств или семьи.</p><p><b>Разрыв</b> с продолжением рядом — смена работы или сферы, причём новая линия показывает, что человек быстро нашёл себя. <b>Двойная линия судьбы</b> — два дела или две роли одновременно. <b>Крест на линии судьбы</b> традиционно толкуют как трудный выбор или препятствие, после которого путь меняется; <b>звезда</b> — как яркое событие в карьере. <b>Остров</b> — период неопределённости.</p></section><section class="prose card"><h2>Линия судьбы на правой и на левой руке</h2><p>На неведущей руке линию судьбы читают как задатки, на ведущей — как путь, который человек действительно выбрал. Чёткая линия только на ведущей руке говорит о том, что человек сам построил свою дорогу. Линия только на неведущей — задатки есть, но пока не использованы.</p><p>Линия судьбы меняется заметнее других: она может появиться, удлиниться или стать чётче за несколько лет. Поэтому её отсутствие в молодости — обычное дело, а не знак «нет судьбы».</p></section>

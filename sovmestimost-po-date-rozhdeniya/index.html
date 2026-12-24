@@ -213,7 +213,55 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
  .compact{gap:8px}.compact .tile{padding:11px 12px;border-radius:14px}.compact .tile p,.compact .tnum{display:none}.compact .tile h3{margin:0;font-size:19px}
  .foot-nav div{gap:0}.foot-nav a{padding:8px 0}.foot-nav b{padding-bottom:4px}
  .crumbs a{display:inline-block;padding:9px 0}
-}</style>
+}
+:root{--body:#d8d0ec;--ink:#21163a}
+body::before{display:none}
+h1,h2,h3{text-wrap:balance}
+.eyebrow{font-size:15px;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.free{font-size:13px;letter-spacing:0;text-transform:none;border-radius:6px}
+.card,.daily-in,.final{background:var(--bg2);border-radius:14px}
+.card p+h2,.card p+h3{margin-top:24px}
+.btn{border-radius:10px;text-align:center;transition:background-color .15s,border-color .15s}
+.btn-gold,.btn-gold:hover{background:var(--gold);color:var(--ink);box-shadow:none;transform:none}
+.btn-gold:hover{background:var(--gold2)}
+.tile:hover{transform:none}
+.palm{filter:none}
+.sigil{background:var(--bg2);border-radius:12px;box-shadow:none;outline:1px solid var(--line);outline-offset:-10px}
+.kw{gap:2px 8px}.kw li{border:0;border-radius:0;padding:0;font-size:16px}.kw li:not(:last-child)::after{content:","}
+.chips{gap:4px 24px}
+.chip,.pager a{border:0;border-radius:0;padding:8px 0;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.chip:hover,.pager a:hover{color:var(--gold);text-decoration-color:var(--gold)}
+.chip.more,.pager a{color:var(--gold)}
+.chips.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.chips.list .chip{border-top:1px solid var(--line);padding:12px 0;text-decoration:none}
+.prose.card{background:none;border:0;border-radius:0;padding:0;max-width:none}
+.prose.card p,.prose.card li{color:var(--body)}
+.prose.card h2,.faq h2{font-size:28px;margin:0 0 12px}
+.prose.card h3{margin-top:32px}.prose.card h2+h3{margin-top:0}
+.faq{max-width:none}
+.pager,main:has(article) .pager{max-width:none}
+.final{text-align:left;padding:32px;max-width:none!important}
+.final h2{font-size:30px;margin-bottom:8px}.final p{margin:0 0 20px;max-width:560px}.final .note{margin:12px 0 0}
+.compact{gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.compact .tile{display:grid;grid-template-columns:52px 1fr;align-content:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
+.compact .tile h3{margin:0;font-size:22px}.compact .tile p{grid-column:2;font-size:15px}.compact .tnum{font-size:19px;line-height:1.5}
+.compact .tile:hover h3{color:var(--gold)}
+@media (min-width:900px){
+ .prose.card,.faq{display:grid;grid-template-columns:260px minmax(0,680px);column-gap:48px;border-top:1px solid var(--line);padding-top:28px;margin:44px 0}
+ .prose.card>*,.faq>*{grid-column:2}
+ .prose.card>h2,.faq>h2{grid-column:1;grid-row:1/span 99}
+ .faq details:first-of-type summary{padding-top:0}
+ article .entry-grid,article .shot{max-width:680px;margin-left:308px}
+ .final{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center}
+ .final h2,.final p{grid-column:1}.final .btn{grid-column:2;grid-row:1/span 3}
+}
+@media (max-width:860px){.tarot-sigil{display:none}}
+@media (max-width:640px){
+ .compact{gap:0 20px;grid-template-columns:repeat(2,minmax(0,1fr))}.compact .tile{display:block;padding:12px 0;border-radius:0}.compact .tile h3{font-size:19px}
+ .final{padding:24px 20px}.final .btn{width:100%;justify-content:center}
+ .prose.card h2,.faq h2{font-size:26px}
+}
+@media (max-width:520px){.tbl{background:none}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Совместимость по дате рождения: рассчитать онлайн бесплатно", "description": "Рассчитать совместимость по дате рождения онлайн бесплатно: число судьбы каждого партнёра, число пары и расшифровка союза. Как посчитать вручную.", "inLanguage": "ru", "datePublished": "2026-10-24", "dateModified": "2026-12-23", "mainEntityOfPage": "https://mylinelife.ru/sovmestimost-po-date-rozhdeniya/", "image": "https://mylinelife.ru/assets/og.png", "author": {"@type": "Organization", "name": "Редакция MyLineLife", "url": "https://mylinelife.ru/o-proekte/"}, "publisher": {"@type": "Organization", "@id": "https://mylinelife.ru/#organization", "name": "MyLineLife", "logo": {"@type": "ImageObject", "url": "https://mylinelife.ru/assets/icon-512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mylinelife.ru/"}, {"@type": "ListItem", "position": 2, "name": "Совместимость по дате рождения", "item": "https://mylinelife.ru/sovmestimost-po-date-rozhdeniya/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как узнать совместимость по дате рождения?", "acceptedAnswer": {"@type": "Answer", "text": "Посчитай число судьбы каждого партнёра (сумма всех цифр даты рождения, свёрнутая до одной цифры), затем сложи эти числа и снова сверни до одной цифры — это число пары. Калькулятор на странице делает расчёт автоматически."}}, {"@type": "Question", "name": "Что такое число пары?", "acceptedAnswer": {"@type": "Answer", "text": "Это сумма чисел судьбы двух партнёров, сведённая к цифре от 1 до 9. В нумерологии оно описывает характер союза: на чём он держится и о чём паре важно договариваться."}}, {"@type": "Question", "name": "Какое число пары самое удачное?", "acceptedAnswer": {"@type": "Answer", "text": "Плохих чисел нет: у каждого свои сильные стороны и свои задачи. Для семьи традиционно выделяют 6, для совместного дела — 8, для лёгких и ярких отношений — 3 и 5."}}, {"@type": "Question", "name": "Можно ли проверить совместимость двух женщин или друзей?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Расчёт одинаков для любой пары: партнёров, друзей, коллег, родственников."}}, {"@type": "Question", "name": "Нужно ли учитывать мастер-числа 11 и 22?", "acceptedAnswer": {"@type": "Answer", "text": "В некоторых школах нумерологии суммы 11, 22 и 33 не сворачивают, а считают «мастер-числами» с особым значением. Калькулятор сворачивает их до одной цифры (11 → 2, 22 → 4), как принято в классическом расчёте. Если у тебя получилось 11 или 22 до свёртки, прочитай и описание мастер-числа как дополнительный оттенок: усиленную интуицию у 11 и масштаб замыслов у 22."}}, {"@type": "Question", "name": "Чем нумерологическая совместимость отличается от зодиакальной?", "acceptedAnswer": {"@type": "Answer", "text": "Знак зодиака зависит только от дня и месяца рождения, а число судьбы — от всей даты, включая год, поэтому результаты могут различаться."}}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -257,7 +305,7 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
 <aside class="final">
   <h2>Подробная совместимость пары</h2>
   <p>В боте MyLineLife — развёрнутый разбор совместимости: сильные стороны союза, точки напряжения и что помогает быть вместе.</p>
-  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=compat__src_seo_compat_page">👩‍❤️‍👨 Проверить совместимость в боте</a>
+  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=compat__src_seo_compat_page">Проверить совместимость в боте</a>
   <p class="note">Карта дня и руна дня — бесплатно.</p>
 </aside>
 <section class="prose card"><h2>Как рассчитать совместимость по дате рождения</h2><p>Расчёт проходит в три шага.</p><p><b>1. Число судьбы каждого партнёра.</b> Сложи все цифры даты рождения и сворачивай сумму, пока не останется одна цифра. Пример: 14.08.1995 → 1+4+0+8+1+9+9+5 = 37 → 3+7 = 10 → 1+0 = 1.</p><p><b>2. Число второго партнёра</b> считается так же: 27.12.1990 → 2+7+1+2+1+9+9+0 = 31 → 3+1 = 4.</p><p><b>3. Число пары</b> — сумма двух чисел, тоже свёрнутая до одной цифры: 1 + 4 = 5. У этой пары число 5 — «союз приключений».</p><p>Калькулятор выше делает это автоматически и сразу показывает расшифровку.</p></section><section class="prose card"><h2>Какие числа подходят друг другу</h2><p>В популярной нумерологии числа судьбы делят на три группы по темпераменту: <b>1, 5, 7</b> — независимые и ищущие, <b>2, 4, 8</b> — практичные и надёжные, <b>3, 6, 9</b> — эмоциональные и творческие. Считается, что внутри одной группы людям проще понимать друг друга с полуслова, а пары из разных групп дополняют друг друга, но им нужно больше договариваться. Это не запрет и не приговор: разные числа — разные задачи, а не «плохая» совместимость.</p></section><section class="prose card"><h2>Совместимость по дате рождения и по знакам зодиака</h2><p>Совместимость по знакам зодиака учитывает только день и месяц рождения, а нумерологический расчёт — всю дату, включая год. Поэтому у двух людей с одинаковым знаком числа судьбы могут оказаться разными. Если хочешь посмотреть на пару с другой стороны, сравни ещё и <a href="/taro/arkan-po-date-rozhdeniya/">арканы Таро по дате рождения</a>: там описано, как получить «аркан пары».</p></section><section class="prose card"><h2>Совместимость в любви, дружбе и работе</h2><p>Одно и то же число пары звучит по-разному в зависимости от того, какие у вас отношения.</p><p><b>В любви</b> число пары описывает эмоциональный климат: чего паре хватает с избытком, а чего может не хватать. Например, у «союза-крепости» (4) много надёжности, но мало спонтанности, а у «союза приключений» (5) — наоборот.</p><p><b>В дружбе</b> важнее всего общие интересы и ритм общения: тройка и пятёрка дают друзей для путешествий и праздников, семёрка — друзей для долгих разговоров.</p><p><b>В работе</b> число пары подсказывает распределение ролей: в «союзе силы» (8) легко ставить общие цели, в «союзе двух лидеров» (1) нужно заранее договориться, кто принимает решения.</p></section><section class="prose card"><h2>Что делать с результатом</h2><p>Число пары — повод поговорить, а не готовый ответ. Прочитайте описание вместе и обсудите, что в нём про вас, а что нет. Сильные стороны пары подскажут, на что можно опираться, а «зоны риска» — о чём стоит договориться заранее: деньги, свобода, быт, планы на будущее.</p></section>

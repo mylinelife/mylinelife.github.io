@@ -213,7 +213,55 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
  .compact{gap:8px}.compact .tile{padding:11px 12px;border-radius:14px}.compact .tile p,.compact .tnum{display:none}.compact .tile h3{margin:0;font-size:19px}
  .foot-nav div{gap:0}.foot-nav a{padding:8px 0}.foot-nav b{padding-bottom:4px}
  .crumbs a{display:inline-block;padding:9px 0}
-}</style>
+}
+:root{--body:#d8d0ec;--ink:#21163a}
+body::before{display:none}
+h1,h2,h3{text-wrap:balance}
+.eyebrow{font-size:15px;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.free{font-size:13px;letter-spacing:0;text-transform:none;border-radius:6px}
+.card,.daily-in,.final{background:var(--bg2);border-radius:14px}
+.card p+h2,.card p+h3{margin-top:24px}
+.btn{border-radius:10px;text-align:center;transition:background-color .15s,border-color .15s}
+.btn-gold,.btn-gold:hover{background:var(--gold);color:var(--ink);box-shadow:none;transform:none}
+.btn-gold:hover{background:var(--gold2)}
+.tile:hover{transform:none}
+.palm{filter:none}
+.sigil{background:var(--bg2);border-radius:12px;box-shadow:none;outline:1px solid var(--line);outline-offset:-10px}
+.kw{gap:2px 8px}.kw li{border:0;border-radius:0;padding:0;font-size:16px}.kw li:not(:last-child)::after{content:","}
+.chips{gap:4px 24px}
+.chip,.pager a{border:0;border-radius:0;padding:8px 0;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.chip:hover,.pager a:hover{color:var(--gold);text-decoration-color:var(--gold)}
+.chip.more,.pager a{color:var(--gold)}
+.chips.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.chips.list .chip{border-top:1px solid var(--line);padding:12px 0;text-decoration:none}
+.prose.card{background:none;border:0;border-radius:0;padding:0;max-width:none}
+.prose.card p,.prose.card li{color:var(--body)}
+.prose.card h2,.faq h2{font-size:28px;margin:0 0 12px}
+.prose.card h3{margin-top:32px}.prose.card h2+h3{margin-top:0}
+.faq{max-width:none}
+.pager,main:has(article) .pager{max-width:none}
+.final{text-align:left;padding:32px;max-width:none!important}
+.final h2{font-size:30px;margin-bottom:8px}.final p{margin:0 0 20px;max-width:560px}.final .note{margin:12px 0 0}
+.compact{gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.compact .tile{display:grid;grid-template-columns:52px 1fr;align-content:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
+.compact .tile h3{margin:0;font-size:22px}.compact .tile p{grid-column:2;font-size:15px}.compact .tnum{font-size:19px;line-height:1.5}
+.compact .tile:hover h3{color:var(--gold)}
+@media (min-width:900px){
+ .prose.card,.faq{display:grid;grid-template-columns:260px minmax(0,680px);column-gap:48px;border-top:1px solid var(--line);padding-top:28px;margin:44px 0}
+ .prose.card>*,.faq>*{grid-column:2}
+ .prose.card>h2,.faq>h2{grid-column:1;grid-row:1/span 99}
+ .faq details:first-of-type summary{padding-top:0}
+ article .entry-grid,article .shot{max-width:680px;margin-left:308px}
+ .final{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center}
+ .final h2,.final p{grid-column:1}.final .btn{grid-column:2;grid-row:1/span 3}
+}
+@media (max-width:860px){.tarot-sigil{display:none}}
+@media (max-width:640px){
+ .compact{gap:0 20px;grid-template-columns:repeat(2,minmax(0,1fr))}.compact .tile{display:block;padding:12px 0;border-radius:0}.compact .tile h3{font-size:19px}
+ .final{padding:24px 20px}.final .btn{width:100%;justify-content:center}
+ .prose.card h2,.faq h2{font-size:26px}
+}
+@media (max-width:520px){.tbl{background:none}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Расклад Таро на 3 карты онлайн бесплатно", "description": "Расклад Таро на 3 карты онлайн бесплатно: прошлое, настоящее и вероятное продолжение. Темы любви и работы, перевёрнутые карты, схемы и разбор примера.", "inLanguage": "ru", "datePublished": "2026-12-22", "dateModified": "2026-12-23", "mainEntityOfPage": "https://mylinelife.ru/taro/rasklad-na-3-karty/", "image": "https://mylinelife.ru/assets/og.png", "author": {"@type": "Organization", "name": "Редакция MyLineLife", "url": "https://mylinelife.ru/o-proekte/"}, "publisher": {"@type": "Organization", "@id": "https://mylinelife.ru/#organization", "name": "MyLineLife", "logo": {"@type": "ImageObject", "url": "https://mylinelife.ru/assets/icon-512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mylinelife.ru/"}, {"@type": "ListItem", "position": 2, "name": "Значения карт Таро", "item": "https://mylinelife.ru/taro/"}, {"@type": "ListItem", "position": 3, "name": "Расклад на 3 карты", "item": "https://mylinelife.ru/taro/rasklad-na-3-karty/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как сделать расклад Таро на 3 карты онлайн?", "acceptedAnswer": {"@type": "Answer", "text": "Выбери тему: любовь, работа или общий вопрос. Сформулируй вопрос про себя и нажми «Сделать расклад». Из колоды в 78 карт случайно выпадут три разные карты, прямые или перевёрнутые. У каждой будет позиция, короткое толкование и ссылка на полное значение."}}, {"@type": "Question", "name": "Сколько раз можно спрашивать карты об одном и том же?", "acceptedAnswer": {"@type": "Answer", "text": "Одного раза достаточно. Повторные расклады подряд дают разные карты и чаще усиливают тревогу. Вернись к вопросу, когда ситуация изменится или пройдёт хотя бы несколько дней."}}, {"@type": "Question", "name": "Что означают позиции в раскладе на три карты?", "acceptedAnswer": {"@type": "Answer", "text": "В классической схеме первая карта показывает прошлое и истоки ситуации, вторая — настоящее, третья — вероятное продолжение. Есть и другие схемы, например «ситуация — препятствие — совет» или «ты — другой человек — связь»."}}, {"@type": "Question", "name": "Выпала Башня, Смерть или Десятка Мечей: это плохой расклад?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Эти карты описывают перемены, завершения и напряжение, которые часто уже есть в ситуации. Посмотри на центральную карту и подумай, что можно изменить сейчас. Расклад показывает тенденцию, и на неё можно повлиять."}}, {"@type": "Question", "name": "Чем расклад на 3 карты отличается от карты дня?", "acceptedAnswer": {"@type": "Answer", "text": "Карту дня на сайте определяет дата, поэтому в один и тот же день она одинаковая для всех. Расклад на три карты случайный: карты заново перемешиваются при каждом нажатии и читаются под твой вопрос."}}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -255,7 +303,7 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
 <aside class="final">
   <h2>Расклад на твой вопрос в боте</h2>
   <p>В боте MyLineLife расклад на три карты делается под твой вопрос о любви, работе или выборе: карты читаются вместе, в конце есть совет.</p>
-  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=tarot__src_seo_spread">🃏 Сделать расклад в боте</a>
+  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=tarot__src_seo_spread">Сделать расклад в боте</a>
   <p class="note">Карта дня и руна дня — бесплатно.</p>
 </aside>
 <section class="prose card"><h2>Как работает расклад на 3 карты</h2><p>Это самый быстрый расклад с развитием: три карты в ряд слева направо, у каждой своё место. Место подсказывает, как читать карту. Одна и та же Луна в прошлом говорит о путанице, с которой всё началось, а в настоящем — о том, что ясности пока нет.</p><p>Одну карту легко истолковать слишком широко, а расклад на десять карт новичку трудно связать воедино. Три карты складываются в короткую историю с началом, серединой и продолжением, и её можно целиком удержать в голове.</p><p>На этой странице карты тянутся онлайн. Выбери тему, нажми кнопку, и из полной колоды в 78 карт случайно выпадут три разные. Каждая может лечь прямо или перевернуться. Под картой появятся короткое толкование и ссылка на полное значение в справочнике.</p><p>Таро не сообщает готовых фактов о будущем и не принимает решений за человека. Образы на картах помогают посмотреть на ситуацию с другой стороны и назвать словами то, что пока только чувствуется. После расклада полезно спросить себя: что я теперь с этим сделаю?</p></section><section class="prose card"><h2>Значение позиций: прошлое, настоящее, будущее</h2><p>Классическая схема читается как линия времени. Первая карта слева отвечает за прошлое: какие решения, чувства или обстоятельства привели к нынешней ситуации. Это могут быть и события прошлой недели. Тяжёлая карта на этом месте часто указывает на старую обиду или привычку, которая до сих пор влияет на происходящее.</p><p>Вторая карта, в центре, описывает настоящее: твоё состояние, главное напряжение, тему, которая требует внимания. С неё и начинай чтение, даже если тянет сразу заглянуть в конец ряда. Без центральной карты третья мало что объяснит.</p><p>Третью карту по традиции называют будущим, а на странице она подписана «Вероятное продолжение». Она показывает, куда движется ситуация, если ничего не менять. Карта указывает на тенденцию, и её можно изменить. Если продолжение не нравится, вернись к центральной карте и подумай, что можно сделать иначе уже сегодня. Если нравится, посмотри, что помогает ситуации идти именно так.</p><p>В темах «Любовь» и «Работа» первые две позиции названы иначе, логика та же. В любовном раскладе первая карта говорит о том, что сложилось между людьми, вторая — об их связи сейчас. В рабочем первая показывает истоки ситуации, вторая — положение дел.</p></section>

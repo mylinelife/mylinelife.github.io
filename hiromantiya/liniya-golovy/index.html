@@ -213,7 +213,55 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
  .compact{gap:8px}.compact .tile{padding:11px 12px;border-radius:14px}.compact .tile p,.compact .tnum{display:none}.compact .tile h3{margin:0;font-size:19px}
  .foot-nav div{gap:0}.foot-nav a{padding:8px 0}.foot-nav b{padding-bottom:4px}
  .crumbs a{display:inline-block;padding:9px 0}
-}</style>
+}
+:root{--body:#d8d0ec;--ink:#21163a}
+body::before{display:none}
+h1,h2,h3{text-wrap:balance}
+.eyebrow{font-size:15px;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.free{font-size:13px;letter-spacing:0;text-transform:none;border-radius:6px}
+.card,.daily-in,.final{background:var(--bg2);border-radius:14px}
+.card p+h2,.card p+h3{margin-top:24px}
+.btn{border-radius:10px;text-align:center;transition:background-color .15s,border-color .15s}
+.btn-gold,.btn-gold:hover{background:var(--gold);color:var(--ink);box-shadow:none;transform:none}
+.btn-gold:hover{background:var(--gold2)}
+.tile:hover{transform:none}
+.palm{filter:none}
+.sigil{background:var(--bg2);border-radius:12px;box-shadow:none;outline:1px solid var(--line);outline-offset:-10px}
+.kw{gap:2px 8px}.kw li{border:0;border-radius:0;padding:0;font-size:16px}.kw li:not(:last-child)::after{content:","}
+.chips{gap:4px 24px}
+.chip,.pager a{border:0;border-radius:0;padding:8px 0;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.chip:hover,.pager a:hover{color:var(--gold);text-decoration-color:var(--gold)}
+.chip.more,.pager a{color:var(--gold)}
+.chips.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.chips.list .chip{border-top:1px solid var(--line);padding:12px 0;text-decoration:none}
+.prose.card{background:none;border:0;border-radius:0;padding:0;max-width:none}
+.prose.card p,.prose.card li{color:var(--body)}
+.prose.card h2,.faq h2{font-size:28px;margin:0 0 12px}
+.prose.card h3{margin-top:32px}.prose.card h2+h3{margin-top:0}
+.faq{max-width:none}
+.pager,main:has(article) .pager{max-width:none}
+.final{text-align:left;padding:32px;max-width:none!important}
+.final h2{font-size:30px;margin-bottom:8px}.final p{margin:0 0 20px;max-width:560px}.final .note{margin:12px 0 0}
+.compact{gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.compact .tile{display:grid;grid-template-columns:52px 1fr;align-content:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
+.compact .tile h3{margin:0;font-size:22px}.compact .tile p{grid-column:2;font-size:15px}.compact .tnum{font-size:19px;line-height:1.5}
+.compact .tile:hover h3{color:var(--gold)}
+@media (min-width:900px){
+ .prose.card,.faq{display:grid;grid-template-columns:260px minmax(0,680px);column-gap:48px;border-top:1px solid var(--line);padding-top:28px;margin:44px 0}
+ .prose.card>*,.faq>*{grid-column:2}
+ .prose.card>h2,.faq>h2{grid-column:1;grid-row:1/span 99}
+ .faq details:first-of-type summary{padding-top:0}
+ article .entry-grid,article .shot{max-width:680px;margin-left:308px}
+ .final{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center}
+ .final h2,.final p{grid-column:1}.final .btn{grid-column:2;grid-row:1/span 3}
+}
+@media (max-width:860px){.tarot-sigil{display:none}}
+@media (max-width:640px){
+ .compact{gap:0 20px;grid-template-columns:repeat(2,minmax(0,1fr))}.compact .tile{display:block;padding:12px 0;border-radius:0}.compact .tile h3{font-size:19px}
+ .final{padding:24px 20px}.final .btn{width:100%;justify-content:center}
+ .prose.card h2,.faq h2{font-size:26px}
+}
+@media (max-width:520px){.tbl{background:none}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Линия головы (линия ума) на руке: где находится и что означает", "description": "Линия головы (ума): где находится, что значит прямая, длинная или уходящая к запястью линия и почему важно, начинается ли она вместе с линией жизни.", "inLanguage": "ru", "datePublished": "2026-10-24", "dateModified": "2026-11-08", "mainEntityOfPage": "https://mylinelife.ru/hiromantiya/liniya-golovy/", "image": "https://mylinelife.ru/assets/img/hiromantiya/liniya-golovy.jpg", "author": {"@type": "Organization", "name": "Редакция MyLineLife", "url": "https://mylinelife.ru/o-proekte/"}, "publisher": {"@type": "Organization", "@id": "https://mylinelife.ru/#organization", "name": "MyLineLife", "logo": {"@type": "ImageObject", "url": "https://mylinelife.ru/assets/icon-512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mylinelife.ru/"}, {"@type": "ListItem", "position": 2, "name": "Хиромантия", "item": "https://mylinelife.ru/hiromantiya/"}, {"@type": "ListItem", "position": 3, "name": "Линия головы", "item": "https://mylinelife.ru/hiromantiya/liniya-golovy/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что значит длинная линия головы?", "acceptedAnswer": {"@type": "Answer", "text": "Её связывают с аналитическим складом ума и привычкой тщательно обдумывать решения."}}, {"@type": "Question", "name": "Линия головы сливается с линией жизни — это плохо?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Такое начало связывают с осторожностью и вдумчивостью, особенно в молодости."}}, {"@type": "Question", "name": "Что означает раздвоение линии головы на конце?", "acceptedAnswer": {"@type": "Answer", "text": "В хиромантии это «писательская вилка»: умение сочетать логику и воображение, видеть вопрос с разных сторон. Её считают благоприятным знаком."}}, {"@type": "Question", "name": "Линия головы и линия ума — это одно и то же?", "acceptedAnswer": {"@type": "Answer", "text": "Да. «Линия ума» — второе название линии головы. Она идёт поперёк ладони под линией сердца."}}, {"@type": "Question", "name": "Что значит короткая линия головы?", "acceptedAnswer": {"@type": "Answer", "text": "Умение быстро принимать решения и сосредотачиваться на главном. Короткая линия не говорит о недостатке ума — она описывает стиль мышления."}}, {"@type": "Question", "name": "Что такое обезьянья линия на руке?", "acceptedAnswer": {"@type": "Answer", "text": "Это одна поперечная складка вместо отдельных линий головы и сердца. В хиромантии её связывают с упорством и цельностью характера."}}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -263,7 +311,7 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
 <aside class="final">
   <h2>Что говорит твоя линия головы?</h2>
   <p>Пришли фото ладони в бот MyLineLife — и получи разбор линий прямо в Telegram.</p>
-  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=palm__src_seo_palm_liniya-golovy">🖐 Прочитать мою ладонь</a>
+  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=palm__src_seo_palm_liniya-golovy">Прочитать мою ладонь</a>
   <p class="note">Карта дня и руна дня — бесплатно.</p>
 </aside>
 <section class="prose card"><h2>Раздвоение, остров, цепочка: знаки на линии головы</h2><p><b>Раздвоение на конце</b> — линия заканчивается небольшой вилкой. В хиромантии её называют «писательской вилкой» и связывают с умением видеть ситуацию с двух сторон: логически и образно. <b>Остров</b> — участок, где линия расходится и снова сходится; его читают как период перегрузки и рассеянного внимания (подробнее — <a href="/hiromantiya/ostrov-na-linii-golovy/">остров на линии головы</a>). <b>Цепочка</b> в начале линии говорит о том, что в юности было трудно сосредоточиться. <b>Разрыв</b> толкуют как резкую смену взглядов или рода занятий. <b>Треугольник</b> на линии считается знаком способностей к анализу и точным наукам.</p><p>Это традиционные толкования: один знак не описывает человека, его читают вместе с остальной ладонью.</p></section><section class="prose card"><h2>Прямая или уходит вниз: направление линии головы</h2><p>Прямая линия, идущая поперёк ладони, в хиромантии означает практичный ум: человек опирается на факты и цифры. Линия, которая плавно опускается к запястью, к холму Луны, говорит о богатом воображении и творческом складе. Чем сильнее наклон, тем больше в мышлении образов и интуиции. Линия, загибающаяся вверх к мизинцу, встречается редко; её связывают с деловой хваткой.</p><p>Длина тоже важна: длинная линия, доходящая почти до ребра ладони, — привычка обдумывать всё подробно, короткая — умение быстро выбирать главное. Короткая линия не означает «меньше ума».</p></section><section class="prose card"><h2>Линия головы на правой и на левой руке</h2><p>У многих людей линии головы на двух руках отличаются. По традиции неведущая рука (левая у правшей) показывает врождённый склад ума, а ведущая — то, как человек развил его с годами. Если на ведущей руке линия длиннее или чётче, это читают как результат учёбы и опыта. Если линии на обеих руках почти одинаковы, человек мыслит так же, как в юности.</p><p>Иногда линия головы сливается с <a href="/hiromantiya/liniya-serdca/">линией сердца</a> в одну поперечную складку. В хиромантии её называют «обезьяньей линией» и связывают с цельностью и упорством: мысли и чувства у такого человека неразделимы. Такая складка встречается у небольшой части людей и сама по себе ничего не говорит о здоровье.</p></section>

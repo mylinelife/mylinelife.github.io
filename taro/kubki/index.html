@@ -213,7 +213,55 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
  .compact{gap:8px}.compact .tile{padding:11px 12px;border-radius:14px}.compact .tile p,.compact .tnum{display:none}.compact .tile h3{margin:0;font-size:19px}
  .foot-nav div{gap:0}.foot-nav a{padding:8px 0}.foot-nav b{padding-bottom:4px}
  .crumbs a{display:inline-block;padding:9px 0}
-}</style>
+}
+:root{--body:#d8d0ec;--ink:#21163a}
+body::before{display:none}
+h1,h2,h3{text-wrap:balance}
+.eyebrow{font-size:15px;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.free{font-size:13px;letter-spacing:0;text-transform:none;border-radius:6px}
+.card,.daily-in,.final{background:var(--bg2);border-radius:14px}
+.card p+h2,.card p+h3{margin-top:24px}
+.btn{border-radius:10px;text-align:center;transition:background-color .15s,border-color .15s}
+.btn-gold,.btn-gold:hover{background:var(--gold);color:var(--ink);box-shadow:none;transform:none}
+.btn-gold:hover{background:var(--gold2)}
+.tile:hover{transform:none}
+.palm{filter:none}
+.sigil{background:var(--bg2);border-radius:12px;box-shadow:none;outline:1px solid var(--line);outline-offset:-10px}
+.kw{gap:2px 8px}.kw li{border:0;border-radius:0;padding:0;font-size:16px}.kw li:not(:last-child)::after{content:","}
+.chips{gap:4px 24px}
+.chip,.pager a{border:0;border-radius:0;padding:8px 0;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
+.chip:hover,.pager a:hover{color:var(--gold);text-decoration-color:var(--gold)}
+.chip.more,.pager a{color:var(--gold)}
+.chips.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.chips.list .chip{border-top:1px solid var(--line);padding:12px 0;text-decoration:none}
+.prose.card{background:none;border:0;border-radius:0;padding:0;max-width:none}
+.prose.card p,.prose.card li{color:var(--body)}
+.prose.card h2,.faq h2{font-size:28px;margin:0 0 12px}
+.prose.card h3{margin-top:32px}.prose.card h2+h3{margin-top:0}
+.faq{max-width:none}
+.pager,main:has(article) .pager{max-width:none}
+.final{text-align:left;padding:32px;max-width:none!important}
+.final h2{font-size:30px;margin-bottom:8px}.final p{margin:0 0 20px;max-width:560px}.final .note{margin:12px 0 0}
+.compact{gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.compact .tile{display:grid;grid-template-columns:52px 1fr;align-content:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}
+.compact .tile h3{margin:0;font-size:22px}.compact .tile p{grid-column:2;font-size:15px}.compact .tnum{font-size:19px;line-height:1.5}
+.compact .tile:hover h3{color:var(--gold)}
+@media (min-width:900px){
+ .prose.card,.faq{display:grid;grid-template-columns:260px minmax(0,680px);column-gap:48px;border-top:1px solid var(--line);padding-top:28px;margin:44px 0}
+ .prose.card>*,.faq>*{grid-column:2}
+ .prose.card>h2,.faq>h2{grid-column:1;grid-row:1/span 99}
+ .faq details:first-of-type summary{padding-top:0}
+ article .entry-grid,article .shot{max-width:680px;margin-left:308px}
+ .final{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center}
+ .final h2,.final p{grid-column:1}.final .btn{grid-column:2;grid-row:1/span 3}
+}
+@media (max-width:860px){.tarot-sigil{display:none}}
+@media (max-width:640px){
+ .compact{gap:0 20px;grid-template-columns:repeat(2,minmax(0,1fr))}.compact .tile{display:block;padding:12px 0;border-radius:0}.compact .tile h3{font-size:19px}
+ .final{padding:24px 20px}.final .btn{width:100%;justify-content:center}
+ .prose.card h2,.faq h2{font-size:26px}
+}
+@media (max-width:520px){.tbl{background:none}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mylinelife.ru/"}, {"@type": "ListItem", "position": 2, "name": "Значения карт Таро", "item": "https://mylinelife.ru/taro/"}, {"@type": "ListItem", "position": 3, "name": "Кубки", "item": "https://mylinelife.ru/taro/kubki/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько карт в масти Кубков?", "acceptedAnswer": {"@type": "Answer", "text": "14 карт: от Туза до Десятки и четыре придворные карты — Паж, Рыцарь, Королева и Король Кубков."}}, {"@type": "Question", "name": "Какой стихии соответствует масть Кубков?", "acceptedAnswer": {"@type": "Answer", "text": "Стихия масти — вода. Её темы: чувства, отношения, интуиция и эмоции."}}, {"@type": "Question", "name": "Кубки и Чаши — это одна масть?", "acceptedAnswer": {"@type": "Answer", "text": "Да, это два названия одной масти. Значение карт не меняется."}}, {"@type": "Question", "name": "Что значит много Кубков в раскладе на отношения?", "acceptedAnswer": {"@type": "Answer", "text": "Чувства сильны и взаимны, тема расклада — эмоциональная близость. Стоит проверить, подкреплены ли чувства поступками."}}, {"@type": "Question", "name": "Какую карту Кубков называют картой желаний?", "acceptedAnswer": {"@type": "Answer", "text": "Девятку Кубков. На карте Райдера — Уэйта довольный человек сидит перед девятью чашами, а в современных толкованиях среди её значений называют исполнение желания."}}, {"@type": "Question", "name": "Что значит, если в раскладе нет ни одного Кубка?", "acceptedAnswer": {"@type": "Answer", "text": "Чувства в этом вопросе отходят на второй план. Ситуацию решают действие, расчёт или разговор, и стоит смотреть, какая масть преобладает."}}]}, {"@type": "CollectionPage", "name": "Масть Кубков", "url": "https://mylinelife.ru/taro/kubki/", "inLanguage": "ru"}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -244,7 +292,7 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
   <h1>Масть Кубков в Таро: значение всех карт</h1>
   <p class="lead">Кубки — масть воды. Она говорит о чувствах, любви, дружбе, интуиции и внутреннем мире. Если в раскладе много Кубков, вопрос, скорее всего, касается отношений и эмоций.</p>
 </section>
-<section><h2>Все карты масти Кубков</h2><div class="grid tiles"><a class="card tile" href="/taro/tuz-kubkov/"><span class="tnum">A</span><h3>Туз Кубков</h3><p>новые чувства, любовь, интуиция</p></a><a class="card tile" href="/taro/dvoyka-kubkov/"><span class="tnum">2</span><h3>Двойка Кубков</h3><p>союз, взаимность, партнёрство</p></a><a class="card tile" href="/taro/troyka-kubkov/"><span class="tnum">3</span><h3>Тройка Кубков</h3><p>дружба, праздник, радость</p></a><a class="card tile" href="/taro/chetverka-kubkov/"><span class="tnum">4</span><h3>Четвёрка Кубков</h3><p>апатия, скука, упущенные возможности</p></a><a class="card tile" href="/taro/pyaterka-kubkov/"><span class="tnum">5</span><h3>Пятёрка Кубков</h3><p>сожаление, потеря, грусть</p></a><a class="card tile" href="/taro/shesterka-kubkov/"><span class="tnum">6</span><h3>Шестёрка Кубков</h3><p>ностальгия, детство, доброта</p></a><a class="card tile" href="/taro/semerka-kubkov/"><span class="tnum">7</span><h3>Семёрка Кубков</h3><p>иллюзии, мечты, выбор</p></a><a class="card tile" href="/taro/vosmerka-kubkov/"><span class="tnum">8</span><h3>Восьмёрка Кубков</h3><p>уход, поиск смысла, разочарование</p></a><a class="card tile" href="/taro/devyatka-kubkov/"><span class="tnum">9</span><h3>Девятка Кубков</h3><p>исполнение желаний, удовлетворение, радость</p></a><a class="card tile" href="/taro/desyatka-kubkov/"><span class="tnum">10</span><h3>Десятка Кубков</h3><p>семейное счастье, гармония, любовь</p></a><a class="card tile" href="/taro/pazh-kubkov/"><span class="tnum">Паж</span><h3>Паж Кубков</h3><p>нежность, романтика, интуиция</p></a><a class="card tile" href="/taro/rycar-kubkov/"><span class="tnum">Рыцарь</span><h3>Рыцарь Кубков</h3><p>романтика, предложение, обаяние</p></a><a class="card tile" href="/taro/koroleva-kubkov/"><span class="tnum">Королева</span><h3>Королева Кубков</h3><p>эмпатия, забота, интуиция</p></a><a class="card tile" href="/taro/korol-kubkov/"><span class="tnum">Король</span><h3>Король Кубков</h3><p>эмоциональная зрелость, спокойствие, мудрость</p></a></div></section>
+<section><h2>Все карты масти Кубков</h2><div class="grid tiles"><a class="card tile" href="/taro/tuz-kubkov/"><span class="tnum">A</span><h3>Туз Кубков</h3><p>новые чувства, любовь, интуиция</p></a><a class="card tile" href="/taro/dvoyka-kubkov/"><span class="tnum">2</span><h3>Двойка Кубков</h3><p>союз, взаимность, партнёрство</p></a><a class="card tile" href="/taro/troyka-kubkov/"><span class="tnum">3</span><h3>Тройка Кубков</h3><p>дружба, праздник, радость</p></a><a class="card tile" href="/taro/chetverka-kubkov/"><span class="tnum">4</span><h3>Четвёрка Кубков</h3><p>апатия, скука, упущенные возможности</p></a><a class="card tile" href="/taro/pyaterka-kubkov/"><span class="tnum">5</span><h3>Пятёрка Кубков</h3><p>сожаление, потеря, грусть</p></a><a class="card tile" href="/taro/shesterka-kubkov/"><span class="tnum">6</span><h3>Шестёрка Кубков</h3><p>ностальгия, детство, доброта</p></a><a class="card tile" href="/taro/semerka-kubkov/"><span class="tnum">7</span><h3>Семёрка Кубков</h3><p>иллюзии, мечты, выбор</p></a><a class="card tile" href="/taro/vosmerka-kubkov/"><span class="tnum">8</span><h3>Восьмёрка Кубков</h3><p>уход, поиск смысла, разочарование</p></a><a class="card tile" href="/taro/devyatka-kubkov/"><span class="tnum">9</span><h3>Девятка Кубков</h3><p>исполнение желаний, удовлетворение, радость</p></a><a class="card tile" href="/taro/desyatka-kubkov/"><span class="tnum">10</span><h3>Десятка Кубков</h3><p>семейное счастье, гармония, любовь</p></a><a class="card tile" href="/taro/pazh-kubkov/"><span class="tnum"></span><h3>Паж Кубков</h3><p>нежность, романтика, интуиция</p></a><a class="card tile" href="/taro/rycar-kubkov/"><span class="tnum"></span><h3>Рыцарь Кубков</h3><p>романтика, предложение, обаяние</p></a><a class="card tile" href="/taro/koroleva-kubkov/"><span class="tnum"></span><h3>Королева Кубков</h3><p>эмпатия, забота, интуиция</p></a><a class="card tile" href="/taro/korol-kubkov/"><span class="tnum"></span><h3>Король Кубков</h3><p>эмоциональная зрелость, спокойствие, мудрость</p></a></div></section>
 <section class="prose card"><h2>Числовые карты масти Кубков</h2><p>Числовые Кубки описывают развитие чувства. Туз — рождение эмоции или любви, Двойка — союз двоих, Тройка — радость в компании, Четвёрка — апатия и невнимание к дару, Пятёрка — печаль об утрате, Шестёрка — воспоминания и детство, Семёрка — иллюзии и выбор, Восьмёрка — уход ради поиска большего, Девятка — исполнение желаний, Десятка — семейное счастье. Эта масть описывает, как событие переживается.</p></section>
 <section class="prose card"><h2>Придворные карты масти Кубков</h2><p>Придворные Кубки — чувствительные, творческие, склонные к заботе люди. Паж — романтический вестник, приглашение или признание, Рыцарь — предложение, красивый жест, Королева — глубокая эмпатия и интуиция, Король — зрелая эмоциональность, умение сдерживать чувства и поддерживать других.</p></section>
 <section class="prose card"><h2>Масть Кубков в раскладе</h2><p>Кубки говорят об эмоциях: с Жезлами дают страсть, с Мечами — внутренний конфликт между чувством и разумом, с Пентаклями — устойчивые отношения. Если в раскладе одни Кубки, ситуация эмоциональна, и стоит отделить чувства от фактов.</p></section>
@@ -252,7 +300,7 @@ html{scrollbar-color:#5a4a8a #120d1f}.tbl{scrollbar-width:thin;scrollbar-color:#
 <aside class="final">
   <h2>Задай вопрос картам</h2>
   <p>Расклад Таро на любовь, работу или выбор — в боте MyLineLife. Карта дня бесплатно каждое утро.</p>
-  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=tarot__src_seo_taro_kubki">🎴 Сделать расклад</a>
+  <a class="btn btn-gold" href="https://t.me/mylinelife_bot?start=tarot__src_seo_taro_kubki">Сделать расклад</a>
   <p class="note">Карта дня и руна дня — бесплатно.</p>
 </aside>
 <section class="faq"><h2>Частые вопросы</h2><details><summary>Сколько карт в масти Кубков?</summary><p>14 карт: от Туза до Десятки и четыре придворные карты — Паж, Рыцарь, Королева и Король Кубков.</p></details><details><summary>Какой стихии соответствует масть Кубков?</summary><p>Стихия масти — вода. Её темы: чувства, отношения, интуиция и эмоции.</p></details><details><summary>Кубки и Чаши — это одна масть?</summary><p>Да, это два названия одной масти. Значение карт не меняется.</p></details><details><summary>Что значит много Кубков в раскладе на отношения?</summary><p>Чувства сильны и взаимны, тема расклада — эмоциональная близость. Стоит проверить, подкреплены ли чувства поступками.</p></details><details><summary>Какую карту Кубков называют картой желаний?</summary><p>Девятку Кубков. На карте Райдера — Уэйта довольный человек сидит перед девятью чашами, а в современных толкованиях среди её значений называют исполнение желания.</p></details><details><summary>Что значит, если в раскладе нет ни одного Кубка?</summary><p>Чувства в этом вопросе отходят на второй план. Ситуацию решают действие, расчёт или разговор, и стоит смотреть, какая масть преобладает.</p></details></section>
