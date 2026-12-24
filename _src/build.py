@@ -1682,7 +1682,9 @@ def widget_page():
 <p>Скопируйте код и вставьте его в HTML вашей страницы там, где должен быть виджет:</p>
 <pre id="wcode" style="white-space:pre-wrap;word-break:break-all;font-size:13px;background:rgba(0,0,0,.25);padding:12px;border-radius:10px"><code>{E(code)}</code></pre>
 <p><button class="btn" type="button" id="wcopy">Скопировать код</button></p>
-<script>document.getElementById('wcopy').addEventListener('click',function(){{var b=this;navigator.clipboard.writeText(document.getElementById('wcode').innerText).then(function(){{b.textContent='Скопировано ✓'}})}});</script>
+<script>document.getElementById('wcopy').addEventListener('click',function(){{var b=this,c=document.getElementById('wcode');function ok(){{b.textContent='Скопировано ✓'}}
+function alt(){{var s=getSelection(),r=document.createRange(),d=false;r.selectNodeContents(c);s.removeAllRanges();s.addRange(r);try{{d=document.execCommand('copy')}}catch(e){{}}if(d){{s.removeAllRanges();ok()}}else b.textContent='Код выделен, скопируйте его'}}
+if(navigator.clipboard)navigator.clipboard.writeText(c.innerText).then(ok,alt);else alt()}});</script>
 <p>Подпись со ссылкой на MyLineLife — единственное условие. Спасибо, что оставляете её: так мы можем делать виджет бесплатным.</p></section>
 <section class="card prose"><h2>Как установить</h2>
 <p><b>Обычный сайт.</b> Вставьте код в HTML-шаблон страницы, например в боковую колонку или под статьёй.</p>
