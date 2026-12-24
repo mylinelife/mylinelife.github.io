@@ -265,6 +265,7 @@ def page(url, title, desc, body, graph=(), og_type="article", priority="0.7", fr
         body = body.replace("</article>", fig + "</article>", 1)
         graph = [dict(g, image=SITE + pimg) if g.get("@type") == "Article" else g for g in graph]
     gr = {"@context": "https://schema.org", "@graph": list(graph)} if graph else None
+    save = '\n<script src="/assets/save.js" defer></script>' if "arkan-form" in body or 'id="ny-out"' in body else ""
     out = f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -321,7 +322,7 @@ def page(url, title, desc, body, graph=(), og_type="article", priority="0.7", fr
 </header>
 <main>
 {body}
-{pin_block(url)}
+{pin_block(url)}{save}
 </main>
 <footer>
   <nav class="foot-nav" aria-label="Карта сайта">
