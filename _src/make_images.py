@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 import build as B
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-F = "file://" + os.path.join(ROOT, "assets/fonts") + "/"
+F = "file:///" + os.path.join(ROOT, "assets/fonts").replace("\\", "/").lstrip("/") + "/"
 E = html.escape
 CSS = f"""
 @font-face{{font-family:CG;font-weight:700;src:url({F}cormorant-garamond-cyrillic-700-normal.woff2);unicode-range:U+0400-04FF,U+2116}}

@@ -98,7 +98,7 @@ def summary_table(title, head, rows):
 
 def sources_html(key):
     """Раздел «Источники» хаба: факты и ссылки на проверенные статьи."""
-    li = "".join(f'<li>{t}' + (f' <a href="{u}" rel="noopener" target="_blank">Википедия</a>' if u else "") + "</li>" for t, u in HUB_SOURCES[key])
+    li = "".join(f'<li>{t}' + (f' <a href="{u}" rel="noopener" target="_blank">{"Википедия" if "wikipedia" in u else "Project Gutenberg"}</a>' if u else "") + "</li>" for t, u in HUB_SOURCES[key])
     return f'<section class="prose card"><h2>Источники</h2><ol>{li}</ol></section>'
 
 
@@ -160,6 +160,33 @@ def rework_related(rw):
     title, items = rw["related"]
     li = "".join(f'<li><a href="{u}">{n}</a>: {why}</li>' for u, n, why in items)
     return f'<section class="prose card" data-related><h2>{title}</h2><ul class="combos">{li}</ul></section>'
+
+
+for _u in (
+    "/hiromantiya/",
+    "/hiromantiya/linii-golovy-i-zhizni-nachinayutsya-vmeste/",
+    "/hiromantiya/liniya-braka/",
+    "/hiromantiya/liniya-golovy/",
+    "/hiromantiya/liniya-serdca/",
+    "/hiromantiya/liniya-sudby/",
+    "/hiromantiya/liniya-zhizni/",
+    "/hiromantiya/ostrov-na-linii-golovy/",
+    "/hiromantiya/razdvoennaya-liniya-serdca/",
+    "/hiromantiya/znaki-na-ladoni/",
+    "/taro/chetverka-pentakley/",
+    "/taro/devyatka-kubkov/",
+    "/taro/korol-mechey/",
+    "/taro/korol-zhezlov/",
+    "/taro/mag/",
+    "/taro/pyaterka-pentakley/",
+    "/taro/rycar-pentakley/",
+    "/taro/solnce/",
+    "/taro/troyka-kubkov/",
+    "/taro/troyka-zhezlov/",
+    "/taro/umerennost/",
+    "/taro/vosmerka-pentakley/",
+):
+    MODIFIED[_u] = "2026-12-28"
 
 
 pages = []  # (path, priority, changefreq)
@@ -384,7 +411,7 @@ PALM_SVG_PATHS = {
     "liniya-zhizni": '<path d="M70 131 C84 140 90 160 82 189" />',
     "liniya-golovy": '<path d="M68.18 132.82 C83 132.82 98.96 137.95 111.5 152.2" />',
     "liniya-serdca": '<path d="M69.89 123.7 C85.28 122.56 108.08 123.7 125.18 130.54" />',
-    "liniya-sudby": '<path d="M100.67 189.82 C102.38 168.16 104.09 142.51 106.37 115.72" />',
+    "liniya-sudby": '<path d="M97 189.8 C96.5 166 93 142 90 113" />',
     "liniya-braka": '<path d="M125.75 119.71 C122.33 119.14 118.91 119.14 115.49 119.71" />',
 }
 # Схемы вариантов линии: (подпись для screen reader, список path d). Порядок = порядок variants в data_palm.

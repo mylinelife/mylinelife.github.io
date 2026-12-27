@@ -504,8 +504,9 @@ def main():
         if not m or m.group(1) <= "2026-10-24":
             errs.append(f"{rel}: lastmod в sitemap не обновлён ({m.group(1) if m else 'нет'})")
     for rel in MODIFIED_2212:
-        if f"<loc>{SITE}/{rel}/</loc><lastmod>2026-12-22</lastmod>" not in sm:
-            errs.append(f"{rel}: lastmod не 2026-12-22")
+        got = re.search(rf"<loc>{re.escape(SITE)}/{rel}/</loc><lastmod>([\d-]+)</lastmod>", sm)
+        if not got or got[1] < "2026-12-22":
+            errs.append(f"{rel}: lastmod раньше 2026-12-22")
     print("\n".join(errs) or "OK")
     sys.exit(1 if errs else 0)
 
