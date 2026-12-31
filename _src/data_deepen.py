@@ -776,7 +776,7 @@ CARD_DEEP.update({
 })
 for _s in ("koroleva", "rycar", "devyatka", "pazh", "korol", "semerka", "desyatka"):
     MODIFIED[f"/taro/{_s}-kubkov/"] = "2026-11-23"
-MODIFIED["/gadaniya-na-svyatki/"] = "2026-12-31"
+MODIFIED["/gadaniya-na-svyatki/"] = "2026-11-24"
 
 # 26.11.2026: формулировки реальных запросов из Search Console
 CARD_DEEP["troyka-zhezlov"]["faq"].append(("Тройка Посохов — это та же карта, что Тройка Жезлов?", "Да. В разных колодах и переводах масть Жезлов называют Посохами, Булавами или Скипетрами, поэтому Тройка Посохов и Тройка Жезлов — одна и та же карта с одинаковым значением."))

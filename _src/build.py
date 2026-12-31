@@ -558,6 +558,7 @@ for _u in ("/taro/", "/runy/", "/taro/kubki/", "/taro/mechi/", "/taro/pentakli/"
 for _u in ("/taro/rasklad-na-3-karty/", "/taro/rasklad-na-novyy-god/", "/taro/arkan-po-date-rozhdeniya/", "/chislo-sudby-po-date-rozhdeniya/",
            "/matrica-sudby/", "/sovmestimost-po-date-rozhdeniya/", "/gadaniya-na-svyatki/"):
     MODIFIED[_u] = "2026-12-23"
+MODIFIED["/gadaniya-na-svyatki/"] = "2026-12-31"
 MODIFIED["/"] = "2026-12-20"
 
 
