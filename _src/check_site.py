@@ -435,14 +435,14 @@ def main():
             else:
                 import subprocess
                 # A,B,C,D,E | F,G,H,I | личное, социальное, духовное
-                cases = {"1995-08-14": "14,8,6,10,11|22,14,16,6|11,4,15",
-                         "1990-11-29": "11,11,19,5,10|22,3,6,16|19,11,3",
-                         "2000-12-22": "22,12,2,9,9|7,14,11,4|9,9,18"}
+                cases = {"1995-08-14": "14,8,6,10,11|22,14,16,6|11,4,15|21,4,10",
+                         "1990-11-29": "11,11,19,5,10|22,3,6,16|19,11,3|15,20,5",
+                         "2000-12-22": "22,12,2,9,9|7,14,11,4|9,9,18|18,9,9"}
                 prog = js + ";" + "".join(f'console.log(JSON.stringify(matrix("{d}")));' for d in cases)
                 out = run_js(prog)
                 for (d, want), got in zip(cases.items(), out + [""] * len(cases)):
                     g = json.loads(got) if got else {}
-                    have = "|".join(",".join(str(g.get(k)) for k in ks) for ks in ("ABCDE", "FGHI", ("p", "s", "d")))
+                    have = "|".join(",".join(str(g.get(k)) for k in ks) for ks in ("ABCDE", "FGHI", ("p", "s", "d"))) + "|" + ",".join(map(str, g.get("t", [])))
                     if have != want:
                         errs.append(f"{name}: matrix({d}) = {have}, ждали {want}")
         if rel == "o-proekte" and not re.search(r'"@type": "Organization"[^<]*' + re.escape(YANDEX_BUSINESS), h):
